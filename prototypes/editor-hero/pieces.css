@@ -603,6 +603,88 @@
     white-space: nowrap;
 }
 
+/* The working composer: a field, the send button, and once the field has text a toolbar with
+   the model trigger (spec 2.3 to 2.5). The suggestions are buttons that fill the field. */
+.app-composer-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 28px;
+}
+
+.app-composer-input {
+    width: 100%;
+    min-height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--app-dark-text);
+    font: inherit;
+    letter-spacing: inherit;
+    resize: none;
+    overflow: hidden;
+    outline: none;
+}
+
+.app-composer-input::placeholder {
+    color: var(--app-text-placeholder-dark);
+    opacity: 1;
+}
+
+.app-composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-composer[data-expanded] .app-composer-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 6px;
+}
+
+.app-composer[data-expanded] .app-composer-label {
+    padding: 6px;
+}
+
+.app-composer-model {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    color: #b8b8b8;
+}
+
+button.app-composer-send:enabled {
+    background: var(--app-dark-text);
+    color: var(--app-text);
+    cursor: pointer;
+}
+
+button.app-composer-send:enabled:hover {
+    background: #e4e4e4;
+}
+
+button.app-composer-chip {
+    cursor: pointer;
+}
+
+button.app-composer-chip:hover {
+    background: var(--app-dark-hover);
+    color: var(--app-dark-text);
+}
+
+/* The range a composer acts on keeps the held paint while the composer is open. */
+[data-state="composing"] .app-range,
+[data-state="ready"] .app-range {
+    background: var(--app-hover);
+    box-shadow: 0 0 0 0.1em var(--app-hover);
+}
+
 /* Voice & Style: the Voice conditioning card in Settings. */
 .app-piece--settings {
     width: min(100%, 776px);

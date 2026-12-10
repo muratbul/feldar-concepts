@@ -6,7 +6,7 @@
         <meta name="robots" content="noindex,nofollow" />
         <meta
             name="description"
-            content="A prototype of the new Feldar site: the story board hero with the real editor at full size, running into a section on Sage."
+            content="A prototype of the new Feldar site for every kind of writer, with the real editor in the hero, Sage, and a card for each part of the app."
         />
         <title>Site v2 prototype - Feldar</title>
 
@@ -22,8 +22,9 @@
             <a href="/" class="sv-nav-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="Feldar" width="59" height="17" /></a>
             <nav class="sv-nav-links" aria-label="Main">
                 <a href="/features">Features</a>
-                <a href="#plans">Pricing</a>
+                <a href="#record">Writing record</a>
                 <a href="#sage">Sage</a>
+                <a href="#plans">Pricing</a>
             </nav>
             <div class="sv-nav-end">
                 <a href="/login" class="sv-nav-login" rel="nofollow">Log in</a>
@@ -33,38 +34,18 @@
 
         <main id="main">
             <section class="sv-hero" aria-labelledby="hero-title">
+                <!-- The headline on the left and the offer on the right, so the editor starts
+                     high on the first screen. -->
                 <div class="sv-hero-top">
-                    <div class="sv-intro">
-                        <h1 class="sv-title" id="hero-title">The novel writing app that keeps you the author.</h1>
-                        <p class="sv-lead">Plan chapters as scenes and keep your people and places on linked cards. When you ask for help, Feldar suggests a line and you decide whether it stays.</p>
+                    <h1 class="sv-title" id="hero-title">The writing app that keeps you the author.</h1>
+                    <div class="sv-intro-side">
+                        <p class="sv-lead">Write a novel or an essay in one editor, with your plans and notes beside it. When you ask for help, Feldar suggests a change and you decide whether it stays.</p>
                         <div class="sv-actions">
                             <a href="/login" class="sv-button" rel="nofollow">Start writing free</a>
                             <a href="/download" class="sv-button sv-button--quiet">
                                 <img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />
                                 Download for Mac
                             </a>
-                        </div>
-                    </div>
-
-                    <!-- Three cards from the sample book's Canvas, as the app draws them. -->
-                    <div class="sv-board" aria-hidden="true">
-                        <svg class="sv-board-lines" width="616" height="440" viewBox="0 0 616 440">
-                            <line class="app-board-line app-board-line--held" x1="280" y1="92" x2="336" y2="78" />
-                            <line class="app-board-line" x1="476" y1="150" x2="476" y2="236" />
-                            <text class="app-board-label" x="308" y="70">Keeps it</text>
-                            <text class="app-board-label" x="520" y="198">Sent a cake</text>
-                        </svg>
-                        <div class="app-card app-card--item" style="left: 0; top: 18px" data-link-source="ledger">
-                            <p class="app-card-title">The Ledger</p>
-                            <div class="app-card-surface"><p class="app-card-body">Green cloth, black at the corners. Two pounds to M.P. on the first of every month.</p></div>
-                        </div>
-                        <div class="app-card is-selected" style="left: 336px; top: 0">
-                            <p class="app-card-title">Nell Ashby</p>
-                            <div class="app-card-surface"><p class="app-card-body">Thirty-one. Teaches in Bristol. Carries her father’s ledger and reads it like a letter.</p></div>
-                        </div>
-                        <div class="app-card" style="left: 336px; top: 236px">
-                            <p class="app-card-title">Agnes Pryce</p>
-                            <div class="app-card-surface"><p class="app-card-body">Daniel’s mother. Sent a cake on the day of the funeral, and no card.</p></div>
                         </div>
                     </div>
                 </div>
@@ -75,11 +56,151 @@
                 </div>
             </section>
 
+            <!-- The cards: one part of the app each, a screen tall, with the part at its own size
+                 (cards.css). Pieces marked data-app-piece are copied from prototypes/editor-hero. -->
+            <div class="sv-cards">
+                <!-- The Writing record page, as the editor's record shows it. -->
+                <section class="sv-card sv-card--ink sv-card--flip" id="record" aria-labelledby="record-title">
+                    <div class="sv-card-copy">
+                        <h2 class="sv-h2" id="record-title" data-line-reveal>The Writing record counts which words are yours.</h2>
+                        <p class="sv-card-lead" data-line-reveal>For each project, Feldar keeps a private count of the words you typed, the words you pasted and the words that came from Feldar, with the days you wrote and the models it used.</p>
+                        <dl class="sv-card-points">
+                            <div class="sv-card-point">
+                                <dt>Counted as you work</dt>
+                                <dd>Feldar’s words are counted when you accept or apply them, not when they are offered.</dd>
+                            </div>
+                            <div class="sv-card-point">
+                                <dt>Private to you</dt>
+                                <dd>Only you can see the record, and Feldar does not train AI on your writing.</dd>
+                            </div>
+                        </dl>
+                        <a class="sv-card-link" href="#main" data-try="record">See your words counted in the editor above</a>
+                    </div>
+
+                    <div class="sv-card-stage" aria-hidden="true" data-nosnippet>
+                        <div class="app-piece app-piece--record" data-fit data-app-piece="#eh-view-record .app-record-column"></div>
+                    </div>
+                </section>
+
+                <!-- Instruct on the sample essay, working: instruct.js. -->
+                <section class="sv-card" id="write" aria-labelledby="write-title">
+                    <div class="sv-card-copy">
+                        <h2 class="sv-h2" id="write-title" data-line-reveal>Ask for the change you want.</h2>
+                        <p class="sv-card-lead" data-line-reveal>Select a sentence and say what to do with it in plain words, or pick a rewrite from the menu. The new words are marked, and your page changes only when you apply them.</p>
+                        <dl class="sv-card-points">
+                            <div class="sv-card-point">
+                                <dt>Continue from here</dt>
+                                <dd>Feldar writes the next lines at your caret, and you accept them, revise them or dismiss them.</dd>
+                            </div>
+                            <div class="sv-card-point">
+                                <dt>Voice &amp; Style</dt>
+                                <dd>Describe your voice or paste a sample of your writing, and Feldar writes toward it.</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="sv-card-stage" data-nosnippet>
+                        <div class="sv-card-try">
+                            <div class="app-piece app-piece--page app-piece--instruct" data-fit data-instruct data-state="composing">
+                                <div class="app-prose">
+                                    <p>When she died we found forty-one of them in a biscuit tin. Nobody could bring themselves to throw them away, and nobody could think what else to do with them, so they went up into my loft.</p>
+                                    <div class="app-select">
+                                        <form class="app-composer" role="dialog" aria-label="Rewrite selection" data-composer>
+                                            <div class="app-composer-body">
+                                                <label class="app-composer-label">
+                                                    <span class="sr-only">Inline edit instruction</span>
+                                                    <textarea class="app-composer-input" rows="1" readonly placeholder="How should Feldar edit this?" data-instruction></textarea>
+                                                </label>
+                                                <div class="app-composer-toolbar">
+                                                    <span class="app-composer-model" data-model hidden>Automatic<svg class="app-icon app-icon--12" aria-hidden="true"><use href="../editor-hero/app-icons.svg#chevron-down" /></svg></span>
+                                                    <button type="submit" class="app-composer-send" aria-label="Send edit instruction" disabled data-send><svg class="app-icon" aria-hidden="true"><use href="../editor-hero/app-icons.svg#arrow-up" /></svg></button>
+                                                </div>
+                                            </div>
+                                            <div class="app-composer-suggestions" role="group" aria-label="Suggested edits" data-suggestions>
+                                                <button type="button" class="app-composer-chip" data-suggestion="break" title="Break up the long sentences">Break up the long sentences</button>
+                                                <button type="button" class="app-composer-chip" data-suggestion="clearer" title="Make meaning clearer">Make meaning clearer</button>
+                                                <button type="button" class="app-composer-chip" data-suggestion="trim" title="Remove unnecessary words">Remove unnecessary words</button>
+                                            </div>
+                                        </form>
+                                        <p><span class="app-range" data-passage>For years I told people that I kept them because I was the only one in the family with the space for them, which was true, but it was not the reason, and I think everybody knew it was not the reason.</span></p>
+                                        <div class="app-rewrite" data-card hidden>
+                                            <p class="app-rewrite-bar">
+                                                <span>Instruct</span>
+                                                <img src="../../assets/ui/icon-minus-faint-16.svg" alt="" width="16" height="16" />
+                                            </p>
+                                            <div class="app-rewrite-body">
+                                                <p class="app-rewrite-text" data-card-text></p>
+                                                <div class="app-rewrite-foot" data-card-foot hidden>
+                                                    <span class="app-rewrite-refine" aria-hidden="true">Refine</span>
+                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-redo-18.svg" alt="" width="18" height="18" /></span>
+                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-insert-18.svg" alt="" width="18" height="18" /></span>
+                                                    <button type="button" class="app-rewrite-tool" data-keep aria-label="Discard the rewrite and keep your own words"><img src="../../assets/ui/icon-trash-18.svg" alt="" width="18" height="18" /></button>
+                                                    <button type="button" class="app-rewrite-apply" data-apply>Apply<img src="../../assets/ui/icon-enter-white-15.svg" alt="" width="15" height="15" /></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>What I could not part with was the line she drew under each week with a ruler, as if a week were a sum that could be finished.</p>
+                                </div>
+                                <template data-result="break" data-instruction="Break up the long sentences">For years I told people <mark>I kept them</mark> because I was the only one in the family with the space<mark>. That was true. It was</mark> not the reason, and I think everybody knew it.</template>
+                                <template data-result="clearer" data-instruction="Make meaning clearer">For years I said I kept them because I <mark>had the room</mark>. <mark>The real reason was that I could not let them go,</mark> and I think everybody knew it.</template>
+                                <template data-result="trim" data-instruction="Remove unnecessary words">For years I told people I kept them because I <mark>had the space</mark>, which was true, but it was not the reason, and everybody knew it.</template>
+                            </div>
+                        </div>
+                        <div class="sg-foot">
+                            <p class="sr-only" role="status" data-instruct-status>A sentence of the sample essay is selected. Pick a suggested edit, then send it.</p>
+                            <button type="button" class="sv-text-button" data-instruct-reset hidden>Start again</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- The Canvas board, working: drag a card and its links follow (canvas.js). -->
+                <section class="sv-card sv-card--wide" id="fiction" aria-labelledby="fiction-title">
+                    <div class="sv-card-copy">
+                        <h2 class="sv-h2" id="fiction-title" data-line-reveal>Fiction writers keep their story world on the Canvas.</h2>
+                        <div class="sv-card-side">
+                            <p class="sv-card-lead" data-line-reveal>Characters, places, items and plot beats sit on linked cards, and Feldar reads them when it writes for you. Drag a card to move it and its links follow.</p>
+                            <dl class="sv-card-points">
+                                <div class="sv-card-point">
+                                    <dt>Scenes</dt>
+                                    <dd>Plan each chapter as scenes, or press Generate scenes for a first set to edit.</dd>
+                                </div>
+                                <div class="sv-card-point">
+                                    <dt>Draft Page</dt>
+                                    <dd>Write the chapter yourself, or have Draft Page write a first pass from your scenes.</dd>
+                                </div>
+                            </dl>
+                            <a class="sv-card-link" href="#main" data-try="plan">Try Generate scenes in the editor above</a>
+                        </div>
+                    </div>
+
+                    <div class="sv-card-stage" data-nosnippet>
+                        <div class="app-piece app-piece--board" data-fit data-canvas data-app-piece=".app-piece--board .app-board"></div>
+                    </div>
+                </section>
+
+                <!-- Checks on a page of the novel, and Lens answering in Chat. -->
+                <section class="sv-card sv-card--ink sv-card--wide" id="revise" aria-labelledby="revise-title">
+                    <div class="sv-card-copy">
+                        <h2 class="sv-h2" id="revise-title" data-line-reveal>Revise with an editor and six readers.</h2>
+                        <p class="sv-card-lead" data-line-reveal>Checks marks problems in the text and offers a fix you can accept or discard. Lens answers in Chat as the Critic, the Poet or one of four other readers, so you hear how a page lands before anyone else reads it.</p>
+                    </div>
+
+                    <div class="sv-card-stage" aria-hidden="true" data-nosnippet>
+                        <div class="sv-card-pair" data-fit>
+                            <div class="sv-card-piece" data-app-piece=".app-piece--checks"></div>
+                            <div class="sv-card-piece" data-app-piece=".app-piece--chat"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sage, after the cards that show the writer in charge, and led by its controls. -->
             <section class="sv-sage" id="sage" aria-labelledby="sage-title">
                 <div class="sv-sage-inner">
                     <div class="sv-sage-copy">
-                        <h2 class="sv-h2" id="sage-title" data-line-reveal>Sage reads along while you write.</h2>
-                        <p class="sv-sage-lead" data-line-reveal>Sage is a writing companion that works across your workspace. Speak or type a question, and Sage answers in writing beside your page.</p>
+                        <h2 class="sv-h2" id="sage-title" data-line-reveal>Sage reads along only when you turn it on.</h2>
+                        <p class="sv-sage-lead" data-line-reveal>Sage is a writing companion. Ask it about your story and it answers beside your page. Turn on Follow me and it reads along, telling you when a detail clashes with an earlier page.</p>
 
                         <div class="sv-modes" role="tablist" aria-label="What Sage does">
                             <button type="button" class="sv-mode" role="tab" id="sage-tab-ask" aria-controls="sage-view-ask" aria-selected="true" data-sage-mode="ask">
@@ -90,18 +211,18 @@
                             <button type="button" class="sv-mode" role="tab" id="sage-tab-follow" aria-controls="sage-view-follow" aria-selected="false" tabindex="-1" data-sage-mode="follow">
                                 <span class="sv-mode-icon" aria-hidden="true"><svg class="sg-icon"><use href="#sg-follow" /></svg></span>
                                 <span class="sv-mode-name">Follow me</span>
-                                <span class="sv-mode-text">Sage reads along as you write, keeps track of story details and leaves comments in the margin beside your writing.</span>
+                                <span class="sv-mode-text">Off until you turn it on. Sage then reads along as you write, keeps track of story details and leaves comments in the margin.</span>
                             </button>
                             <button type="button" class="sv-mode" role="tab" id="sage-tab-memories" aria-controls="sage-view-memories" aria-selected="false" tabindex="-1" data-sage-mode="memories">
                                 <span class="sv-mode-icon" aria-hidden="true"><svg class="sg-icon"><use href="#sg-memory" /></svg></span>
                                 <span class="sv-mode-name">Memories</span>
-                                <span class="sv-mode-text">Review what Sage remembers, forget a single memory, or turn learning off, all from Sage’s menu.</span>
+                                <span class="sv-mode-text">Review what Sage remembers about your story, forget a single memory, or turn its learning off, all from Sage’s menu.</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Sage on the sample book's page, drawn from docs/seo/app-ui/production-sage-spec.md.
-                         The page carries on from the hero: the suggestion there is kept here. -->
+                         It is Pryce's Gate, the chapter Continue from here writes on in the hero. -->
                     <div class="sv-sage-stage" data-sage-stage data-nosnippet>
                         <svg class="sg-defs" aria-hidden="true" focusable="false">
                             <defs>
@@ -216,40 +337,44 @@
                 </div>
             </section>
 
-            <!-- A statement that inks in a line at a time as it scrolls up (reveal.js, site.css). -->
-            <section class="sv-statement" aria-label="What stays yours">
-                <div class="sv-statement-inner">
-                    <p class="sv-statement-text" data-line-reveal>Feldar writes when you ask, and it marks what it wrote. You accept a line, revise it or dismiss it. The Writing record keeps a private count of the words you typed and the words that came from Feldar, and Feldar does not train AI on your writing.</p>
-                </div>
-            </section>
-
-            <!-- The connected book: three pieces of the app, copied from prototypes/editor-hero. -->
-            <section class="sv-book" aria-labelledby="book-title">
-                <div class="sv-book-inner">
-                    <div class="sv-book-head">
-                        <h2 class="sv-h2" id="book-title" data-line-reveal>The whole book lives in one place.</h2>
-                        <p class="sv-book-lead" data-line-reveal>Your chapters, the scenes you plan for them and the people and places in them stay together in Feldar. That is why the help you ask for knows your book.</p>
-                    </div>
-
-                    <ul class="sv-plates">
-                        <li class="sv-plate">
-                            <div class="sv-plate-frame" aria-hidden="true" data-nosnippet data-app-piece=".app-piece--scenes"></div>
-                            <h3 class="sv-plate-title" data-line-reveal>Plan a chapter as scenes</h3>
-                            <p class="sv-plate-text" data-line-reveal>Outline a chapter yourself, or press Generate scenes for a first set to edit. Draft Page writes a first pass from them.</p>
+            <div class="sv-cards">
+                <!-- The rest of the workspace, a line each. -->
+                <section class="sv-card sv-card--grid" aria-labelledby="also-title">
+                    <h2 class="sv-h2" id="also-title" data-line-reveal>Also in Feldar</h2>
+                    <ul class="sv-also">
+                        <li class="sv-also-item">
+                            <span class="sv-also-icon" aria-hidden="true"><svg class="app-icon"><use href="../editor-hero/app-icons.svg#library" /></svg></span>
+                            <h3 class="sv-also-name">Library</h3>
+                            <p class="sv-also-text">Every project sits in your Library, with the ones you pin at the top.</p>
                         </li>
-                        <li class="sv-plate">
-                            <div class="sv-plate-frame" aria-hidden="true" data-nosnippet data-app-piece=".app-piece--board"></div>
-                            <h3 class="sv-plate-title" data-line-reveal>Keep the story world on the Canvas</h3>
-                            <p class="sv-plate-text" data-line-reveal>Characters, places, items and plot beats sit on linked cards, and Feldar reads them when it writes for you.</p>
+                        <li class="sv-also-item">
+                            <span class="sv-also-icon" aria-hidden="true"><svg class="app-icon"><use href="../editor-hero/app-icons.svg#import-drop" /></svg></span>
+                            <h3 class="sv-also-name">Import and export</h3>
+                            <p class="sv-also-text">On a paid plan, bring a draft in or take it out as Word, PDF, Markdown or plain text.</p>
                         </li>
-                        <li class="sv-plate">
-                            <div class="sv-plate-frame" aria-hidden="true" data-nosnippet data-app-piece=".app-piece--checks .app-checks-panel"></div>
-                            <h3 class="sv-plate-title" data-line-reveal>Revise with Checks and Lens</h3>
-                            <p class="sv-plate-text" data-line-reveal>Five editing checks mark each issue in the text and offer a fix you can accept or discard. Lens adds six reader personas in Chat.</p>
+                        <li class="sv-also-item">
+                            <span class="sv-also-icon" aria-hidden="true"><svg class="app-icon"><use href="../editor-hero/app-icons.svg#chat" /></svg></span>
+                            <h3 class="sv-also-name">Chat</h3>
+                            <p class="sv-also-text">Ask about your draft in Chat, with the whole project as context.</p>
+                        </li>
+                        <li class="sv-also-item">
+                            <span class="sv-also-icon" aria-hidden="true"><svg class="app-icon"><use href="../editor-hero/app-icons.svg#settings" /></svg></span>
+                            <h3 class="sv-also-name">Model choice</h3>
+                            <p class="sv-also-text">Pick the AI model Feldar uses. Which models you can choose depends on your plan.</p>
+                        </li>
+                        <li class="sv-also-item">
+                            <span class="sv-also-icon" aria-hidden="true"><svg class="app-icon"><use href="../editor-hero/app-icons.svg#new-page" /></svg></span>
+                            <h3 class="sv-also-name">Writing without AI</h3>
+                            <p class="sv-also-text">Writing, planning and organizing all work without AI and use no credits.</p>
+                        </li>
+                        <li class="sv-also-item">
+                            <span class="sv-also-icon" aria-hidden="true"><svg class="app-icon"><use href="../editor-hero/app-icons.svg#download" /></svg></span>
+                            <h3 class="sv-also-name">Mac app</h3>
+                            <p class="sv-also-text">Write in your browser or in the Mac app, native on Apple silicon.</p>
                         </li>
                     </ul>
-                </div>
-            </section>
+                </section>
+            </div>
 
             <!-- Plans, as on feldar.com/pricing (docs/seo/product-facts.md section 2). Price and
                  credits only, no model names. plans.js switches the billing period. -->
@@ -258,7 +383,7 @@
                     <div class="sv-plans-head">
                         <h2 class="sv-h2" id="plans-title" data-line-reveal>The same workspace on every plan.</h2>
                         <div class="sv-plans-side">
-                            <p class="sv-plans-lead" data-line-reveal>Plans differ in the credits you get for AI help each month and in the AI models you can choose. Writing, editing and organizing your book use no credits.</p>
+                            <p class="sv-plans-lead" data-line-reveal>Plans differ in the credits you get for AI help each month and in the AI models you can choose. Writing, editing and organizing your work use no credits.</p>
                             <div class="sv-billing" role="group" aria-label="Billing period">
                                 <button type="button" class="sv-billing-option" aria-pressed="true" data-billing-option="monthly">Monthly</button>
                                 <button type="button" class="sv-billing-option" aria-pressed="false" data-billing-option="yearly">Yearly</button>
@@ -322,23 +447,27 @@
                     <h2 class="sv-h2" id="questions-title" data-line-reveal>Common questions</h2>
                     <div class="sv-question-list">
                         <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">What can I write in Feldar?</summary>
+                            <p class="sv-question-answer">Novels and short stories, essays, articles and notes. The editor, the rewrites, Chat, Checks and the Writing record work for any kind of writing. Scenes and the Canvas are made for fiction.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
                             <summary class="sv-question-ask">Is Starter free?</summary>
                             <p class="sv-question-answer">Yes. Starter is free, comes with 500 credits given once and needs no credit card. It has the same workspace as every other plan.</p>
                         </details>
                         <details class="sv-question" name="questions">
                             <summary class="sv-question-ask">What uses credits?</summary>
-                            <p class="sv-question-answer">Credits measure the AI help you ask for, such as rewrites, chat, checks, scene generation and drafting. Writing, editing and organizing your book use none. Longer work uses more credits than a short rewrite.</p>
+                            <p class="sv-question-answer">Credits measure the AI help you ask for, such as rewrites, chat, checks, scene generation and drafting. Writing, editing and organizing your work use none. Longer work uses more credits than a short rewrite.</p>
                         </details>
                         <details class="sv-question" name="questions">
                             <summary class="sv-question-ask">What happens if I run out?</summary>
-                            <p class="sv-question-answer">AI help pauses until your plan renews or you add more. Your book, notes and drafts stay where they are. On a paid plan you can buy 5,000, 10,000 or 15,000 credits for $5, $10 or $15, and they last 12 months.</p>
+                            <p class="sv-question-answer">AI help pauses until your plan renews or you add more. Your projects, notes and drafts stay where they are. On a paid plan you can buy 5,000, 10,000 or 15,000 credits for $5, $10 or $15, and they last 12 months.</p>
                         </details>
                         <details class="sv-question" name="questions">
                             <summary class="sv-question-ask">Does Feldar train AI on my writing?</summary>
                             <p class="sv-question-answer">No. Feldar does not train AI on your writing, and the work you create in Feldar is yours.</p>
                         </details>
                         <details class="sv-question" name="questions">
-                            <summary class="sv-question-ask">Does the AI write my book for me?</summary>
+                            <summary class="sv-question-ask">Does the AI write for me?</summary>
                             <p class="sv-question-answer">Only when you ask. Feldar suggests a line, a rewrite or a set of scenes and marks what it wrote, and you accept it, revise it or dismiss it. Planning, writing and organizing all work without AI.</p>
                         </details>
                         <details class="sv-question" name="questions">
@@ -353,17 +482,18 @@
                 </div>
             </section>
 
-            <!-- The close: the page's one action again, for the visitor who read to the end. -->
+            <!-- The close: the page's one action again, on an ink card, for the visitor who read
+                 to the end. -->
             <section class="sv-close" aria-labelledby="close-title">
                 <div class="sv-close-inner">
-                    <h2 class="sv-close-title" id="close-title" data-line-reveal>Start your novel in Feldar.</h2>
+                    <h2 class="sv-close-title" id="close-title" data-line-reveal>Start your next draft in Feldar.</h2>
                     <p class="sv-close-lead" data-line-reveal>Starter is free, comes with 500 credits and needs no credit card.</p>
                     <div class="sv-actions">
-                        <a href="/login" class="sv-button" rel="nofollow">Start writing free</a>
-                        <a href="/download" class="sv-button sv-button--quiet">
-                                <img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />
-                                Download for Mac
-                            </a>
+                        <a href="/login" class="sv-button sv-button--paper" rel="nofollow">Start writing free</a>
+                        <a href="/download" class="sv-button sv-button--on-ink">
+                            <img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />
+                            Download for Mac
+                        </a>
                     </div>
                 </div>
             </section>

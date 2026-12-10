@@ -1,0 +1,701 @@
+/* The showcase experiment on site v2, after superlogical.com/rex. Every part of the page is
+   a screen of its own, the screens tiled on a frame with 6px between them; the hero puts the
+   pitch on one screen and the Mac app on a desktop beside it. It stands on site v2's system
+   and changes its tokens for one of two looks, chosen by data-look on the root:
+   - dark: a near-black frame, dark screens and a plain sans, so the app's light window is
+     the brightest thing on the page;
+   - light: a warm grey frame, paper screens and the serif headings of v2. */
+@import "./site.css";
+
+:root {
+    --sx-gap: 6px;
+    --sx-radius: 14px;
+    --sx-bar: 64px;
+    /* The Mac app's window: the editor's size, and its height with the title bar strip. */
+    --sx-window: 1028px;
+    --sx-window-height: 796px;
+}
+
+:root[data-look="dark"] {
+    color-scheme: dark;
+    --sx-frame: #0e0f0d;
+    --sx-screen: #181916;
+    --sx-screen-deep: #070708;
+    --sx-on-wallpaper: rgb(255 255 255 / 0.82);
+    --sx-wallpaper:
+        radial-gradient(120% 85% at 12% 8%, #4466e0 0%, transparent 58%),
+        radial-gradient(95% 75% at 92% 96%, #8a4a9c 0%, transparent 62%),
+        linear-gradient(160deg, #22348a 0%, #2c2156 62%, #1b1533 100%);
+    --sv-ground: var(--sx-frame);
+    --sv-ink: #f1efe9;
+    --sv-ink-lift: #dcd9d1;
+    --sv-paper: #121310;
+    --sv-soft: #a39e95;
+    --sv-rule: rgb(255 255 255 / 0.1);
+    --sv-well: rgb(255 255 255 / 0.07);
+    --sv-surface: #20211d;
+    --sv-serif: var(--sv-sans);
+}
+
+:root[data-look="light"] {
+    --sx-frame: #e4e1da;
+    --sx-screen: #faf9f6;
+    --sx-screen-deep: #151412;
+    --sx-on-wallpaper: rgb(21 20 18 / 0.72);
+    --sx-wallpaper:
+        radial-gradient(115% 85% at 8% 0%, #f5d6b6 0%, transparent 60%),
+        radial-gradient(95% 85% at 94% 100%, #b8c8ec 0%, transparent 62%),
+        linear-gradient(160deg, #efe2d1 0%, #e2e2ec 100%);
+    --sv-ground: var(--sx-frame);
+}
+
+body {
+    background: var(--sx-frame);
+}
+
+.sv-nav {
+    background: color-mix(in oklab, var(--sx-frame) 86%, transparent);
+}
+
+/* The frame: every screen in one column with the same gap, edge to edge. */
+main {
+    display: grid;
+    gap: var(--sx-gap);
+    padding: 0 var(--sx-gap);
+}
+
+.sv-cards {
+    display: contents;
+}
+
+.sx-tile,
+.sv-card {
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: var(--sx-radius);
+    background-color: var(--sx-screen);
+}
+
+.sv-card {
+    min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
+}
+
+.sv-card--grid {
+    min-height: 0;
+}
+
+/* The deep screens stay dark in both looks: the ink cards and the close. */
+.sv-card--ink,
+.sv-close-inner {
+    background-color: var(--sx-screen-deep);
+}
+
+.sv-close {
+    padding: 0;
+}
+
+.sv-close-inner {
+    max-width: none;
+    border-radius: var(--sx-radius);
+}
+
+.sv-close .sv-button--paper {
+    background: #f1efe9;
+    color: #121310;
+}
+
+.sv-footer {
+    margin: var(--sx-gap);
+    border-top: 0;
+}
+
+.sv-questions {
+    padding-top: 96px;
+}
+
+/* The hero: the pitch on a narrow screen, the desktop on the rest, a screen tall. */
+.sx-hero {
+    display: grid;
+    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+    gap: var(--sx-gap);
+    height: max(720px, 100svh - var(--sx-bar) - var(--sx-gap));
+}
+
+.sx-pitch {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    padding: 32px 32px 28px;
+    overflow: hidden;
+    border-radius: var(--sx-radius);
+    background: var(--sx-screen);
+}
+
+.sx-mark {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+}
+
+/* The site's logo and icons are drawn in black; on the dark look they turn light. */
+:root[data-look="dark"] .sx-mark,
+:root[data-look="dark"] .sv-nav-logo img,
+:root[data-look="dark"] .sv-footer-logo img,
+:root[data-look="dark"] .sv-button--quiet img {
+    filter: invert(1);
+}
+
+.sx-title {
+    font-family: var(--sv-serif);
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+:root[data-look="light"] .sx-title {
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+}
+
+.sx-title-soft {
+    color: var(--sv-soft);
+}
+
+.sx-lead {
+    margin-top: 16px;
+    color: var(--sv-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.sx-pitch .sv-actions {
+    margin-top: 20px;
+}
+
+.sx-pitch .sv-button {
+    height: 40px;
+    padding-inline: 18px;
+    font-size: 0.9375rem;
+}
+
+.sx-tries {
+    margin-top: 24px;
+}
+
+.sx-tries .sv-mode {
+    padding-block: 9px;
+}
+
+/* The desktop: a wallpaper of the page's own, the window on it, what the window is doing
+   written under it, and a pane of glass over it all, with a slow band of light and grain,
+   so it reads as a screen and not a picture. */
+.sx-desktop {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--sx-radius);
+    background: var(--sx-wallpaper);
+}
+
+.sx-screen {
+    --app-height: 760px;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+}
+
+.sx-screen .app {
+    width: var(--sx-window);
+    height: var(--sx-window-height);
+    overflow: clip;
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 0.28),
+        0 2px 6px rgb(0 0 0 / 0.12),
+        0 30px 80px -20px rgb(0 0 0 / 0.5);
+}
+
+.sx-caption {
+    position: relative;
+    z-index: 1;
+    padding: 0 28px 20px;
+    color: var(--sx-on-wallpaper);
+    font-size: 0.875rem;
+}
+
+.sx-caption .eh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px 16px;
+    text-align: center;
+}
+
+.sx-caption .eh-reset {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.sx-caption .eh-sample {
+    opacity: 0.7;
+}
+
+.sx-glass {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+}
+
+.sx-band {
+    position: absolute;
+    inset: -100% 0 auto;
+    height: 200%;
+    background: linear-gradient(180deg, transparent 40%, rgb(255 255 255 / 0.9) 50%, transparent 60%);
+    opacity: 0.25;
+    animation: sx-band 9s linear infinite;
+}
+
+@keyframes sx-band {
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-band {
+        animation: none;
+        display: none;
+    }
+}
+
+/* The plane: a statement over the Library, the real page laid flat in perspective and
+   fading into the screen on every side but the near one. As the screen scrolls by, the
+   page leans back, as if the visitor were walking past a desk. */
+.sx-plane {
+    position: relative;
+    min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
+    padding: clamp(28px, 4vw, 56px);
+    overflow: hidden;
+}
+
+.sx-plane-text {
+    position: relative;
+    z-index: 2;
+    max-width: 36rem;
+    color: var(--sv-soft);
+    font-family: var(--sv-sans);
+    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+}
+
+.sx-strong {
+    color: var(--sv-ink);
+}
+
+.sx-plane-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    perspective: 1600px;
+    perspective-origin: 40% 0%;
+    mask-image:
+        linear-gradient(to bottom, transparent 18%, #000 42%, #000 78%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 12%, #000 70%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.sx-plane-surface {
+    position: absolute;
+    top: 26%;
+    left: 12%;
+    transform-origin: 0 0;
+    transform: rotateX(54deg) rotateZ(-14deg) scale(1.25);
+}
+
+.sx-plane-surface .app-piece {
+    box-shadow: 0 60px 120px -40px rgb(0 0 0 / 0.6);
+}
+
+:root[data-look="dark"] .sx-plane-surface .app-piece {
+    filter: brightness(0.92);
+}
+
+.sx-plane .sx-band {
+    opacity: 0.12;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .sx-plane-surface {
+            animation: sx-plane linear both;
+            animation-timeline: view();
+            animation-range: cover 0% cover 100%;
+        }
+    }
+}
+
+@keyframes sx-plane {
+    from {
+        transform: translateY(120px) rotateX(62deg) rotateZ(-17deg) scale(1.25);
+    }
+
+    to {
+        transform: translateY(-80px) rotateX(46deg) rotateZ(-11deg) scale(1.25);
+    }
+}
+
+/* The WebGL scenes draw on a canvas over their CSS scenes, which they hide once drawing;
+   where WebGL2 is missing the CSS scenes stay (plane-gl.js, keys-gl.js). */
+.sx-gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.sx-plane-scene[data-gl="on"] {
+    mask-image: none;
+}
+
+[data-gl="on"] > .sx-plane-surface,
+[data-gl="on"] > .sx-band,
+[data-gl="on"] > .sx-key {
+    display: none;
+}
+
+/* The Library's pause, in the screen's corner as Rex's is: two bars while it plays, a
+   triangle while it waits. */
+.sx-pause {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--sv-ink) 10%, transparent);
+    color: var(--sv-ink);
+    transition: background-color var(--sv-quick) ease-out;
+}
+
+.sx-pause:hover {
+    background: color-mix(in oklab, var(--sv-ink) 18%, transparent);
+}
+
+.sx-pause::before {
+    content: "";
+    width: 10px;
+    height: 12px;
+    background: linear-gradient(to right, currentColor 0 35%, transparent 35% 65%, currentColor 65%);
+}
+
+.sx-pause[data-state="paused"]::before {
+    background: currentColor;
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+
+/* The keys: glass in the colours of Feldar's book covers, each with the app's icon lit
+   from inside, turned a little each and floating out of step. */
+/* The keys float in a field of their own over the list, reaching the screen's edges, so
+   however tall the list grows they never cross its words. */
+.sx-keys-card {
+    --sx-keys-pad: clamp(28px, 4vw, 56px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
+    padding: var(--sx-keys-pad);
+    overflow: hidden;
+}
+
+.sx-keys {
+    --lean-x: 0deg;
+    --lean-y: 0deg;
+    position: relative;
+    flex: 1;
+    /* Room for both rows at full size: a key is up to 124px and the lower row starts at
+       about 63% of the field. */
+    min-height: 460px;
+    margin: calc(-1 * var(--sx-keys-pad)) calc(-1 * var(--sx-keys-pad)) 8px;
+    perspective: 1200px;
+}
+
+.sx-key {
+    --key-start: var(--app-terracotta-start);
+    --key-end: var(--app-terracotta-end);
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    display: grid;
+    place-items: center;
+    width: clamp(52px, 8.4vw, 124px);
+    aspect-ratio: 1;
+    border-radius: 30%;
+    background:
+        radial-gradient(120% 90% at 28% 12%, rgb(255 255 255 / 0.55), transparent 46%),
+        linear-gradient(160deg, color-mix(in oklab, var(--key-start) 72%, white) 0%, var(--key-start) 42%, color-mix(in oklab, var(--key-end) 70%, black) 100%);
+    box-shadow:
+        inset 0 2px 1px rgb(255 255 255 / 0.6),
+        inset 0 -10px 18px rgb(0 0 0 / 0.26),
+        inset 0 0 0 1px rgb(255 255 255 / 0.18),
+        0 28px 44px -20px rgb(0 0 0 / 0.7),
+        0 0 64px -12px color-mix(in oklab, var(--key-start) 70%, transparent);
+    color: #fff;
+    transform: rotateX(calc(18deg + var(--lean-x))) rotateY(calc(-14deg + var(--lean-y))) rotateZ(var(--turn));
+    transition: transform 600ms var(--sv-enter);
+    animation: sx-float 7s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+.sx-key svg {
+    width: 38%;
+    height: 38%;
+    overflow: visible;
+    filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.85)) drop-shadow(0 0 14px color-mix(in oklab, var(--key-start) 40%, white));
+}
+
+.sx-key .sx-key-mark {
+    width: 96%;
+    height: 96%;
+    filter: none;
+}
+
+.sx-key--slate-blue {
+    --key-start: var(--app-slate-blue-start);
+    --key-end: var(--app-slate-blue-end);
+}
+
+.sx-key--moss {
+    --key-start: var(--app-moss-start);
+    --key-end: var(--app-moss-end);
+}
+
+.sx-key--dusty-rose {
+    --key-start: var(--app-dusty-rose-start);
+    --key-end: var(--app-dusty-rose-end);
+}
+
+.sx-key--ochre {
+    --key-start: var(--app-ochre-start);
+    --key-end: var(--app-ochre-end);
+}
+
+/* Sage's key is clear glass lit in Sage's own colours. */
+.sx-key--sage {
+    --key-start: #d9defa;
+    --key-end: #9fb4e8;
+    background:
+        radial-gradient(120% 90% at 28% 12%, rgb(255 255 255 / 0.8), transparent 46%),
+        linear-gradient(160deg, #eef1fd 0%, #d9defa 40%, #c9b7d9 75%, #f1d2b0 100%);
+}
+
+@keyframes sx-float {
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-key {
+        animation: none;
+        transition: none;
+    }
+}
+
+.sx-keys-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.sx-also {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 28px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sv-rule);
+}
+
+/* An entry lit from its key carries the key's colour at its edge and full-strength words;
+   while one is lit the others step back. */
+.sx-feature {
+    padding-left: 12px;
+    border-left: 2px solid transparent;
+    transition:
+        border-color 200ms ease-out,
+        opacity 200ms ease-out;
+}
+
+.sx-feature dt {
+    font-weight: 500;
+}
+
+.sx-feature dd {
+    margin-top: 4px;
+    color: var(--sv-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    transition: color 200ms ease-out;
+}
+
+.sx-feature[data-lit] {
+    border-left-color: var(--feature);
+}
+
+.sx-feature[data-lit] dd {
+    color: var(--sv-ink);
+}
+
+[data-some-lit] .sx-feature:not([data-lit]) {
+    opacity: 0.45;
+}
+
+/* The CSS keys, where WebGL2 is missing, come forward the same way. */
+.sx-key {
+    cursor: pointer;
+}
+
+.sx-key[data-lit] {
+    transform: rotateX(calc((18deg + var(--lean-x)) * 0.3)) rotateY(calc((-14deg + var(--lean-y)) * 0.3)) rotateZ(calc(var(--turn) * 0.3)) scale(1.12);
+}
+
+[data-some-lit] .sx-key:not([data-lit]) {
+    filter: brightness(0.85) saturate(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-feature,
+    .sx-feature dd {
+        transition: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .sx-also {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .sx-also {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* The looks' type. The dark look sets every heading in the sans, a size down, as Rex
+   does; the light look keeps v2's serif. */
+:root[data-look="dark"] .sv-h2,
+:root[data-look="dark"] .sv-close-title {
+    font-weight: 400;
+    letter-spacing: -0.035em;
+}
+
+:root[data-look="dark"] .sv-h2 {
+    font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+    line-height: 1.1;
+}
+
+:root[data-look="dark"] .sv-close-title {
+    line-height: 1.04;
+}
+
+/* The review switch between the looks. Not part of either. */
+.sx-look {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1100;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(16 16 16 / 0.92);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    font: 500 13px/1 system-ui, sans-serif;
+    backdrop-filter: blur(8px);
+}
+
+.sx-look a {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: rgb(255 255 255 / 0.7);
+    white-space: nowrap;
+}
+
+.sx-look a:hover,
+.sx-look a[aria-current="page"] {
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+}
+
+/* Too narrow for the pitch beside the desktop: the pitch comes first, the desktop under
+   it at the window's proportions. */
+@media (max-width: 1100px) {
+    .sx-hero {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .sx-pitch {
+        padding: 40px 28px 28px;
+    }
+
+    .sx-pitch > :not(.sx-tries) {
+        max-width: 36rem;
+    }
+
+    .sx-screen {
+        aspect-ratio: 1028 / 860;
+    }
+}
+
+/* On a phone the window takes the desktop's width in the app's narrow layout, unzoomed
+   (showcase.js), as on site v2. */
+@media (max-width: 760px) {
+    /* The list goes to one column under a field of fixed height, sized for the keys at a
+       phone's width. */
+    .sx-keys {
+        flex: none;
+        height: 300px;
+        min-height: 0;
+    }
+
+    .sx-also {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sx-screen {
+        aspect-ratio: auto;
+        padding: 16px 12px 12px;
+    }
+
+    .sx-screen .app {
+        width: 100%;
+        height: auto;
+    }
+
+    .sx-caption {
+        padding-inline: 16px;
+    }
+}

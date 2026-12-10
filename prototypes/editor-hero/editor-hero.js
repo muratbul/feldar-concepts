@@ -1,7 +1,9 @@
 // The working sample of the editor. Each thing to try has its page in the markup, set at
 // its first frame, and its responses are prepared there too. This script only moves a
 // page from one state to the next, the way the app would. Nothing is sent anywhere.
-// Pages that show the editor import initEditorHero and call it on their own markup.
+// Pages that show the editor import initEditorHero and call it on their own markup. Focus
+// moves inside the window never scroll the page around it, which may be playing the sample
+// by itself while the visitor reads elsewhere.
 
 const WORD_MS = 22;
 const STEP_MS = 520;
@@ -46,12 +48,28 @@ async function streamWords(target, text, signal) {
 }
 
 // The same for prepared text that carries marks: each mark is rebuilt and filled in turn.
-async function streamNodes(target, nodes, signal) {
+// Other pieces of the page that stream prepared text use it too.
+export async function streamNodes(target, nodes, signal) {
     for (const node of nodes) {
         const holder = node.nodeType === Node.ELEMENT_NODE ? target.appendChild(node.cloneNode(false)) : target;
         if (!(await streamWords(holder, node.textContent, signal))) return false;
     }
     return true;
+}
+
+// Brings an element into view inside the window's own scrolling page, as the app would,
+// without moving the web page the window sits in: scrollIntoView would scroll every
+// scrolling ancestor, the page included, which a window playing by itself must never do.
+function revealInWindow(element) {
+    const scroller = element.closest(".app-scroll");
+    if (!scroller) return;
+    const box = element.getBoundingClientRect();
+    const view = scroller.getBoundingClientRect();
+    // The window may be zoomed: its scroll offset is in its own pixels, the boxes in the
+    // screen's.
+    const ownPerScreen = scroller.clientHeight / view.height;
+    if (box.bottom > view.bottom) scroller.scrollTop += (box.bottom - view.bottom) * ownPerScreen;
+    else if (box.top < view.top) scroller.scrollTop -= (view.top - box.top) * ownPerScreen;
 }
 
 // A progress step shows one of the app's three marks: waiting, running or done.
@@ -133,18 +151,18 @@ function initContinue(view, hero) {
         if (show) {
             showSuggestion(show);
             showChoices(mainChoices);
-            mainChoices.querySelector("button").focus();
+            mainChoices.querySelector("button").focus({ preventScroll: true });
             return;
         }
         if (choice === "revise") {
             showChoices(reviseChoices);
-            reviseChoices.querySelector("button").focus();
+            reviseChoices.querySelector("button").focus({ preventScroll: true });
             return;
         }
         if (choice === "accept") {
             const suggestion = shownSuggestion();
             suggestion.setAttribute("data-prose", "");
-            hero.record.add(countWords(suggestion.textContent));
+            hero.countFeldarWords(view, countWords(suggestion.textContent));
             hero.setState(view, "accepted");
             return;
         }
@@ -158,7 +176,7 @@ function initContinue(view, hero) {
             return;
         }
         showChoices(mainChoices);
-        mainChoices.querySelector("button").focus();
+        mainChoices.querySelector("button").focus({ preventScroll: true });
     });
 
     menu.removeAttribute("inert");
@@ -312,7 +330,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
         open.remove();
         entry.querySelector(".app-scene-slot").hidden = false;
         list.removeAttribute("data-suppressed");
-        if (returnFocus) entry.querySelector("[data-scene-add]").focus();
+        if (returnFocus) entry.querySelector("[data-scene-add]").focus({ preventScroll: true });
     };
 
     // The Add scene menu, the Continue panel and the drafting rows take the slot's place in
@@ -331,14 +349,14 @@ function initSceneList(list, prepared, signal, onEmpty) {
 
     const openMenu = (entry) => {
         closeBand({ returnFocus: false });
-        showInBand(entry, menuMarkup()).querySelector("[data-scene-blank]").focus();
+        showInBand(entry, menuMarkup()).querySelector("[data-scene-blank]").focus({ preventScroll: true });
     };
 
     const openContinue = (entry) => {
         const open = showInBand(entry, continueMarkup());
         open.dataset.count = "1";
         showCount(open);
-        open.querySelector("[data-scene-nudge]").focus();
+        open.querySelector("[data-scene-nudge]").focus({ preventScroll: true });
     };
 
     const countLimit = () => Math.min(CONTINUE_MAX, remaining());
@@ -361,7 +379,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
         anchor.after(entry);
         renumber();
         select(entry);
-        entry.querySelector("[data-scene-name]").focus();
+        entry.querySelector("[data-scene-name]").focus({ preventScroll: true });
     };
 
     const continueFrom = async (anchor) => {
@@ -384,7 +402,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
         anchor.after(...added);
         renumber();
         select(added[0]);
-        added[0].querySelector("[data-scene-number]").focus();
+        added[0].querySelector("[data-scene-number]").focus({ preventScroll: true });
     };
 
     const remove = (entry) => {
@@ -396,7 +414,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
             return;
         }
         renumber();
-        next.querySelector("[data-scene-number]").focus();
+        next.querySelector("[data-scene-number]").focus({ preventScroll: true });
     };
 
     // While a scene is rewritten, its buttons and text are locked and no other row can
@@ -497,7 +515,7 @@ function initPlan(view, hero) {
         scenes.hidden = true;
         empty.hidden = false;
         hero.setState(view, "empty");
-        generateButton.focus();
+        generateButton.focus({ preventScroll: true });
     });
 
     for (const step of veil.querySelectorAll(".app-step")) {
@@ -532,7 +550,7 @@ function initPlan(view, hero) {
         empty.hidden = true;
         scenes.hidden = false;
         hero.setState(view, "planned");
-        draftButton.focus();
+        draftButton.focus({ preventScroll: true });
     };
 
     const draftPage = async () => {
@@ -545,7 +563,7 @@ function initPlan(view, hero) {
         note.textContent = note.dataset.drafted.replace("{words}", wholeNumber.format(words));
         note.hidden = false;
         // A page drafted again in the same visit is the same words, so it is counted once.
-        if (!draftCounted) hero.record.add(words);
+        if (!draftCounted) hero.countFeldarWords(view, words);
         draftCounted = true;
         hero.setState(view, "drafted");
     };
@@ -601,7 +619,7 @@ function initRewrite(view, hero) {
         menu.hidden = false;
         defineButton.setAttribute("aria-expanded", "true");
         hero.setState(view, "choosing");
-        groupRows[0].focus();
+        groupRows[0].focus({ preventScroll: true });
     };
 
     const showRewrite = async (name) => {
@@ -614,14 +632,14 @@ function initRewrite(view, hero) {
         cardFoot.hidden = true;
         card.hidden = false;
         hero.setState(view, "rewriting");
-        card.scrollIntoView({ block: "nearest" });
+        revealInWindow(card);
 
         if (!(await streamNodes(cardText, prepared.content.childNodes, signal))) return;
 
         cardFoot.hidden = false;
         hero.setState(view, "rewritten");
-        card.scrollIntoView({ block: "nearest" });
-        cardFoot.querySelector("[data-apply]").focus();
+        revealInWindow(card);
+        cardFoot.querySelector("[data-apply]").focus({ preventScroll: true });
     };
 
     const keepOwnWords = () => {
@@ -638,7 +656,7 @@ function initRewrite(view, hero) {
         const newWords = [...cardText.querySelectorAll("mark")].map((mark) => mark.textContent).join(" ");
         passage.replaceChildren(...cardText.childNodes);
         card.hidden = true;
-        hero.record.add(countWords(newWords));
+        hero.countFeldarWords(view, countWords(newWords));
         hero.setState(view, "applied");
     };
 
@@ -657,7 +675,7 @@ function initRewrite(view, hero) {
         }
         if (button.dataset.group) {
             openGroup(button.dataset.group);
-            view.querySelector(`[data-level="${button.dataset.group}"] button`).focus();
+            view.querySelector(`[data-level="${button.dataset.group}"] button`).focus({ preventScroll: true });
         } else if (button.dataset.rewrite) showRewrite(button.dataset.rewrite);
         else if (button.hasAttribute("data-apply")) applyRewrite();
         else if (button.hasAttribute("data-keep")) keepOwnWords();
@@ -670,7 +688,7 @@ function initRewrite(view, hero) {
 
         if (!card.hidden) {
             keepOwnWords();
-            defineButton.focus();
+            defineButton.focus({ preventScroll: true });
             return;
         }
         if (menu.hidden) return;
@@ -678,12 +696,12 @@ function initRewrite(view, hero) {
         const openRow = groupRows.find((row) => row.classList.contains("is-open"));
         if (openRow) {
             openGroup(null);
-            openRow.focus();
+            openRow.focus({ preventScroll: true });
             return;
         }
         closeMenu();
         hero.setState(view, "selected");
-        defineButton.focus();
+        defineButton.focus({ preventScroll: true });
     });
 
     return keepOwnWords;
@@ -695,9 +713,11 @@ export function initEditorHero(root) {
     const status = root.querySelector("[data-status]");
     const resetButton = root.querySelector("[data-reset]");
     const crumb = root.querySelector("[data-crumb]");
+    const crumbProject = root.querySelector("[data-crumb-project]");
     const count = root.querySelector("[data-count]");
     const scenesToggle = root.querySelector("[data-scenes-toggle]");
     const chapterRows = [...root.querySelectorAll("[data-chapter-row]")];
+    const projectPages = [...root.querySelectorAll("[data-project-pages]")];
     const firstStates = new Map([...views].map(([part, view]) => [part, view.dataset.state]));
     // Where Back on the Writing record leads: the page that was open before it.
     let editorPart = root.dataset.part;
@@ -715,17 +735,23 @@ export function initEditorHero(root) {
         const { state } = view.dataset;
         status.textContent = view.dataset[`status${state[0].toUpperCase()}${state.slice(1)}`];
         resetButton.hidden = state === firstStates.get(view.dataset.view);
+        crumbProject.textContent = view.dataset.project;
         crumb.textContent = view.dataset.chapter;
+        for (const pages of projectPages) pages.hidden = pages.dataset.projectPages !== view.dataset.project;
         scenesToggle.setAttribute("aria-pressed", String(view.dataset.panel === "open"));
         for (const row of chapterRows) row.classList.toggle("is-current", row.textContent === view.dataset.chapter);
         showCount(view);
     };
 
     const recordView = views.get("record");
+    const record = createRecord(recordView, (visitWords) => {
+        recordView.dataset.statusResting = recordView.dataset.statusSome.replace("{words}", visitWords);
+    });
     const hero = {
-        record: createRecord(recordView, (visitWords) => {
-            recordView.dataset.statusResting = recordView.dataset.statusSome.replace("{words}", visitWords);
-        }),
+        // The app keeps a Writing record per project, and the sample shows the novel's only.
+        countFeldarWords(view, words) {
+            if (view.dataset.project === recordView.dataset.project) record.add(words);
+        },
         setState(view, state) {
             view.dataset.state = state;
             if (view === onScreen()) showView(view);
@@ -736,6 +762,7 @@ export function initEditorHero(root) {
         plan: initPlan(views.get("plan"), hero),
         continue: initContinue(views.get("continue"), hero),
         rewrite: initRewrite(views.get("rewrite"), hero),
+        essay: initRewrite(views.get("essay"), hero),
     };
 
     const select = (tab) => {
@@ -779,13 +806,13 @@ export function initEditorHero(root) {
         if (!move) return;
         event.preventDefault();
         const next = tabs[(tabs.indexOf(document.activeElement) + move + tabs.length) % tabs.length];
-        next.focus();
+        next.focus({ preventScroll: true });
         select(next);
     });
 
     resetButton.addEventListener("click", () => {
         resets[root.dataset.part]();
-        tabFor(root.dataset.part).focus();
+        tabFor(root.dataset.part).focus({ preventScroll: true });
     });
 
     showView(onScreen());

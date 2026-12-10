@@ -1504,6 +1504,81 @@ button.app-rewrite-tool:hover {
     overflow-y: auto;
 }
 
+/* The Mac app. Its window has an inset title bar (desktop/src/mainWindow.ts): the traffic
+   lights at 18, 17, and Back, Forward and the sidebar toggle on their 23px centre line,
+   ending where the brand row's actions end (DesktopTitleBarControls). The sidebar keeps a
+   32px strip and a 4px gap above its brand row for them (DesktopTitleBarSpacer), and the
+   brand row keeps only Search, the toggle having moved up. Hidden everywhere else. */
+.app-titlebar {
+    display: none;
+}
+
+.app[data-shell="mac"] {
+    position: relative;
+}
+
+.app[data-shell="mac"] .app-titlebar {
+    display: block;
+}
+
+.app-lights {
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+
+.app-lights i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
+
+.app-lights i:nth-child(2) {
+    background: #febc2e;
+}
+
+.app-lights i:nth-child(3) {
+    background: #28c840;
+}
+
+.app-titlebar-controls {
+    position: absolute;
+    top: 10px;
+    left: 182px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+}
+
+.app-titlebar-controls .is-disabled {
+    opacity: 0.4;
+}
+
+.app[data-shell="mac"] .app-sidebar::before {
+    content: "";
+    flex: 0 0 32px;
+    margin-bottom: 4px;
+}
+
+.app[data-shell="mac"] .app-brand-actions .app-iconbox:last-child {
+    display: none;
+}
+
+/* The record page has no sidebar, so the controls go with it, and its Back button keeps
+   clear of the lights. */
+[data-part="record"] .app[data-shell="mac"] .app-titlebar-controls {
+    display: none;
+}
+
+[data-part="record"] .app[data-shell="mac"] .app-record-back {
+    top: 60px;
+}
+
 .app-record-back {
     position: absolute;
     top: 24px;

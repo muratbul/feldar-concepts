@@ -1,0 +1,321 @@
+/* The cards, under the hero and after Sage. Each part of the app has a card of its own, about
+   a screen tall: its copy in a side column and the part of the app beside it at its own
+   size, on a plate. Light and ink cards take turns, and the side cards change sides, so each
+   reads as a new stop. A wide card puts its copy over a stage that runs the card's whole
+   width. */
+.sv-cards {
+    display: grid;
+    gap: 24px;
+    padding-inline: var(--sv-gutter);
+}
+
+.sv-card {
+    --sv-card-pad: clamp(24px, 4vw, 56px);
+    --sv-card-copy: 340px;
+    --sv-card-soft: var(--sv-soft);
+    --sv-card-rule: var(--sv-rule);
+    --sv-card-plate: var(--sv-well);
+    display: grid;
+    grid-template-columns: minmax(0, var(--sv-card-copy)) minmax(0, 1fr);
+    gap: 40px 56px;
+    align-items: center;
+    width: 100%;
+    max-width: var(--sv-max);
+    /* About a screen, less the bar and the gap between cards, and never taller than the
+       parts need. */
+    min-height: min(860px, 100svh - 64px - 48px);
+    margin-inline: auto;
+    padding: var(--sv-card-pad);
+    border: 1px solid var(--sv-rule);
+    border-radius: 28px;
+    background: var(--sv-surface);
+    scroll-margin-top: 80px;
+}
+
+.sv-card--ink {
+    --sv-card-soft: #b9b3a9;
+    --sv-card-rule: rgb(255 255 255 / 0.12);
+    --sv-card-plate: #22201d;
+    border-color: transparent;
+    background-color: var(--sv-ink);
+    background-image: conic-gradient(at 2px 2px, transparent 0 75%, rgb(255 255 255 / 0.07) 0);
+    background-size: 28px 28px;
+    color: #f3efe6;
+}
+
+/* The second card turns the other way: the part on the left, the copy on the right. */
+.sv-card--flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--sv-card-copy));
+}
+
+.sv-card--flip .sv-card-copy {
+    order: 2;
+}
+
+.sv-card--wide {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+}
+
+.sv-card--wide .sv-card-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 440px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 24px 64px;
+}
+
+.sv-card-lead {
+    margin-top: 18px;
+    color: var(--sv-card-soft);
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+.sv-card--wide .sv-card-lead {
+    margin-top: 0;
+}
+
+.sv-card-points {
+    display: grid;
+    gap: 20px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--sv-card-rule);
+}
+
+.sv-card-point dt {
+    font-weight: 500;
+}
+
+.sv-card-point dd {
+    margin-top: 4px;
+    color: var(--sv-card-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.sv-card-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.sv-card-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* The plate the part stands on, filling the card's height. A part keeps its own size and
+   fit.js zooms it only where the plate is narrower. */
+.sv-card-stage {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    align-self: stretch;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 20px;
+    background: var(--sv-card-plate);
+}
+
+.sv-card-stage .app-piece {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 30px 60px -36px rgb(30 25 15 / 0.45);
+}
+
+.sv-card-stage > .sg-foot {
+    justify-self: start;
+    min-height: 20px;
+}
+
+/* Instruct: the composer floats over the paragraph above the selection, as in the app, so
+   the page gives it the room it takes there. */
+.sv-card-try {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+}
+
+.sv-card-try .app-piece--instruct {
+    --sv-fit: 608;
+    padding-bottom: 32px;
+}
+
+/* The record page runs on past its chart; the card shows it down to the chart and fades. */
+.sv-card .app-piece--record {
+    --sv-fit: 760;
+    max-height: 640px;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+}
+
+/* The Canvas runs the whole card, cut to the three rows of cards. Zoomed, it shows more of
+   the board rather than less of it, as the app's own zoom does. */
+#fiction .sv-card-stage {
+    padding: 0;
+    overflow: hidden;
+}
+
+.sv-card .app-piece--board {
+    --sv-fit: 1200;
+    width: 100%;
+    height: 620px;
+    border: 0;
+    border-radius: 20px;
+}
+
+.sv-card .app-board .app-card {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.sv-card .app-board .app-card[data-dragging] {
+    z-index: 2;
+    cursor: grabbing;
+}
+
+/* Two parts side by side, their tops in line, zoomed together. */
+.sv-card-pair {
+    --sv-fit: 1112;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.sv-card-piece .app-piece--checks {
+    width: 608px;
+}
+
+.sv-card-piece .app-piece--chat {
+    width: 480px;
+}
+
+/* Also in Feldar: a line for each of the other parts, three to a row. */
+/* Lines of text only, so it takes the height they need rather than a screen's. */
+.sv-card--grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    min-height: 0;
+}
+
+.sv-also {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 48px;
+}
+
+.sv-also-item {
+    padding-top: 24px;
+    border-top: 1px solid var(--sv-card-rule);
+}
+
+.sv-also-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--sv-well);
+}
+
+.sv-also-name {
+    margin-top: 16px;
+    font-family: var(--sv-serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.sv-also-text {
+    max-width: 22rem;
+    margin-top: 6px;
+    color: var(--sv-card-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+/* Below this the parts would fall under three quarters of their size beside the copy, so
+   each card puts its copy above its part. */
+@media (max-width: 1240px) {
+    .sv-card,
+    .sv-card--flip {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .sv-card--flip .sv-card-copy {
+        order: 0;
+    }
+
+    .sv-card-copy {
+        max-width: 40rem;
+    }
+
+    .sv-card--wide .sv-card-copy {
+        max-width: none;
+    }
+
+    /* Too narrow for the two parts beside each other, so the chat goes under the page. */
+    .sv-card-pair {
+        --sv-fit: 608;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 960px) {
+    .sv-card--wide .sv-card-copy {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sv-also {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .sv-cards {
+        gap: 16px;
+    }
+
+    .sv-card {
+        --sv-card-pad: 16px;
+        border-radius: 22px;
+    }
+
+    .sv-card-copy {
+        padding: 8px 4px 0;
+    }
+
+    .sv-card-stage {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    /* Zoomed to a phone, the parts would be too small to read. The page, the record and the
+       chat reflow to the plate as the app's own narrow layouts do, so they keep their size;
+       the board shows the part around Nell Ashby's card at a size a finger can move. */
+    .sv-card-try .app-piece--instruct,
+    .sv-card .app-piece--record,
+    .sv-card-pair {
+        --sv-fit: 280;
+    }
+
+    .sv-card .app-piece--board {
+        --sv-fit: 420;
+        height: 520px;
+    }
+
+    .sv-card-pair,
+    .sv-card-piece,
+    .sv-card-piece .app-piece--checks,
+    .sv-card-piece .app-piece--chat {
+        width: 100%;
+    }
+
+    .sv-also {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}

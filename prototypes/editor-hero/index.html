@@ -65,10 +65,11 @@
                     <canvas class="eh-ground" data-ink-ground aria-hidden="true"></canvas>
                     <div class="rv-wrap">
                         <div class="eh-stage" data-ink-clear>
-                            <!-- In the order of the chapters they open in the sidebar: The Ledger,
-                                 Pryce's Gate, Hard Frost, then the record of the whole book. -->
-                            <div class="eh-parts" role="tablist" aria-label="Things to try in the sample book">
+                            <!-- In the order of the pages they open in the sidebar: The Ledger, an essay
+                                 in a second project, Pryce's Gate, Hard Frost, then the novel's record. -->
+                            <div class="eh-parts" role="tablist" aria-label="Things to try in the sample library">
                                 <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-rewrite" aria-controls="eh-view-rewrite" aria-selected="true" data-part="rewrite">Rewrite a passage</button>
+                                <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-essay" aria-controls="eh-view-essay" aria-selected="false" tabindex="-1" data-part="essay">Revise an essay</button>
                                 <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-continue" aria-controls="eh-view-continue" aria-selected="false" tabindex="-1" data-part="continue">Continue from here</button>
                                 <button type="button" class="eh-part rv-part--plan" role="tab" id="eh-tab-plan" aria-controls="eh-view-plan" aria-selected="false" tabindex="-1" data-part="plan">Plan scenes</button>
                                 <button type="button" class="eh-part rv-part--keep" role="tab" id="eh-tab-record" aria-controls="eh-view-record" aria-selected="false" tabindex="-1" data-part="record">Writing record</button>
@@ -76,6 +77,16 @@
 
                             <!-- The app window, drawn from the production source. See app-window.css. -->
                             <div class="app">
+                                <!-- The Mac app's title bar, shown only where a page draws the window as
+                                     the Mac app (data-shell="mac"): see app-window.css. -->
+                                <div class="app-titlebar" aria-hidden="true">
+                                    <span class="app-lights"><i></i><i></i><i></i></span>
+                                    <span class="app-titlebar-controls">
+                                        <span class="app-iconbox"><svg class="app-icon"><use href="app-icons.svg#back" /></svg></span>
+                                        <span class="app-iconbox is-disabled"><svg class="app-icon"><use href="app-icons.svg#forward" /></svg></span>
+                                        <span class="app-iconbox"><svg class="app-icon"><use href="app-icons.svg#sidebar" /></svg></span>
+                                    </span>
+                                </div>
                                 <div class="app-sidebar">
                                     <div class="app-brand">
                                         <svg class="app-wordmark" aria-hidden="true"><use href="app-icons.svg#wordmark" /></svg>
@@ -89,13 +100,25 @@
                                         <p class="app-row"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#canvas" /></svg>Canvas</p>
                                         <p class="app-row"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#new-page" /></svg>New page</p>
                                     </div>
-                                    <p class="app-book">The Winter Ledger</p>
-                                    <div class="app-chapters">
-                                        <p class="app-row" data-chapter-row>The Burying Field</p>
-                                        <button type="button" class="app-row is-current" data-chapter-row data-open-part="rewrite">The Ledger</button>
-                                        <button type="button" class="app-row" data-chapter-row data-open-part="continue">Pryce's Gate</button>
-                                        <button type="button" class="app-row" data-chapter-row data-open-part="plan">Hard Frost</button>
-                                        <p class="app-row" data-chapter-row>Wassail</p>
+                                    <!-- The sidebar lists the pages of the open project only, as the app's
+                                         ProjectNav does, so the essay's project has a list of its own. -->
+                                    <div data-project-pages="The Winter Ledger">
+                                        <p class="app-book">The Winter Ledger</p>
+                                        <div class="app-chapters">
+                                            <p class="app-row" data-chapter-row>The Burying Field</p>
+                                            <button type="button" class="app-row is-current" data-chapter-row data-open-part="rewrite">The Ledger</button>
+                                            <button type="button" class="app-row" data-chapter-row data-open-part="continue">Pryce's Gate</button>
+                                            <button type="button" class="app-row" data-chapter-row data-open-part="plan">Hard Frost</button>
+                                            <p class="app-row" data-chapter-row>Wassail</p>
+                                        </div>
+                                    </div>
+                                    <div data-project-pages="Essays" hidden>
+                                        <p class="app-book">Essays</p>
+                                        <div class="app-chapters">
+                                            <p class="app-row" data-chapter-row>The orchard in January</p>
+                                            <button type="button" class="app-row" data-chapter-row data-open-part="essay">On keeping accounts</button>
+                                            <p class="app-row" data-chapter-row>Letters I did not send</p>
+                                        </div>
                                     </div>
                                     <div class="app-user" aria-hidden="true">
                                         <span class="app-avatar">R</span>
@@ -107,7 +130,7 @@
                                 <div class="app-panel">
                                     <div class="app-header">
                                         <p class="app-crumb">
-                                            <span>The Winter Ledger</span>
+                                            <span data-crumb-project>The Winter Ledger</span>
                                             <svg class="app-slash" aria-hidden="true"><use href="app-icons.svg#slash" /></svg>
                                             <span class="app-crumb-page" data-crumb>The Ledger</span>
                                         </p>
@@ -130,6 +153,7 @@
                                         aria-labelledby="eh-tab-plan"
                                         data-view="plan"
                                         data-chapter="Hard Frost"
+                                        data-project="The Winter Ledger"
                                         data-state="empty"
                                         data-panel="open"
                                         data-status-empty="An empty chapter in the sample book. Press Generate scenes."
@@ -278,6 +302,7 @@
                                         aria-labelledby="eh-tab-continue"
                                         data-view="continue"
                                         data-chapter="Pryce's Gate"
+                                        data-project="The Winter Ledger"
                                         data-state="pending"
                                         data-status-pending="A suggestion is waiting on a sample chapter. Try Accept, Revise or Dismiss."
                                         data-status-accepted="Accepted. The lines are part of the chapter now, and counted in the Writing record."
@@ -330,6 +355,7 @@
                                         aria-labelledby="eh-tab-rewrite"
                                         data-view="rewrite"
                                         data-chapter="The Ledger"
+                                        data-project="The Winter Ledger"
                                         data-state="selected"
                                         data-status-selected="A passage is selected. Open Define and pick a rewrite."
                                         data-status-choosing="This sample has one rewrite ready in each group. They are Tighten, Deepen description and Add foreshadowing."
@@ -401,6 +427,88 @@
                                         <template data-rewrite-text="foreshadow" data-label="Add Foreshadowing">She sat with the book open on her knees while the kitchen clock went on with its business. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows, and the old trees stood in it with their arms raised, as if someone had asked them a question <mark>they had been told, long ago, not to answer</mark>.</template>
                                     </div>
 
+                                    <!-- Revise an essay: the same rewrite menu on a page in a second project. Only
+                                         rewrites that suit any writing are prepared; the fiction ones stay drawn. -->
+                                    <div
+                                        class="app-view"
+                                        id="eh-view-essay"
+                                        role="tabpanel"
+                                        aria-labelledby="eh-tab-essay"
+                                        data-view="essay"
+                                        data-chapter="On keeping accounts"
+                                        data-project="Essays"
+                                        data-state="selected"
+                                        data-status-selected="An essay in a second project, with a long sentence selected. Open Define and pick a rewrite."
+                                        data-status-choosing="This sample has three rewrites ready for the essay. They are Tighten, Clarify and Strengthen voice."
+                                        data-status-rewriting="Feldar is rewriting the passage."
+                                        data-status-rewritten="The new words are marked. Apply the rewrite, or press the bin to keep your own."
+                                        data-status-applied="Applied. The new words are counted in this project's Writing record."
+                                        hidden
+                                    >
+                                        <div class="app-scroll">
+                                            <span class="app-checks" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span>
+                                            <div class="app-column">
+                                                <div class="app-prose">
+                                                    <p data-prose>My grandmother kept her accounts in a school exercise book with a blue cover. Every Friday she wrote down what came in and what went out, to the penny, and drew a line under it with a ruler.</p>
+                                                    <div class="app-select">
+                                                        <div class="app-bubble" data-bubble>
+                                                            <span class="app-bubble-item">Ask<span class="app-bubble-ask" aria-hidden="true"></span></span>
+                                                            <span class="app-bubble-divider" aria-hidden="true"></span>
+                                                            <span class="app-bubble-item"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#instruct" /></svg>Instruct</span>
+                                                            <button type="button" class="app-bubble-item" data-define aria-expanded="false" aria-controls="eh-essay-define-menu"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#define" /></svg>Define</button>
+                                                            <span class="app-bubble-icon" aria-hidden="true"><svg class="app-icon app-icon--16"><use href="app-icons.svg#ellipsis" /></svg></span>
+                                                            <span class="app-bubble-divider" aria-hidden="true"></span>
+                                                            <span class="app-bubble-icon" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#highlight" /></svg></span>
+                                                            <svg class="app-bubble-pointer" aria-hidden="true"><use href="app-icons.svg#pointer-down" /></svg>
+                                                        </div>
+                                                        <div class="app-darkmenu app-darkmenu--groups" id="eh-essay-define-menu" data-define-menu hidden>
+                                                            <button type="button" class="app-darkmenu-row" data-group="polish"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#polish" /></svg>Polish</button>
+                                                            <button type="button" class="app-darkmenu-row" data-group="deepen"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#deepen" /></svg>Deepen</button>
+                                                            <button type="button" class="app-darkmenu-row" data-group="enhance"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#enhance" /></svg>Enhance</button>
+                                                        </div>
+                                                        <div class="app-darkmenu app-darkmenu--list" data-level="polish" hidden>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Smooth flow</span>
+                                                            <button type="button" class="app-darkmenu-row" data-rewrite="tighten">Tighten</button>
+                                                            <button type="button" class="app-darkmenu-row" data-rewrite="clarify">Clarify</button>
+                                                        </div>
+                                                        <div class="app-darkmenu app-darkmenu--list" data-level="deepen" hidden>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Deepen description</span>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Add interiority</span>
+                                                            <button type="button" class="app-darkmenu-row" data-rewrite="voice">Strengthen voice</button>
+                                                        </div>
+                                                        <div class="app-darkmenu app-darkmenu--list" data-level="enhance" hidden>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Add foreshadowing</span>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Improve dialogue</span>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Change POV</span>
+                                                            <span class="app-darkmenu-row app-darkmenu-row--away">Change tense</span>
+                                                        </div>
+                                                        <p data-prose><span class="app-range" data-passage>I think that what the book really was, if I am being honest about it, was not so much a record of money as a kind of way of being sure that the week had actually happened, and that she had been there for all of it, and had paid for it.</span></p>
+                                                        <div class="app-rewrite" data-card hidden>
+                                                            <p class="app-rewrite-bar">
+                                                                <span data-card-title></span>
+                                                                <img src="../../assets/ui/icon-minus-faint-16.svg" alt="" width="16" height="16" />
+                                                            </p>
+                                                            <div class="app-rewrite-body">
+                                                                <p class="app-rewrite-text" data-card-text></p>
+                                                                <div class="app-rewrite-foot" data-card-foot hidden>
+                                                                    <span class="app-rewrite-refine" aria-hidden="true">Refine</span>
+                                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-redo-18.svg" alt="" width="18" height="18" /></span>
+                                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-insert-18.svg" alt="" width="18" height="18" /></span>
+                                                                    <button type="button" class="app-rewrite-tool" data-keep aria-label="Discard the rewrite and keep your own words"><img src="../../assets/ui/icon-trash-18.svg" alt="" width="18" height="18" /></button>
+                                                                    <button type="button" class="app-rewrite-apply" data-apply>Apply<img src="../../assets/ui/icon-enter-white-15.svg" alt="" width="15" height="15" /></button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <p data-prose>When she died we found forty-one of them in a biscuit tin. Nobody could bring themselves to throw them away, and nobody could think what else to do with them, so they went up into my loft, where they still are.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <template data-rewrite-text="tighten" data-label="Tighten"><mark>The book was less</mark> a record of money <mark>than</mark> a way of being sure the week had happened, and that she had been there for all of it, and had paid for it.</template>
+                                        <template data-rewrite-text="clarify" data-label="Clarify"><mark>The book was not really about money.</mark> It was <mark>her</mark> way of being sure the week had happened, that she had been there for all of it, and that she had paid for it.</template>
+                                        <template data-rewrite-text="voice" data-label="Strengthen Voice"><mark>It was never about the money.</mark> The book was how she made sure the week had happened, that she had been there for all of it, <mark>and that every day of it was paid for.</mark></template>
+                                    </div>
+
                                     <!-- Writing record: a page of its own in the app, without the sidebar or header -->
                                     <div
                                         class="app-view"
@@ -409,6 +517,7 @@
                                         aria-labelledby="eh-tab-record"
                                         data-view="record"
                                         data-chapter="The Ledger"
+                                        data-project="The Winter Ledger"
                                         data-state="resting"
                                         data-status-resting="A private count of the words you typed and the words that came from Feldar."
                                         data-status-some="{words} of Feldar's words here are from this visit, counted because you accepted or applied them."
@@ -527,7 +636,7 @@
                             <div class="eh-foot">
                                 <p class="eh-status" role="status" data-status>A suggestion is waiting on a sample chapter.</p>
                                 <button type="button" class="eh-reset" data-reset hidden>Start again</button>
-                                <p class="eh-sample">A sample book with prepared responses. Nothing here uses credits.</p>
+                                <p class="eh-sample">A sample library with prepared responses. Nothing here uses credits.</p>
                             </div>
                         </div>
                     </div>

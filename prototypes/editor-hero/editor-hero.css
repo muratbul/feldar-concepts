@@ -2967,6 +2967,81 @@ button.app-rewrite-tool:hover {
     overflow-y: auto;
 }
 
+/* The Mac app. Its window has an inset title bar (desktop/src/mainWindow.ts): the traffic
+   lights at 18, 17, and Back, Forward and the sidebar toggle on their 23px centre line,
+   ending where the brand row's actions end (DesktopTitleBarControls). The sidebar keeps a
+   32px strip and a 4px gap above its brand row for them (DesktopTitleBarSpacer), and the
+   brand row keeps only Search, the toggle having moved up. Hidden everywhere else. */
+.app-titlebar {
+    display: none;
+}
+
+.app[data-shell="mac"] {
+    position: relative;
+}
+
+.app[data-shell="mac"] .app-titlebar {
+    display: block;
+}
+
+.app-lights {
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+
+.app-lights i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
+
+.app-lights i:nth-child(2) {
+    background: #febc2e;
+}
+
+.app-lights i:nth-child(3) {
+    background: #28c840;
+}
+
+.app-titlebar-controls {
+    position: absolute;
+    top: 10px;
+    left: 182px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+}
+
+.app-titlebar-controls .is-disabled {
+    opacity: 0.4;
+}
+
+.app[data-shell="mac"] .app-sidebar::before {
+    content: "";
+    flex: 0 0 32px;
+    margin-bottom: 4px;
+}
+
+.app[data-shell="mac"] .app-brand-actions .app-iconbox:last-child {
+    display: none;
+}
+
+/* The record page has no sidebar, so the controls go with it, and its Back button keeps
+   clear of the lights. */
+[data-part="record"] .app[data-shell="mac"] .app-titlebar-controls {
+    display: none;
+}
+
+[data-part="record"] .app[data-shell="mac"] .app-record-back {
+    top: 60px;
+}
+
 .app-record-back {
     position: absolute;
     top: 24px;
@@ -4929,6 +5004,88 @@ html:not([data-view="machine"]) .machine-mode-toggle:hover {
     white-space: nowrap;
 }
 
+/* The working composer: a field, the send button, and once the field has text a toolbar with
+   the model trigger (spec 2.3 to 2.5). The suggestions are buttons that fill the field. */
+.app-composer-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 28px;
+}
+
+.app-composer-input {
+    width: 100%;
+    min-height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--app-dark-text);
+    font: inherit;
+    letter-spacing: inherit;
+    resize: none;
+    overflow: hidden;
+    outline: none;
+}
+
+.app-composer-input::placeholder {
+    color: var(--app-text-placeholder-dark);
+    opacity: 1;
+}
+
+.app-composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-composer[data-expanded] .app-composer-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 6px;
+}
+
+.app-composer[data-expanded] .app-composer-label {
+    padding: 6px;
+}
+
+.app-composer-model {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    color: #b8b8b8;
+}
+
+button.app-composer-send:enabled {
+    background: var(--app-dark-text);
+    color: var(--app-text);
+    cursor: pointer;
+}
+
+button.app-composer-send:enabled:hover {
+    background: #e4e4e4;
+}
+
+button.app-composer-chip {
+    cursor: pointer;
+}
+
+button.app-composer-chip:hover {
+    background: var(--app-dark-hover);
+    color: var(--app-dark-text);
+}
+
+/* The range a composer acts on keeps the held paint while the composer is open. */
+[data-state="composing"] .app-range,
+[data-state="ready"] .app-range {
+    background: var(--app-hover);
+    box-shadow: 0 0 0 0.1em var(--app-hover);
+}
+
 /* Voice & Style: the Voice conditioning card in Settings. */
 .app-piece--settings {
     width: min(100%, 776px);
@@ -5744,7 +5901,7 @@ html:not([data-view="machine"]) .machine-mode-toggle:hover {
 /* The strip of things to try, each under a rule in its part's cloth. */
 .eh-parts {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .eh-part {
@@ -5832,6 +5989,10 @@ html:not([data-view="machine"]) .machine-mode-toggle:hover {
 
     .eh-part:nth-child(odd) {
         border-left: 0;
+    }
+
+    .eh-part:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 
     .eh-sample {

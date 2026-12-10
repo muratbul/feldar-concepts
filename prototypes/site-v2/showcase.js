@@ -1,0 +1,93 @@
+// The showcase experiment on site v2: the same sections, with the hero split into the pitch
+// and a desktop holding the Mac app, the editor playing itself, and every section a screen.
+import { mountPieces } from "./app-pieces.js";
+import { autoplay } from "./autoplay.js";
+import { initCanvas } from "./canvas.js";
+import { mountEditor } from "./editor-window.js";
+import { linkFeatures } from "./features.js";
+import { fitParts } from "./fit.js";
+import { initInstruct } from "./instruct.js";
+import { initKeys } from "./keys.js";
+import { initKeysGl } from "./keys-gl.js";
+import { initPlaneGl } from "./plane-gl.js";
+import { initPlans } from "./plans.js";
+import { initLineReveal } from "./reveal.js";
+import { initSage } from "./sage.js";
+import { dressTries, linkTries } from "./tries.js";
+
+// The window keeps the app's own size and is zoomed to the desktop, leaving the wallpaper
+// round it. Its height is the editor's plus the Mac app's 36px title bar strip.
+const WINDOW_WIDTH = 1028;
+const WINDOW_HEIGHT = 760 + 36;
+const DESKTOP_MARGIN = 48;
+
+// The review switch: each link changes one setting and keeps the other, and the current
+// look and rendering are marked. ?render=css shows the CSS 3D scenes in place of WebGL.
+const settings = new URLSearchParams(location.search);
+const rendering = settings.get("render") === "css" ? "css" : "webgl";
+
+function linkReviewSwitch() {
+    const current = { look: document.documentElement.dataset.look, render: rendering };
+    for (const option of document.querySelectorAll("[data-look-option], [data-render-option]")) {
+        const [name, value] = option.dataset.lookOption
+            ? ["look", option.dataset.lookOption]
+            : ["render", option.dataset.renderOption];
+        const next = new URLSearchParams(settings);
+        next.set(name, value);
+        option.href = `?${next}`;
+        if (current[name] === value) option.setAttribute("aria-current", "page");
+    }
+}
+
+// The editor's parts arrive together; each goes to its slot in the hero. They stay inside
+// the hero, which the editor listens on.
+function placeParts(hero) {
+    hero.querySelector('[data-slot="parts"]').append(hero.querySelector(":scope > .eh-parts"));
+    hero.querySelector('[data-slot="window"]').append(hero.querySelector(":scope > .app"));
+    hero.querySelector('[data-slot="foot"]').append(hero.querySelector(":scope > .eh-foot"));
+}
+
+// On a phone the zoomed window would be too small to read or press, so there it takes the
+// desktop's width in the app's narrow layout, unzoomed (showcase.css).
+function fitWindow(screen, appWindow) {
+    const phone = window.matchMedia("(max-width: 760px)");
+    const fit = () => {
+        const zoom = Math.min(
+            1,
+            (screen.clientWidth - 2 * DESKTOP_MARGIN) / WINDOW_WIDTH,
+            (screen.clientHeight - 2 * DESKTOP_MARGIN) / WINDOW_HEIGHT,
+        );
+        appWindow.style.zoom = phone.matches ? "1" : String(zoom);
+    };
+    new ResizeObserver(fit).observe(screen);
+    phone.addEventListener("change", fit);
+}
+
+linkReviewSwitch();
+initSage(document.querySelector("[data-sage-stage]").closest("section"));
+initLineReveal(document);
+initPlans(document.querySelector("[data-plans]"));
+initInstruct(document.querySelector("#write"));
+
+const hero = document.querySelector("[data-editor-mount]");
+const features = linkFeatures(document.querySelector("[data-features]"));
+const main = document.querySelector("main");
+
+await Promise.all([mountEditor(hero), mountPieces(main), initKeys(document.querySelector("[data-keys]"))]);
+
+placeParts(hero);
+dressTries(hero);
+linkTries(hero, hero);
+fitParts(main);
+initCanvas(main.querySelector("[data-canvas]"));
+
+const appWindow = hero.querySelector(".app");
+appWindow.dataset.shell = "mac";
+fitWindow(hero.querySelector('[data-slot="window"]'), appWindow);
+autoplay(hero);
+
+// The WebGL scenes come last, so nothing else waits on them; the CSS scenes under them stay
+// where WebGL2 is missing or the review switch asks for CSS.
+if (rendering === "webgl") {
+    await Promise.all([initPlaneGl(document.querySelector(".sx-plane-scene"), document.querySelector("[data-plane-pause]")), initKeysGl(document.querySelector("[data-keys]"), features)]);
+}

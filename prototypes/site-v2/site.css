@@ -2105,6 +2105,81 @@ button.app-rewrite-tool:hover {
     overflow-y: auto;
 }
 
+/* The Mac app. Its window has an inset title bar (desktop/src/mainWindow.ts): the traffic
+   lights at 18, 17, and Back, Forward and the sidebar toggle on their 23px centre line,
+   ending where the brand row's actions end (DesktopTitleBarControls). The sidebar keeps a
+   32px strip and a 4px gap above its brand row for them (DesktopTitleBarSpacer), and the
+   brand row keeps only Search, the toggle having moved up. Hidden everywhere else. */
+.app-titlebar {
+    display: none;
+}
+
+.app[data-shell="mac"] {
+    position: relative;
+}
+
+.app[data-shell="mac"] .app-titlebar {
+    display: block;
+}
+
+.app-lights {
+    position: absolute;
+    top: 17px;
+    left: 18px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+
+.app-lights i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
+}
+
+.app-lights i:nth-child(2) {
+    background: #febc2e;
+}
+
+.app-lights i:nth-child(3) {
+    background: #28c840;
+}
+
+.app-titlebar-controls {
+    position: absolute;
+    top: 10px;
+    left: 182px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+}
+
+.app-titlebar-controls .is-disabled {
+    opacity: 0.4;
+}
+
+.app[data-shell="mac"] .app-sidebar::before {
+    content: "";
+    flex: 0 0 32px;
+    margin-bottom: 4px;
+}
+
+.app[data-shell="mac"] .app-brand-actions .app-iconbox:last-child {
+    display: none;
+}
+
+/* The record page has no sidebar, so the controls go with it, and its Back button keeps
+   clear of the lights. */
+[data-part="record"] .app[data-shell="mac"] .app-titlebar-controls {
+    display: none;
+}
+
+[data-part="record"] .app[data-shell="mac"] .app-record-back {
+    top: 60px;
+}
+
 .app-record-back {
     position: absolute;
     top: 24px;
@@ -3297,6 +3372,88 @@ button.app-rewrite-tool:hover {
     white-space: nowrap;
 }
 
+/* The working composer: a field, the send button, and once the field has text a toolbar with
+   the model trigger (spec 2.3 to 2.5). The suggestions are buttons that fill the field. */
+.app-composer-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 28px;
+}
+
+.app-composer-input {
+    width: 100%;
+    min-height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--app-dark-text);
+    font: inherit;
+    letter-spacing: inherit;
+    resize: none;
+    overflow: hidden;
+    outline: none;
+}
+
+.app-composer-input::placeholder {
+    color: var(--app-text-placeholder-dark);
+    opacity: 1;
+}
+
+.app-composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-composer[data-expanded] .app-composer-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 6px;
+}
+
+.app-composer[data-expanded] .app-composer-label {
+    padding: 6px;
+}
+
+.app-composer-model {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    color: #b8b8b8;
+}
+
+button.app-composer-send:enabled {
+    background: var(--app-dark-text);
+    color: var(--app-text);
+    cursor: pointer;
+}
+
+button.app-composer-send:enabled:hover {
+    background: #e4e4e4;
+}
+
+button.app-composer-chip {
+    cursor: pointer;
+}
+
+button.app-composer-chip:hover {
+    background: var(--app-dark-hover);
+    color: var(--app-dark-text);
+}
+
+/* The range a composer acts on keeps the held paint while the composer is open. */
+[data-state="composing"] .app-range,
+[data-state="ready"] .app-range {
+    background: var(--app-hover);
+    box-shadow: 0 0 0 0.1em var(--app-hover);
+}
+
 /* Voice & Style: the Voice conditioning card in Settings. */
 .app-piece--settings {
     width: min(100%, 776px);
@@ -4330,6 +4487,328 @@ button.app-rewrite-tool:hover {
     }
 }
 
+/* The cards, under the hero and after Sage. Each part of the app has a card of its own, about
+   a screen tall: its copy in a side column and the part of the app beside it at its own
+   size, on a plate. Light and ink cards take turns, and the side cards change sides, so each
+   reads as a new stop. A wide card puts its copy over a stage that runs the card's whole
+   width. */
+.sv-cards {
+    display: grid;
+    gap: 24px;
+    padding-inline: var(--sv-gutter);
+}
+
+.sv-card {
+    --sv-card-pad: clamp(24px, 4vw, 56px);
+    --sv-card-copy: 340px;
+    --sv-card-soft: var(--sv-soft);
+    --sv-card-rule: var(--sv-rule);
+    --sv-card-plate: var(--sv-well);
+    display: grid;
+    grid-template-columns: minmax(0, var(--sv-card-copy)) minmax(0, 1fr);
+    gap: 40px 56px;
+    align-items: center;
+    width: 100%;
+    max-width: var(--sv-max);
+    /* About a screen, less the bar and the gap between cards, and never taller than the
+       parts need. */
+    min-height: min(860px, 100svh - 64px - 48px);
+    margin-inline: auto;
+    padding: var(--sv-card-pad);
+    border: 1px solid var(--sv-rule);
+    border-radius: 28px;
+    background: var(--sv-surface);
+    scroll-margin-top: 80px;
+}
+
+.sv-card--ink {
+    --sv-card-soft: #b9b3a9;
+    --sv-card-rule: rgb(255 255 255 / 0.12);
+    --sv-card-plate: #22201d;
+    border-color: transparent;
+    background-color: var(--sv-ink);
+    background-image: conic-gradient(at 2px 2px, transparent 0 75%, rgb(255 255 255 / 0.07) 0);
+    background-size: 28px 28px;
+    color: #f3efe6;
+}
+
+/* The second card turns the other way: the part on the left, the copy on the right. */
+.sv-card--flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--sv-card-copy));
+}
+
+.sv-card--flip .sv-card-copy {
+    order: 2;
+}
+
+.sv-card--wide {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+}
+
+.sv-card--wide .sv-card-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 440px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 24px 64px;
+}
+
+.sv-card-lead {
+    margin-top: 18px;
+    color: var(--sv-card-soft);
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+
+.sv-card--wide .sv-card-lead {
+    margin-top: 0;
+}
+
+.sv-card-points {
+    display: grid;
+    gap: 20px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--sv-card-rule);
+}
+
+.sv-card-point dt {
+    font-weight: 500;
+}
+
+.sv-card-point dd {
+    margin-top: 4px;
+    color: var(--sv-card-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.sv-card-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.sv-card-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* The plate the part stands on, filling the card's height. A part keeps its own size and
+   fit.js zooms it only where the plate is narrower. */
+.sv-card-stage {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    align-self: stretch;
+    min-width: 0;
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 20px;
+    background: var(--sv-card-plate);
+}
+
+.sv-card-stage .app-piece {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 30px 60px -36px rgb(30 25 15 / 0.45);
+}
+
+.sv-card-stage > .sg-foot {
+    justify-self: start;
+    min-height: 20px;
+}
+
+/* Instruct: the composer floats over the paragraph above the selection, as in the app, so
+   the page gives it the room it takes there. */
+.sv-card-try {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+}
+
+.sv-card-try .app-piece--instruct {
+    --sv-fit: 608;
+    padding-bottom: 32px;
+}
+
+/* The record page runs on past its chart; the card shows it down to the chart and fades. */
+.sv-card .app-piece--record {
+    --sv-fit: 760;
+    max-height: 640px;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+}
+
+/* The Canvas runs the whole card, cut to the three rows of cards. Zoomed, it shows more of
+   the board rather than less of it, as the app's own zoom does. */
+#fiction .sv-card-stage {
+    padding: 0;
+    overflow: hidden;
+}
+
+.sv-card .app-piece--board {
+    --sv-fit: 1200;
+    width: 100%;
+    height: 620px;
+    border: 0;
+    border-radius: 20px;
+}
+
+.sv-card .app-board .app-card {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.sv-card .app-board .app-card[data-dragging] {
+    z-index: 2;
+    cursor: grabbing;
+}
+
+/* Two parts side by side, their tops in line, zoomed together. */
+.sv-card-pair {
+    --sv-fit: 1112;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.sv-card-piece .app-piece--checks {
+    width: 608px;
+}
+
+.sv-card-piece .app-piece--chat {
+    width: 480px;
+}
+
+/* Also in Feldar: a line for each of the other parts, three to a row. */
+/* Lines of text only, so it takes the height they need rather than a screen's. */
+.sv-card--grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    min-height: 0;
+}
+
+.sv-also {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 48px;
+}
+
+.sv-also-item {
+    padding-top: 24px;
+    border-top: 1px solid var(--sv-card-rule);
+}
+
+.sv-also-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--sv-well);
+}
+
+.sv-also-name {
+    margin-top: 16px;
+    font-family: var(--sv-serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.sv-also-text {
+    max-width: 22rem;
+    margin-top: 6px;
+    color: var(--sv-card-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+/* Below this the parts would fall under three quarters of their size beside the copy, so
+   each card puts its copy above its part. */
+@media (max-width: 1240px) {
+    .sv-card,
+    .sv-card--flip {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .sv-card--flip .sv-card-copy {
+        order: 0;
+    }
+
+    .sv-card-copy {
+        max-width: 40rem;
+    }
+
+    .sv-card--wide .sv-card-copy {
+        max-width: none;
+    }
+
+    /* Too narrow for the two parts beside each other, so the chat goes under the page. */
+    .sv-card-pair {
+        --sv-fit: 608;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 960px) {
+    .sv-card--wide .sv-card-copy {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sv-also {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .sv-cards {
+        gap: 16px;
+    }
+
+    .sv-card {
+        --sv-card-pad: 16px;
+        border-radius: 22px;
+    }
+
+    .sv-card-copy {
+        padding: 8px 4px 0;
+    }
+
+    .sv-card-stage {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    /* Zoomed to a phone, the parts would be too small to read. The page, the record and the
+       chat reflow to the plate as the app's own narrow layouts do, so they keep their size;
+       the board shows the part around Nell Ashby's card at a size a finger can move. */
+    .sv-card-try .app-piece--instruct,
+    .sv-card .app-piece--record,
+    .sv-card-pair {
+        --sv-fit: 280;
+    }
+
+    .sv-card .app-piece--board {
+        --sv-fit: 420;
+        height: 520px;
+    }
+
+    .sv-card-pair,
+    .sv-card-piece,
+    .sv-card-piece .app-piece--checks,
+    .sv-card-piece .app-piece--chat {
+        width: 100%;
+    }
+
+    .sv-also {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}
+
 
 :root {
     --sv-ground: #fafafa;
@@ -4356,8 +4835,6 @@ button.app-rewrite-tool:hover {
     /* The window runs taller than the 600px capture, about as tall as the app stands on a
        laptop screen. It is never faded: its footers hold controls the tries use. */
     --sv-window-height: 760px;
-    /* The hero's Canvas cards, laid out at the app's own size. */
-    --sv-board-width: 616px;
 }
 
 /* A display set on a class would otherwise bring a hidden element back. The editor's
@@ -4481,36 +4958,23 @@ body {
     color: var(--sv-soft);
 }
 
-/* The held Canvas links between parts of the page, drawn by links.js over the whole page.
-   They run only through the space between two boxes, never over content. */
-.sv-links {
-    position: absolute;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    fill: none;
-    stroke: var(--app-board-line-held);
-    stroke-width: 2px;
-    stroke-dasharray: 4 5;
+/* The hero, and the space before the cards under it. */
+.sv-hero {
+    padding-bottom: 96px;
 }
 
-/* The top of the hero: the offer on the left, three Canvas cards on the right. */
+/* The top of the hero: the headline on the left, the offer on the right, their last lines
+   on one line, so the editor comes up on the first screen. */
 .sv-hero-top {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(0, 440px);
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px 64px;
     max-width: var(--sv-max);
     margin-inline: auto;
-    /* Tall enough to hold the Canvas cards (32px down, 440px tall, less this padding), so
-       the window under it never runs into them. */
-    min-height: 448px;
-    padding: 24px var(--sv-gutter) 0;
+    padding: 32px var(--sv-gutter) 0;
     box-sizing: content-box;
-}
-
-/* While the Canvas cards show, the offer keeps clear of them. */
-.sv-intro {
-    position: relative;
-    z-index: 2;
-    width: min(100%, 640px, 100% - var(--sv-board-width) - 48px);
 }
 
 .sv-title {
@@ -4523,7 +4987,6 @@ body {
 
 .sv-lead {
     max-width: 30rem;
-    margin-top: 18px;
     color: var(--sv-soft);
     font-size: 1.125rem;
     line-height: 1.5;
@@ -4534,24 +4997,6 @@ body {
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 22px;
-}
-
-.sv-board {
-    position: absolute;
-    top: 32px;
-    right: var(--sv-gutter);
-    width: var(--sv-board-width);
-    height: 440px;
-}
-
-.sv-board .app-card {
-    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.25);
-}
-
-.sv-board-lines {
-    position: absolute;
-    inset: 0;
-    overflow: visible;
 }
 
 /* Modes: the things to try in a section, in one white panel as the app's own menus are,
@@ -4722,6 +5167,8 @@ body {
     align-items: start;
     max-width: var(--sv-max);
     margin-inline: auto;
+    /* A card's link to a thing to try brings the editor up to just under the bar. */
+    scroll-margin-top: 88px;
 }
 
 .sv-stage .eh-parts {
@@ -4788,17 +5235,25 @@ body {
     }
 }
 
-@media (max-width: 1240px) {
-    .sv-board {
-        display: none;
+/* On a phone the window takes the column at its own size and the app's narrow layout;
+   site.js leaves it unzoomed there. */
+@media (max-width: 760px) {
+    .sv-window-cell .app {
+        width: 100%;
     }
+}
 
-    .sv-intro {
-        width: min(100%, 640px);
-    }
-
+/* Too narrow for the offer beside the headline, so it goes under it. */
+@media (max-width: 1100px) {
     .sv-hero-top {
-        min-height: 0;
+        grid-template-columns: minmax(0, 640px);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 720px) {
+    .sv-hero {
+        padding-bottom: 64px;
     }
 }
 
@@ -4813,8 +5268,7 @@ body {
 
 }
 
-/* Sage. The board ground runs on from the hero, and a held link leaves the editor's page
-   and drops into the section, so Sage reads as part of the same desk. */
+/* Sage, between the cards, on the board ground the page stands on. */
 .sv-sage {
     position: relative;
     /* Sage's glow in a phone's narrow margin may reach the screen edge, but never widens the
@@ -4880,26 +5334,7 @@ body {
     }
 }
 
-/* A statement between Sage and the connected book. */
-.sv-statement {
-    padding: 80px var(--sv-gutter) 160px;
-}
-
-.sv-statement-inner {
-    max-width: var(--sv-max);
-    margin-inline: auto;
-}
-
-/* It starts on the page's left edge, with the headings, at a reading measure. */
-.sv-statement-text {
-    max-width: 62rem;
-    font-family: var(--sv-serif);
-    font-size: clamp(1.625rem, 3.1vw, 2.75rem);
-    line-height: 1.32;
-    letter-spacing: -0.015em;
-}
-
-/* Line reveal, on the statement and the section headings: reveal.js splits the text into
+/* Line reveal, on the section headings and leads: reveal.js splits the text into
    its rendered lines, and each line inks in on its own scroll timeline as it rises from the
    bottom of the screen, so the text reads in at the pace of the scroll. Without scroll-driven
    animations, or with reduced motion asked for, the text simply stands. */
@@ -4931,168 +5366,8 @@ body {
     }
 }
 
-/* The connected book, on an ink band so the page changes key after the two light
-   sections. The board's dots carry on in a light ink, and each plate holds a piece of the
-   app at its own size, cut where the plate ends. */
-.sv-book {
-    --sv-book-ink: #151412;
-    --sv-book-plate: #22201d;
-    --sv-book-text: #f3efe6;
-    --sv-book-soft: #b9b3a9;
-    padding: 120px var(--sv-gutter) 180px;
-    background-color: var(--sv-book-ink);
-    background-image: conic-gradient(at 2px 2px, transparent 0 75%, rgb(255 255 255 / 0.07) 0);
-    background-size: 28px 28px;
-    color: var(--sv-book-text);
-}
-
-.sv-book-inner {
-    max-width: var(--sv-max);
-    margin-inline: auto;
-}
-
-.sv-book-head {
-    display: grid;
-    grid-template-columns: minmax(0, 560px) minmax(0, 440px);
-    justify-content: space-between;
-    align-items: end;
-    gap: 24px 64px;
-}
-
-.sv-book-lead {
-    color: var(--sv-book-soft);
-    font-size: 1.125rem;
-    line-height: 1.5;
-}
-
-.sv-plates {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 56px;
-}
-
-/* Each piece sits whole inside its plate, a card with its corners showing. Where a piece's
-   content runs on past the card, the content fades into the card's own white. */
-.sv-plate-frame {
-    --sv-plate-height: 26rem;
-    --sv-plate-pad: 28px;
-    position: relative;
-    height: var(--sv-plate-height);
-    padding: var(--sv-plate-pad);
-    overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 0.08);
-    border-radius: 16px;
-    background: var(--sv-book-plate);
-}
-
-.sv-plate-frame > .app-piece {
-    max-height: 100%;
-}
-
-.sv-plate-frame > .app-piece--scenes {
-    display: flex;
-    flex-direction: column;
-}
-
-.sv-plate-frame .app-scenes {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 72px), transparent);
-}
-
-/* The board keeps the app's coordinates, drawn from 44px above the piece, so its fade is
-   placed by the height the plate shows. */
-.sv-plate-frame .app-board {
-    --sv-board-shown: calc(var(--sv-plate-height) - 2 * var(--sv-plate-pad) + 44px);
-    mask-image: linear-gradient(to bottom, #000 calc(var(--sv-board-shown) - 72px), transparent var(--sv-board-shown));
-}
-
-/* The Checks plate shows the Checks panel itself, which floats over the page in the app,
-   with the piece's own type and colour. */
-.sv-plate-frame > .app-checks-panel {
-    position: static;
-    margin-inline: auto;
-    color: var(--app-text);
-    font: 400 14px/20px var(--app-font);
-    letter-spacing: -0.056px;
-    text-align: left;
-}
-
-/* A piece narrower than its plate sits in the middle of it. */
-.sv-plate-frame > .app-piece {
-    margin-inline: auto;
-}
-
-.sv-plate-title {
-    margin-top: 20px;
-    font-family: var(--sv-serif);
-    font-size: 1.375rem;
-    line-height: 1.3;
-    letter-spacing: -0.005em;
-}
-
-.sv-plate-text {
-    max-width: 26rem;
-    margin-top: 8px;
-    color: var(--sv-book-soft);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-}
-
-/* Three plates side by side need about 1400px before the Checks panel fits its plate.
-   Below that each plate becomes a row: the piece, with its title and line beside it, so a
-   piece narrower than the row does not leave the plate half empty. */
-@media (max-width: 1400px) {
-    .sv-plates {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 40px;
-    }
-
-    .sv-plate {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-        grid-template-rows: auto auto;
-        column-gap: 40px;
-        align-content: center;
-    }
-
-    .sv-plate-frame {
-        grid-row: 1 / 3;
-    }
-
-    .sv-plate-title {
-        align-self: end;
-        margin-top: 0;
-    }
-
-    .sv-book-head {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 720px) {
-    .sv-book {
-        padding-block: 80px 96px;
-    }
-
-    .sv-plate {
-        display: block;
-    }
-
-    .sv-plate-frame {
-        --sv-plate-height: 22rem;
-        --sv-plate-pad: 20px;
-    }
-
-    .sv-plate-title {
-        margin-top: 20px;
-    }
-}
-
-/* Plans, on the light ground again after the ink band. The header matches the connected
-   book's; the billing switch sits under its line. Pro, the most chosen plan, is set in ink. */
+/* Plans, on the board ground after the cards. The billing switch sits under the line beside
+   the heading. Pro, the most chosen plan, is set in ink. */
 .sv-plans {
     padding: 120px var(--sv-gutter) 140px;
 }
@@ -5382,16 +5657,35 @@ body {
     }
 }
 
-/* The close: the page's one action once more, set as large as the hero's title. */
+/* The close: the page's one action once more, set as large as the hero's title, on an ink
+   card like the ink cards above. */
 .sv-close {
-    padding: 0 var(--sv-gutter) 160px;
+    padding: 0 var(--sv-gutter) 120px;
 }
 
 .sv-close-inner {
     max-width: var(--sv-max);
     margin-inline: auto;
-    padding-top: 120px;
-    border-top: 1px solid var(--sv-rule);
+    padding: clamp(40px, 7vw, 96px) clamp(24px, 4vw, 56px);
+    border-radius: 28px;
+    background-color: var(--sv-ink);
+    background-image: conic-gradient(at 2px 2px, transparent 0 75%, rgb(255 255 255 / 0.07) 0);
+    background-size: 28px 28px;
+    color: #f3efe6;
+}
+
+.sv-button--on-ink {
+    background: transparent;
+    color: var(--sv-paper);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+}
+
+.sv-button--on-ink:hover {
+    background: rgb(255 255 255 / 0.08);
+}
+
+.sv-button--on-ink img {
+    filter: invert(1);
 }
 
 .sv-close-title {
@@ -5406,7 +5700,7 @@ body {
 .sv-close-lead {
     max-width: 30rem;
     margin-top: 20px;
-    color: var(--sv-soft);
+    color: #b9b3a9;
     font-size: 1.125rem;
     line-height: 1.5;
 }
@@ -5494,11 +5788,11 @@ body {
 
 @media (max-width: 720px) {
     .sv-close {
-        padding-bottom: 96px;
+        padding-bottom: 80px;
     }
 
     .sv-close-inner {
-        padding-top: 80px;
+        border-radius: 22px;
     }
 
     .sv-close .sv-actions .sv-button {
