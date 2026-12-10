@@ -22,7 +22,8 @@ const WINDOW_HEIGHT = 760 + 36;
 const DESKTOP_MARGIN = 48;
 
 // The review switch: each link changes one setting and keeps the other, and the current
-// look and rendering are marked. ?render=css shows the CSS 3D scenes in place of WebGL.
+// look and rendering are marked. ?render=css shows the CSS 3D scenes in place of WebGL, and
+// ?tune opens the Library plane's tuning panel.
 const settings = new URLSearchParams(location.search);
 const rendering = settings.get("render") === "css" ? "css" : "webgl";
 
@@ -37,6 +38,16 @@ function linkReviewSwitch() {
         option.href = `?${next}`;
         if (current[name] === value) option.setAttribute("aria-current", "page");
     }
+
+    const tune = document.querySelector("[data-tune-option]");
+    const next = new URLSearchParams(settings);
+    if (settings.has("tune")) {
+        next.delete("tune");
+        tune.setAttribute("aria-current", "page");
+    } else {
+        next.set("tune", "");
+    }
+    tune.href = `?${next}`;
 }
 
 // The editor's parts arrive together; each goes to its slot in the hero. They stay inside
@@ -89,5 +100,9 @@ autoplay(hero);
 // The WebGL scenes come last, so nothing else waits on them; the CSS scenes under them stay
 // where WebGL2 is missing or the review switch asks for CSS.
 if (rendering === "webgl") {
-    await Promise.all([initPlaneGl(document.querySelector(".sx-plane-scene"), document.querySelector("[data-plane-pause]")), initKeysGl(document.querySelector("[data-keys]"), features)]);
+    const [plane] = await Promise.all([initPlaneGl(document.querySelector(".sx-plane-scene"), document.querySelector("[data-plane-pause]")), initKeysGl(document.querySelector("[data-keys]"), features)]);
+    if (plane && settings.has("tune")) {
+        const { tunePlane } = await import("./plane-tuner.js");
+        tunePlane(plane);
+    }
 }

@@ -11,22 +11,48 @@ import { createLibraryScene } from "./library-scene.js";
 const BUFFERS = { antialias: false, depth: false };
 const MOST_DENSITY = 1.5;
 const CAPTURE_ASPECT = 1.6;
-const PLANE_WIDTH = 4.4;
-const FIELD_OF_VIEW = toRadians(30);
 
-// The plane's lean, from when the screen enters at the bottom to when it leaves at the top.
-const ENTER = { tilt: 62, turn: -18, rise: -0.35 };
-const LEAVE = { tilt: 46, turn: -11, rise: 0.25 };
+// The camera stands this far from the page's near corner; the page's width sets its size.
+const DEPTH = 4;
+// On a screen narrower than a wide one the page shrinks with it, but only so far: a phone
+// shows a closer crop of the near corner, large enough to read, rather than the whole page.
+const WIDE_ASPECT = 1.7;
+const LEAST_SHRINK = 0.65;
+
+// The camera and the page: a page leaning gently back and away to the right, mostly facing
+// the reader so nearly all of it can be read. Its top left corner starts high on the screen,
+// in from the left edge, and settles lower as the section scrolls by; only the bottom runs
+// off the screen.
+// Angles are in degrees. ?tune on the showcase opens a panel that edits a copy of these.
+export const PLACEMENT = Object.freeze({
+    fieldOfView: 33,
+    // How far the camera looks down on the page; below zero it looks up a little. It turns
+    // only the page; the near corner keeps its place on the screen.
+    lookDown: -4,
+    pageWidth: 4.2,
+    // The near corner's place across the screen, from -1 (left edge) to 1 (right edge).
+    cornerX: -0.89,
+    // The lean from when the screen enters at the bottom to when it leaves at the top: laid
+    // back (tilt), swung away (swing), and the corner's height, from -1 (bottom) to 1 (top).
+    enter: Object.freeze({ tilt: 17, swing: 28, rise: 0.5 }),
+    leave: Object.freeze({ tilt: 24, swing: 22, rise: 0.34 }),
+    // The page fades only where it goes away: over a band below the screen's top, where the
+    // statement stands, and one inside its right edge, both as shares of the screen, and
+    // into the distance, in the scene's depth. The near edge stays sharp and the screen's
+    // bottom edge simply cuts it.
+    fade: Object.freeze({ topFrom: 0.18, topTo: 0.36, right: 0.16, depthFrom: 8.8, depthTo: 11 }),
+});
 
 const VERTEX = `#version 300 es
 in vec2 aPosition;
 uniform mat4 uModel;
 uniform mat4 uProjection;
+uniform vec2 uSize;
 out vec2 vUv;
 out float vDepth;
 void main() {
     vUv = vec2(aPosition.x, -aPosition.y);
-    vec4 world = uModel * vec4(aPosition.x * ${PLANE_WIDTH.toFixed(2)}, aPosition.y * ${(PLANE_WIDTH / CAPTURE_ASPECT).toFixed(4)}, 0.0, 1.0);
+    vec4 world = uModel * vec4(aPosition * uSize, 0.0, 1.0);
     vDepth = -world.z;
     gl_Position = uProjection * world;
 }`;
@@ -39,6 +65,9 @@ uniform sampler2D uCapture;
 uniform vec2 uResolution;
 uniform float uProgress;
 uniform float uBrightness;
+uniform vec2 uFadeTop;
+uniform float uFadeRight;
+uniform vec2 uFadeDepth;
 out vec4 outColor;
 
 float hash(vec2 p) {
@@ -68,12 +97,9 @@ void main() {
     color += band * 0.05;
     color *= 0.9 + 0.1 * (1.0 - vUv.y);
 
-    // The fade, in screen space as the CSS mask had it, and deeper parts of the page going
-    // into the dark.
     vec2 screen = gl_FragCoord.xy / uResolution;
-    float fade = smoothstep(0.0, 0.3, 1.0 - screen.y) * smoothstep(0.0, 0.24, screen.y);
-    fade *= smoothstep(0.0, 0.12, screen.x) * smoothstep(0.0, 0.3, 1.0 - screen.x);
-    fade *= 1.0 - smoothstep(4.6, 7.4, vDepth);
+    float fade = smoothstep(uFadeTop.x, uFadeTop.y, 1.0 - screen.y) * smoothstep(0.0, uFadeRight, 1.0 - screen.x);
+    fade *= 1.0 - smoothstep(uFadeDepth.x, uFadeDepth.y, vDepth);
 
     float alpha = capture.a * fade * outline(vUv);
     color += (hash(gl_FragCoord.xy) - 0.5) * 0.03;
@@ -141,6 +167,9 @@ function playStory({ section, library, gl, texture, redraw, button, playing: sta
     showButton();
 }
 
+// Draws the Library plane in the scene and hands back its placement, a copy of PLACEMENT the
+// tuning panel may change, with redraw to show a change and hold to fix the scroll lean
+// (0 entering, 1 leaving; null follows the scroll again).
 export async function initPlaneGl(scene, pauseButton) {
     const canvas = document.createElement("canvas");
     canvas.className = "sx-gl";
@@ -161,26 +190,32 @@ export async function initPlaneGl(scene, pauseButton) {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const section = scene.closest("section");
 
-    // A resize clears the canvas, so it draws again once the new projection is set.
-    let projection = mat4.identity();
+    const placement = structuredClone(PLACEMENT);
+    let held = null;
+
+    // A resize clears the canvas, so it draws again.
     let redraw = () => {};
-    fitCanvas(canvas, gl, MOST_DENSITY, () => {
-        projection = mat4.perspective(FIELD_OF_VIEW, canvas.width / canvas.height, 0.1, 40);
-        redraw();
-    });
+    fitCanvas(canvas, gl, MOST_DENSITY, () => redraw());
 
     const draw = () => {
-        const progress = still ? 0.5 : ease(scrollProgress(section));
-        const tilt = toRadians(mix(ENTER.tilt, LEAVE.tilt, progress));
-        const turn = toRadians(mix(ENTER.turn, LEAVE.turn, progress));
-        const rise = mix(ENTER.rise, LEAVE.rise, progress);
-        const halfHeight = Math.tan(FIELD_OF_VIEW / 2) * 5;
-        const halfWidth = halfHeight * (canvas.width / canvas.height);
+        const { enter, leave, fade } = placement;
+        const progress = held ?? (still ? 0.5 : ease(scrollProgress(section)));
+        const tilt = toRadians(mix(enter.tilt, leave.tilt, progress));
+        const swing = toRadians(mix(enter.swing, leave.swing, progress));
+        const rise = mix(enter.rise, leave.rise, progress);
+        const aspect = canvas.width / canvas.height;
+        const fieldOfView = toRadians(placement.fieldOfView);
+        const halfHeight = Math.tan(fieldOfView / 2) * DEPTH;
+        const halfWidth = halfHeight * aspect;
+        const width = placement.pageWidth * Math.min(1, Math.max(LEAST_SHRINK, aspect / WIDE_ASPECT));
+        const projection = mat4.perspective(fieldOfView, aspect, 0.1, 60);
 
-        // The page's top left corner is the pivot, placed left of centre and a little low.
+        // The page's top left corner is the pivot: laid back about its top edge, swung away
+        // to the right about the vertical through the corner, and seen from above.
         const model = mat4.compose(
-            mat4.translation(-halfWidth * 0.7, halfHeight * 0.22 + rise, -5),
-            mat4.rotationZ(-turn),
+            mat4.translation(placement.cornerX * halfWidth, rise * halfHeight, -DEPTH),
+            mat4.rotationX(toRadians(placement.lookDown)),
+            mat4.rotationY(swing),
             mat4.rotationX(-tilt),
         );
 
@@ -197,6 +232,10 @@ export async function initPlaneGl(scene, pauseButton) {
         gl.uniformMatrix4fv(uniforms.uProjection, false, projection);
         gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
         gl.uniform1f(uniforms.uProgress, progress);
+        gl.uniform2f(uniforms.uSize, width, width / CAPTURE_ASPECT);
+        gl.uniform2f(uniforms.uFadeTop, fade.topFrom, fade.topTo);
+        gl.uniform1f(uniforms.uFadeRight, fade.right);
+        gl.uniform2f(uniforms.uFadeDepth, fade.depthFrom, fade.depthTo);
         gl.uniform1f(uniforms.uBrightness, document.documentElement.dataset.look === "dark" ? 0.93 : 1);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
@@ -210,4 +249,13 @@ export async function initPlaneGl(scene, pauseButton) {
         ({ redraw } = drawOnDemand(scene, draw));
     }
     playStory({ section, library, gl, texture, redraw: () => redraw(), button: pauseButton, playing: !still });
+
+    return {
+        placement,
+        redraw: () => redraw(),
+        hold(progress) {
+            held = progress;
+            redraw();
+        },
+    };
 }
