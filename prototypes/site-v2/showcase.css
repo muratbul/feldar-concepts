@@ -104,6 +104,10 @@ main {
     color: #121310;
 }
 
+.sv-close .sv-button--paper:hover {
+    background: #dcd9d1;
+}
+
 .sv-footer {
     margin: var(--sx-gap);
     border-top: 0;
