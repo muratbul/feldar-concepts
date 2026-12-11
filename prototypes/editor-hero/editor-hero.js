@@ -1,17 +1,32 @@
 // The working sample of the editor. Each thing to try has its page in the markup, set at
 // its first frame, and its responses are prepared there too. This script only moves a
 // page from one state to the next, the way the app would. Nothing is sent anywhere.
-// Pages that show the editor import initEditorHero and call it on their own markup. Focus
-// moves inside the window never scroll the page around it, which may be playing the sample
-// by itself while the visitor reads elsewhere.
+// Pages that show the editor import initEditorHero and call it on their own markup. What it
+// returns lets a page play the sample by itself, as a writer would (site-v2/autoplay.js).
 
 const WORD_MS = 22;
 const STEP_MS = 520;
+// How long the app waits on the model before its first words, shortened for a sample.
+const THINK_MS = 700;
+// The app's own times: the status reads Saved this long after a save (EditorHeaderStatus).
+const SAVE_MS = 800;
+const SAVED_MS = 1200;
+// The caret answers the pointer from this near, and opens from this near (caret/constants).
+const CARET_NEAR = 80;
+const CARET_HOVER = 20;
+const MENU_WIDTH = 192;
+const MENU_MARGIN = 8;
 // Resolved from this module, so a page in another folder still finds the sprite.
 const ICONS = new URL("app-icons.svg", import.meta.url).href;
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const wholeNumber = new Intl.NumberFormat("en-US");
+
+// Focus follows the visitor's own presses without scrolling the page around the window. While
+// the page plays the sample by itself, focus stays where the visitor left it.
+function giveFocus(element) {
+    if (!element.closest("[data-autoplay]")) element.focus({ preventScroll: true });
+}
 
 const countWords = (text) => text.trim().split(/\s+/).filter(Boolean).length;
 
@@ -80,11 +95,12 @@ function markStep(step, state) {
 
 function createRecord(view, onVisitWords) {
     const record = view.querySelector("[data-record]");
-    const counts = {
+    const startingCounts = () => ({
         typed: Number(record.dataset.typed),
         feldar: Number(record.dataset.feldar),
         pasted: Number(record.dataset.pasted),
-    };
+    });
+    let counts = startingCounts();
     let fromVisit = 0;
 
     const show = () => {
@@ -111,24 +127,50 @@ function createRecord(view, onVisitWords) {
             show();
             onVisitWords(wholeNumber.format(fromVisit));
         },
+        reset() {
+            counts = startingCounts();
+            fromVisit = 0;
+            show();
+        },
     };
 }
 
+// The words a page shows being typed. Everything is in the markup, so a visitor finds the
+// page finished; the page playing itself takes them back and types them again.
+function createTyping(view) {
+    const typed = view.querySelector("[data-typed]");
+    const words = typed.textContent;
+    return {
+        length: words.length,
+        show(letters) {
+            typed.textContent = words.slice(0, letters);
+        },
+    };
+}
+
+// Continue from here, as Caret Assist does it: the caret glows as the pointer nears it, opens
+// a menu of suggestions, spins while Feldar thinks, then the new lines arrive in blue with
+// Accept, Revise and Dismiss at their end.
 function initContinue(view, hero) {
-    const variants = [...view.querySelectorAll("[data-variant]")];
-    const menu = view.querySelector("[data-menu]");
+    const scroller = view.querySelector(".app-scroll");
+    const caret = view.querySelector("[data-caret]");
+    const caretMark = caret.querySelector("[data-caret-open]");
+    const caretMenu = caret.querySelector("[data-caret-menu]");
+    const suggestions = view.querySelector("[data-suggestions]");
+    const suggestion = suggestions.querySelector("[data-suggestion]");
+    const menu = suggestions.querySelector("[data-menu]");
     const mainChoices = menu.querySelector('[data-choices="main"]');
     const reviseChoices = menu.querySelector('[data-choices="revise"]');
+    const typing = createTyping(view);
+    let run = new AbortController();
 
-    const shownSuggestion = () => view.querySelector(".eh-variant.is-shown .eh-suggestion");
+    // A menu opens at the caret and slides left only as far as the window's edge asks.
+    const fitLeft = (left) => Math.min(left, scroller.clientWidth - MENU_WIDTH - MENU_MARGIN);
 
-    // The menu hangs under whichever version is showing, so it moves with it.
-    const showSuggestion = (name) => {
-        for (const variant of variants) {
-            const isShown = variant.dataset.variant === name;
-            variant.classList.toggle("is-shown", isShown);
-            if (isShown) variant.append(menu);
-        }
+    const showCaretMenu = (isOpen) => {
+        caretMenu.hidden = !isOpen;
+        caretMark.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) caret.style.setProperty("--menu-left", `${fitLeft(caret.offsetLeft + 7) - caret.offsetLeft}px`);
     };
 
     const showChoices = (choices) => {
@@ -136,51 +178,105 @@ function initContinue(view, hero) {
         reviseChoices.hidden = choices !== reviseChoices;
     };
 
-    const reset = () => {
-        shownSuggestion().removeAttribute("data-prose");
-        showSuggestion(variants[0].dataset.variant);
+    const clear = () => {
+        run.abort();
+        run = new AbortController();
+        suggestion.textContent = "";
+        suggestion.removeAttribute("data-prose");
+        menu.hidden = true;
         showChoices(mainChoices);
+    };
+
+    const ask = () => {
+        clear();
+        typing.show(typing.length);
+        hero.setState(view, "asking");
+        showCaretMenu(true);
+    };
+
+    // The caret at the end of the page, waiting, with its menu shut.
+    const write = () => {
+        clear();
+        showCaretMenu(false);
+        hero.setState(view, "writing");
+    };
+
+    const openPreviewMenu = () => {
+        const end = document.createElement("span");
+        end.className = "eh-suggestion-end";
+        suggestion.append(end);
+        const edge = suggestions.offsetLeft;
+        menu.style.left = `${fitLeft(edge + end.offsetLeft) - edge}px`;
+        menu.style.top = `${end.offsetTop}px`;
+        end.remove();
+        menu.hidden = false;
+    };
+
+    const suggest = async (name) => {
+        clear();
+        showCaretMenu(false);
+        const { signal } = run;
+        hero.setState(view, "thinking");
+        if (!(await wait(THINK_MS, signal))) return;
+
+        hero.setState(view, "continuing");
+        const prepared = view.querySelector(`template[data-suggestion-text="${name}"]`);
+        if (!(await streamWords(suggestion, prepared.content.textContent, signal))) return;
+
         hero.setState(view, "pending");
+        openPreviewMenu();
+        revealInWindow(menu);
+        giveFocus(mainChoices.querySelector("button"));
+    };
+
+    const settle = (state) => {
+        menu.hidden = true;
+        hero.setState(view, state);
+    };
+
+    const choices = {
+        accept() {
+            suggestion.setAttribute("data-prose", "");
+            hero.countFeldarWords(view, countWords(suggestion.textContent));
+            settle("accepted");
+            hero.save();
+        },
+        revise() {
+            showChoices(reviseChoices);
+            giveFocus(reviseChoices.querySelector("button"));
+        },
+        back() {
+            showChoices(mainChoices);
+            giveFocus(mainChoices.querySelector("button"));
+        },
+        dismiss() {
+            settle("dismissed");
+        },
     };
 
     view.addEventListener("click", (event) => {
         const button = event.target.closest("button");
         if (!button) return;
-        const { choice, show } = button.dataset;
+        const { choice, intent, show } = button.dataset;
 
-        if (show) {
-            showSuggestion(show);
-            showChoices(mainChoices);
-            mainChoices.querySelector("button").focus({ preventScroll: true });
-            return;
-        }
-        if (choice === "revise") {
-            showChoices(reviseChoices);
-            reviseChoices.querySelector("button").focus({ preventScroll: true });
-            return;
-        }
-        if (choice === "accept") {
-            const suggestion = shownSuggestion();
-            suggestion.setAttribute("data-prose", "");
-            hero.countFeldarWords(view, countWords(suggestion.textContent));
-            hero.setState(view, "accepted");
-            return;
-        }
-        if (choice === "dismiss") hero.setState(view, "dismissed");
+        if (button === caretMark) {
+            hero.setState(view, caretMenu.hidden ? "asking" : "writing");
+            showCaretMenu(caretMenu.hidden);
+        } else if (intent) suggest("first");
+        else if (show) suggest(show);
+        else if (choice) choices[choice]();
     });
 
     view.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || view.dataset.state !== "pending") return;
-        if (reviseChoices.hidden) {
-            hero.setState(view, "dismissed");
-            return;
-        }
-        showChoices(mainChoices);
-        mainChoices.querySelector("button").focus({ preventScroll: true });
+        if (event.key !== "Escape") return;
+        if (view.dataset.state === "asking") write();
+        else if (view.dataset.state !== "pending") return;
+        else if (reviseChoices.hidden) choices.dismiss();
+        else choices.back();
     });
 
-    menu.removeAttribute("inert");
-    return reset;
+    caretMenu.removeAttribute("inert");
+    return { reset: ask, prepare: write, settle: ask, typing };
 }
 
 // The Scenes panel's rows as the app has them once a generation pauses for review
@@ -330,7 +426,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
         open.remove();
         entry.querySelector(".app-scene-slot").hidden = false;
         list.removeAttribute("data-suppressed");
-        if (returnFocus) entry.querySelector("[data-scene-add]").focus({ preventScroll: true });
+        if (returnFocus) giveFocus(entry.querySelector("[data-scene-add]"));
     };
 
     // The Add scene menu, the Continue panel and the drafting rows take the slot's place in
@@ -349,14 +445,14 @@ function initSceneList(list, prepared, signal, onEmpty) {
 
     const openMenu = (entry) => {
         closeBand({ returnFocus: false });
-        showInBand(entry, menuMarkup()).querySelector("[data-scene-blank]").focus({ preventScroll: true });
+        giveFocus(showInBand(entry, menuMarkup()).querySelector("[data-scene-blank]"));
     };
 
     const openContinue = (entry) => {
         const open = showInBand(entry, continueMarkup());
         open.dataset.count = "1";
         showCount(open);
-        open.querySelector("[data-scene-nudge]").focus({ preventScroll: true });
+        giveFocus(open.querySelector("[data-scene-nudge]"));
     };
 
     const countLimit = () => Math.min(CONTINUE_MAX, remaining());
@@ -379,7 +475,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
         anchor.after(entry);
         renumber();
         select(entry);
-        entry.querySelector("[data-scene-name]").focus({ preventScroll: true });
+        giveFocus(entry.querySelector("[data-scene-name]"));
     };
 
     const continueFrom = async (anchor) => {
@@ -402,7 +498,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
         anchor.after(...added);
         renumber();
         select(added[0]);
-        added[0].querySelector("[data-scene-number]").focus({ preventScroll: true });
+        giveFocus(added[0].querySelector("[data-scene-number]"));
     };
 
     const remove = (entry) => {
@@ -414,7 +510,7 @@ function initSceneList(list, prepared, signal, onEmpty) {
             return;
         }
         renumber();
-        next.querySelector("[data-scene-number]").focus({ preventScroll: true });
+        giveFocus(next.querySelector("[data-scene-number]"));
     };
 
     // While a scene is rewritten, its buttons and text are locked and no other row can
@@ -515,7 +611,7 @@ function initPlan(view, hero) {
         scenes.hidden = true;
         empty.hidden = false;
         hero.setState(view, "empty");
-        generateButton.focus({ preventScroll: true });
+        giveFocus(generateButton);
     });
 
     for (const step of veil.querySelectorAll(".app-step")) {
@@ -550,7 +646,7 @@ function initPlan(view, hero) {
         empty.hidden = true;
         scenes.hidden = false;
         hero.setState(view, "planned");
-        draftButton.focus({ preventScroll: true });
+        giveFocus(draftButton);
     };
 
     const draftPage = async () => {
@@ -566,6 +662,7 @@ function initPlan(view, hero) {
         if (!draftCounted) hero.countFeldarWords(view, words);
         draftCounted = true;
         hero.setState(view, "drafted");
+        hero.save();
     };
 
     const reset = () => {
@@ -579,12 +676,20 @@ function initPlan(view, hero) {
         draft.hidden = true;
         placeholder.hidden = false;
         view.dataset.panel = "open";
+        draftCounted = false;
+        hero.setState(view, "empty");
+    };
+
+    // The empty chapter before the writer has opened the Scenes panel.
+    const prepare = () => {
+        reset();
+        view.dataset.panel = "closed";
         hero.setState(view, "empty");
     };
 
     generateButton.addEventListener("click", generateScenes);
     draftButton.addEventListener("click", draftPage);
-    return reset;
+    return { reset, prepare, settle: reset };
 }
 
 function initRewrite(view, hero) {
@@ -598,8 +703,9 @@ function initRewrite(view, hero) {
     const card = view.querySelector("[data-card]");
     const cardTitle = card.querySelector("[data-card-title]");
     const cardText = card.querySelector("[data-card-text]");
-    const cardFoot = card.querySelector("[data-card-foot]");
+    const applyButton = card.querySelector("[data-apply]");
     const ownWords = passage.textContent;
+    const typing = view.querySelector("[data-typed]") && createTyping(view);
     let run = new AbortController();
 
     // A group's list opens beside the dropdown, which stays where it is.
@@ -619,7 +725,7 @@ function initRewrite(view, hero) {
         menu.hidden = false;
         defineButton.setAttribute("aria-expanded", "true");
         hero.setState(view, "choosing");
-        groupRows[0].focus({ preventScroll: true });
+        giveFocus(groupRows[0]);
     };
 
     const showRewrite = async (name) => {
@@ -628,8 +734,8 @@ function initRewrite(view, hero) {
         closeMenu();
         bubble.hidden = true;
         cardTitle.textContent = prepared.dataset.label;
-        cardText.textContent = "";
-        cardFoot.hidden = true;
+        cardText.textContent = "Waiting for rewrite...";
+        applyButton.disabled = true;
         card.hidden = false;
         hero.setState(view, "rewriting");
         // The window follows the card as it fills, so the words stay in sight in a short one.
@@ -637,24 +743,28 @@ function initRewrite(view, hero) {
         signal.addEventListener("abort", () => growth.disconnect(), { once: true });
         growth.observe(card);
 
+        if (!(await wait(THINK_MS, signal))) return;
+        cardText.textContent = "";
         if (!(await streamNodes(cardText, prepared.content.childNodes, signal))) return;
 
         growth.disconnect();
-        cardFoot.hidden = false;
+        applyButton.disabled = false;
         hero.setState(view, "rewritten");
         revealInWindow(card);
-        cardFoot.querySelector("[data-apply]").focus({ preventScroll: true });
+        giveFocus(applyButton);
     };
 
-    const keepOwnWords = () => {
+    const putBack = (state) => {
         run.abort();
         run = new AbortController();
         passage.textContent = ownWords;
         card.hidden = true;
-        bubble.hidden = false;
+        bubble.hidden = state === "reading";
         closeMenu();
-        hero.setState(view, "selected");
+        hero.setState(view, state);
     };
+
+    const keepOwnWords = () => putBack("selected");
 
     const applyRewrite = () => {
         const newWords = [...cardText.querySelectorAll("mark")].map((mark) => mark.textContent).join(" ");
@@ -662,6 +772,7 @@ function initRewrite(view, hero) {
         card.hidden = true;
         hero.countFeldarWords(view, countWords(newWords));
         hero.setState(view, "applied");
+        hero.save();
     };
 
     view.addEventListener("click", (event) => {
@@ -679,7 +790,7 @@ function initRewrite(view, hero) {
         }
         if (button.dataset.group) {
             openGroup(button.dataset.group);
-            view.querySelector(`[data-level="${button.dataset.group}"] button`).focus({ preventScroll: true });
+            giveFocus(view.querySelector(`[data-level="${button.dataset.group}"] button`));
         } else if (button.dataset.rewrite) showRewrite(button.dataset.rewrite);
         else if (button.hasAttribute("data-apply")) applyRewrite();
         else if (button.hasAttribute("data-keep")) keepOwnWords();
@@ -692,7 +803,7 @@ function initRewrite(view, hero) {
 
         if (!card.hidden) {
             keepOwnWords();
-            defineButton.focus({ preventScroll: true });
+            giveFocus(defineButton);
             return;
         }
         if (menu.hidden) return;
@@ -700,16 +811,39 @@ function initRewrite(view, hero) {
         const openRow = groupRows.find((row) => row.classList.contains("is-open"));
         if (openRow) {
             openGroup(null);
-            openRow.focus({ preventScroll: true });
+            giveFocus(openRow);
             return;
         }
         closeMenu();
         hero.setState(view, "selected");
-        defineButton.focus({ preventScroll: true });
+        giveFocus(defineButton);
     });
 
-    return keepOwnWords;
+    const finish = () => {
+        typing?.show(typing.length);
+        keepOwnWords();
+    };
+
+    return { reset: finish, prepare: () => putBack("reading"), select: keepOwnWords, settle: finish, passage, typing };
 }
+
+// The Library's page comes from the Library piece, whose two open projects become buttons.
+export function fillLibrary(root, piece) {
+    for (const entry of piece.querySelectorAll("[data-project]")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = entry.className;
+        button.dataset.openProject = entry.dataset.project;
+        button.append(...entry.childNodes);
+        entry.replaceWith(button);
+    }
+    root.querySelector("[data-library]").append(...piece.childNodes);
+}
+
+// The page each project opens on, and the states a visitor should never be left in: the ones
+// a page passes through only while it plays itself.
+const PROJECT_PARTS = { "The Winter Ledger": "rewrite", "Ten Rivers": "essay" };
+const HALFWAY_STATES = new Set(["reading", "writing"]);
 
 export function initEditorHero(root) {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
@@ -718,7 +852,12 @@ export function initEditorHero(root) {
     const resetButton = root.querySelector("[data-reset]");
     const crumb = root.querySelector("[data-crumb]");
     const crumbProject = root.querySelector("[data-crumb-project]");
-    const count = root.querySelector("[data-count]");
+    const counts = root.querySelectorAll("[data-count]");
+    const saveStatus = root.querySelector("[data-save]");
+    const library = root.querySelector("[data-library]");
+    const screenParts = [...root.querySelectorAll("[data-for-screen]")];
+    const optionsButton = root.querySelector("[data-more]");
+    const optionsMenu = root.querySelector("[data-options-menu]");
     const scenesToggle = root.querySelector("[data-scenes-toggle]");
     const chapterRows = [...root.querySelectorAll("[data-chapter-row]")];
     const projectPages = [...root.querySelectorAll("[data-project-pages]")];
@@ -732,7 +871,33 @@ export function initEditorHero(root) {
     // The header's count is the manuscript's: prose that is on the page and kept.
     const showCount = (view) => {
         const prose = [...view.querySelectorAll("[data-prose]")].filter((paragraph) => !paragraph.closest("[hidden]"));
-        count.textContent = wholeNumber.format(countWords(prose.map((paragraph) => paragraph.textContent).join(" ")));
+        const words = wholeNumber.format(countWords(prose.map((paragraph) => paragraph.textContent).join(" ")));
+        for (const count of counts) count.textContent = words;
+    };
+
+    const showOptions = (isOpen) => {
+        optionsMenu.hidden = !isOpen;
+        optionsButton.setAttribute("aria-expanded", String(isOpen));
+    };
+
+    // The header says Saving, then Saved, then nothing, as the app's does.
+    let saveTimer = 0;
+    const save = () => {
+        clearTimeout(saveTimer);
+        saveStatus.textContent = "Saving";
+        saveStatus.dataset.saving = "";
+        saveTimer = setTimeout(() => {
+            saveStatus.textContent = "Saved";
+            delete saveStatus.dataset.saving;
+            saveTimer = setTimeout(() => (saveStatus.textContent = ""), SAVED_MS);
+        }, SAVE_MS);
+    };
+
+    // The window shows either the open project or the Library.
+    const showScreen = (screen) => {
+        root.dataset.screen = screen;
+        library.hidden = screen !== "library";
+        for (const part of screenParts) part.hidden = part.dataset.forScreen !== screen;
     };
 
     const showView = (view) => {
@@ -752,6 +917,7 @@ export function initEditorHero(root) {
         recordView.dataset.statusResting = recordView.dataset.statusSome.replace("{words}", visitWords);
     });
     const hero = {
+        save,
         // The app keeps a Writing record per project, and the sample shows the novel's only.
         countFeldarWords(view, words) {
             if (view.dataset.project === recordView.dataset.project) record.add(words);
@@ -762,23 +928,67 @@ export function initEditorHero(root) {
         },
     };
 
-    const resets = {
+    const pages = {
         plan: initPlan(views.get("plan"), hero),
         continue: initContinue(views.get("continue"), hero),
         rewrite: initRewrite(views.get("rewrite"), hero),
         essay: initRewrite(views.get("essay"), hero),
     };
 
-    const select = (tab) => {
-        for (const other of tabs) {
-            const isSelected = other === tab;
-            other.setAttribute("aria-selected", String(isSelected));
-            other.tabIndex = isSelected ? 0 : -1;
-            views.get(other.dataset.part).hidden = !isSelected;
+    // The list of things to try follows the page on screen. A page that plays itself names the
+    // next one as it sets off, and the list then keeps still through the pages on the way.
+    let expected = null;
+    const mark = (part) => {
+        for (const tab of tabs) {
+            const isSelected = tab.dataset.part === part;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
         }
+    };
+
+    const select = (tab) => {
+        for (const [part, view] of views) view.hidden = part !== tab.dataset.part;
+        if (!expected || expected === tab.dataset.part) {
+            expected = null;
+            mark(tab.dataset.part);
+        }
+        showOptions(false);
+        showScreen("project");
         root.dataset.part = tab.dataset.part;
         if (tab.dataset.part !== "record") editorPart = tab.dataset.part;
         showView(onScreen());
+    };
+
+    // A page opened by hand is ready to work on, never halfway through being played.
+    const settle = (part) => {
+        if (HALFWAY_STATES.has(views.get(part).dataset.state)) pages[part].settle();
+        if (part === "plan" && views.get(part).dataset.state === "empty") views.get(part).dataset.panel = "open";
+    };
+
+    const openByHand = (part) => {
+        settle(part);
+        select(tabFor(part));
+    };
+
+    const openLibrary = () => {
+        showOptions(false);
+        onScreen().hidden = true;
+        showScreen("library");
+        status.textContent = "The Library. The Winter Ledger and Ten Rivers open from here.";
+        resetButton.hidden = true;
+    };
+
+    // The caret of the page on screen glows as the pointer comes near, the visitor's or the
+    // one drawn by a page that plays itself.
+    const pointerAt = (x, y) => {
+        const mark = onScreen().querySelector("[data-caret-open]");
+        if (!mark) return;
+        const box = mark.getBoundingClientRect();
+        const distance = Math.hypot(
+            Math.max(box.left - x, 0, x - box.right),
+            Math.max(box.top - y, 0, y - box.bottom),
+        );
+        mark.dataset.reach = distance <= CARET_HOVER ? "hover" : distance <= CARET_NEAR ? "near" : "away";
     };
 
     // The Scenes panel opens and closes from the header and from its own close button, on
@@ -798,11 +1008,27 @@ export function initEditorHero(root) {
     root.addEventListener("click", (event) => {
         const tab = event.target.closest('[role="tab"]');
         const chapter = event.target.closest("[data-open-part]");
+        const project = event.target.closest("[data-open-project]");
+        const isOptionsPress = event.target.closest("[data-more]");
 
-        if (tab) select(tab);
+        if (tab) openByHand(tab.dataset.part);
         else if (chapter) select(tabFor(chapter.dataset.openPart));
+        else if (project) select(tabFor(PROJECT_PARTS[project.dataset.openProject]));
+        else if (event.target.closest("[data-open-library]")) openLibrary();
+        else if (isOptionsPress) showOptions(optionsMenu.hidden);
         else if (event.target.closest("[data-record-back]")) select(tabFor(editorPart));
         else if (event.target.closest("[data-scenes-toggle], [data-scenes-close]")) toggleScenes();
+        if (!isOptionsPress && !event.target.closest("[data-options-menu]")) showOptions(false);
+    });
+
+    root.addEventListener("pointermove", (event) => {
+        if (!root.hasAttribute("data-autoplay")) pointerAt(event.clientX, event.clientY);
+    });
+
+    optionsMenu.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        showOptions(false);
+        giveFocus(optionsButton);
     });
 
     root.querySelector('[role="tablist"]').addEventListener("keydown", (event) => {
@@ -810,14 +1036,46 @@ export function initEditorHero(root) {
         if (!move) return;
         event.preventDefault();
         const next = tabs[(tabs.indexOf(document.activeElement) + move + tabs.length) % tabs.length];
-        next.focus({ preventScroll: true });
-        select(next);
+        giveFocus(next);
+        openByHand(next.dataset.part);
     });
 
     resetButton.addEventListener("click", () => {
-        resets[root.dataset.part]();
-        tabFor(root.dataset.part).focus({ preventScroll: true });
+        pages[root.dataset.part].reset();
+        giveFocus(tabFor(root.dataset.part));
     });
 
     showView(onScreen());
+
+    return {
+        open: (part) => select(tabFor(part)),
+        expect(part) {
+            expected = part;
+            mark(part);
+        },
+        pointerAt,
+        // A page as it is before the writer works on it.
+        prepare(part) {
+            pages[part]?.prepare();
+            pages[part]?.typing?.show(0);
+        },
+        typedLength: (part) => pages[part].typing.length,
+        type(part, letters) {
+            pages[part].typing.show(letters);
+            showCount(views.get(part));
+            save();
+        },
+        passage: (part) => pages[part].passage,
+        select: (part) => pages[part].select(),
+        settle() {
+            expected = null;
+            mark(root.dataset.part);
+            settle(root.dataset.part);
+        },
+        reset() {
+            expected = null;
+            for (const page of Object.values(pages)) page.reset();
+            record.reset();
+        },
+    };
 }

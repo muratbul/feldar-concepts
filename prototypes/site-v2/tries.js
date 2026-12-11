@@ -11,7 +11,7 @@ const TRIES = {
     },
     continue: {
         icon: "scribble",
-        text: "Feldar suggests the next lines at your caret. Accept them, revise them or dismiss them.",
+        text: "Open the caret's menu and Feldar suggests the next lines. Accept them, revise them or dismiss them.",
     },
     rewrite: {
         icon: "define",
@@ -76,11 +76,11 @@ export function gatherNotes(root) {
     }
     tablist.after(notes);
 
-    // The editor names the open try on its root, however it was opened.
     const showNote = () => {
-        for (const note of notes.children) note.toggleAttribute("data-shown", note.dataset.note === root.dataset.part);
+        const { part } = tablist.querySelector('[aria-selected="true"]').dataset;
+        for (const note of notes.children) note.toggleAttribute("data-shown", note.dataset.note === part);
     };
-    new MutationObserver(showNote).observe(root, { attributeFilter: ["data-part"] });
+    new MutationObserver(showNote).observe(tablist, { attributeFilter: ["aria-selected"], subtree: true });
     showNote();
 }
 

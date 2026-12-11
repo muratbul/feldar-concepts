@@ -15,11 +15,11 @@ import { initLineReveal } from "./reveal.js";
 import { initSage } from "./sage.js";
 import { dressTries, gatherNotes, linkTries } from "./tries.js";
 
-// The window keeps the app's own size and is zoomed to the desktop, leaving the wallpaper
-// round it. Its height is the editor's plus the Mac app's 36px title bar strip.
-const WINDOW_WIDTH = 1028;
-const WINDOW_HEIGHT = 760 + 36;
-const DESKTOP_MARGIN = 48;
+// The window is a size the Mac app opens at, wide enough for its full layout, and is zoomed
+// to the desktop, leaving the wallpaper round it.
+const WINDOW_WIDTH = 1100;
+const WINDOW_HEIGHT = 800;
+const DESKTOP_MARGIN = 32;
 
 // The review switch: each link changes one setting and keeps the other, and the current
 // look and rendering are marked. ?render=css shows the CSS 3D scenes in place of WebGL, and
@@ -51,15 +51,14 @@ function linkReviewSwitch() {
 }
 
 // The editor's parts arrive together; each goes to its slot in the hero. They stay inside
-// the hero, which the editor listens on. Of the foot, sighted visitors see only Start again:
-// what just happened is plain in the window, so its words are for screen readers.
+// the hero, which the editor listens on. Of the foot only the status stays, for screen
+// readers: the window shows what happened, and pressing play starts it again.
 function placeParts(hero) {
     hero.querySelector('[data-slot="parts"]').append(hero.querySelector(":scope > .eh-parts"));
     hero.querySelector('[data-slot="window"]').append(hero.querySelector(":scope > .app"));
     const foot = hero.querySelector(":scope > .eh-foot");
-    foot.querySelector(".eh-sample").remove();
-    foot.querySelector(".eh-status").classList.add("sr-only");
-    hero.querySelector('[data-slot="foot"]').append(foot);
+    foot.className = "sr-only";
+    for (const part of foot.querySelectorAll(".eh-sample, .eh-reset")) part.remove();
 }
 
 // On a phone the zoomed window would be too small to read or press, so there it takes the
@@ -88,7 +87,7 @@ const hero = document.querySelector("[data-editor-mount]");
 const features = linkFeatures(document.querySelector("[data-features]"));
 const main = document.querySelector("main");
 
-await Promise.all([mountEditor(hero), mountPieces(main), initKeys(document.querySelector("[data-keys]"))]);
+const [stage] = await Promise.all([mountEditor(hero), mountPieces(main), initKeys(document.querySelector("[data-keys]"))]);
 
 placeParts(hero);
 dressTries(hero);
@@ -100,7 +99,12 @@ initCanvas(main.querySelector("[data-canvas]"));
 const appWindow = hero.querySelector(".app");
 appWindow.dataset.shell = "mac";
 fitWindow(hero.querySelector('[data-slot="window"]'), appWindow);
-autoplay(hero);
+autoplay({
+    hero,
+    stage,
+    desktop: hero.querySelector(".sx-desktop"),
+    button: hero.querySelector("[data-hero-pause]"),
+});
 
 // The WebGL scenes come last, so nothing else waits on them; the CSS scenes under them stay
 // where WebGL2 is missing or the review switch asks for CSS.

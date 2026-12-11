@@ -621,6 +621,7 @@ select {
     --app-text-muted: #888888;
     --app-accent: #0c70e5;
     --app-ai: #4f9cf6;
+    --app-caret: #22d3ee;
     --app-inverse: #0e0e0e;
     --app-inverse-hover: #343434;
     --app-veil: rgba(255, 255, 255, 0.74);
@@ -648,10 +649,8 @@ select {
 }
 
 .app {
-    /* The caret menu's height: three rows, their gaps, the padding and the hint. It is
-       worked out here, not with the tokens, so that a taller row on a touch screen counts. */
-    --app-menu-height: calc(3 * var(--app-menu-row) + 4px + 8px + 36px);
-
+    /* The app's light theme, whatever the page round the window wears. */
+    color-scheme: light;
     display: flex;
     height: var(--app-height);
     padding: 3px 3px 3px 0;
@@ -705,13 +704,13 @@ select {
     color: var(--app-text-tertiary);
 }
 
-.app-iconbutton:hover,
+.app-iconbutton:is(:hover, [data-pointed]),
 .app-iconbutton[aria-pressed="true"] {
     background: var(--app-hover);
     color: var(--app-text);
 }
 
-.app-iconbutton:active {
+.app-iconbutton:is(:active, [data-pressed]) {
     background: var(--app-active);
 }
 
@@ -728,7 +727,7 @@ select {
     white-space: nowrap;
 }
 
-.app-button:hover {
+.app-button:is(:hover, [data-pointed]) {
     border-color: var(--app-inverse-hover);
     background: var(--app-inverse-hover);
 }
@@ -789,7 +788,7 @@ select {
 }
 
 button.app-row:hover,
-.app-row.is-current {
+.app-row:is([data-pointed], .is-current) {
     background: var(--app-hover);
 }
 
@@ -800,6 +799,10 @@ button.app-row:hover,
     margin: 16px 10px 4px;
     padding-left: 10px;
     color: var(--app-text-tertiary);
+}
+
+.app-book--recent {
+    height: 28px;
 }
 
 .app-user {
@@ -889,9 +892,29 @@ button.app-row:hover,
     margin-left: 8px;
 }
 
-.app-count {
+.app-count,
+.app-save {
     color: var(--app-text-tertiary);
     white-space: nowrap;
+}
+
+.app-save:not(:empty) {
+    margin-right: 12px;
+}
+
+/* The app's shimmer on work under way: a light band across the letters. */
+.app-save[data-saving] {
+    background: linear-gradient(100deg, var(--app-text-tertiary) 40%, var(--app-border) 50%, var(--app-text-tertiary) 60%) 100% 0 / 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: app-shimmer 1.4s linear infinite;
+}
+
+@keyframes app-shimmer {
+    to {
+        background-position: 0 0;
+    }
 }
 
 .app-divider {
@@ -905,6 +928,48 @@ button.app-row:hover,
 .app-header-tools {
     display: flex;
     gap: 6px;
+}
+
+.app-options {
+    position: relative;
+}
+
+.app-iconbutton[aria-expanded="true"] {
+    background: var(--app-hover);
+    color: var(--app-text);
+}
+
+/* The Library, in the panel where a project's page would be. */
+.app-library {
+    flex: 1;
+    min-height: 0;
+    padding: 64px clamp(24px, 6cqw, 80px) 48px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-border) transparent;
+}
+
+.app-library[hidden],
+[data-screen="library"] .app-header {
+    display: none;
+}
+
+.app-library > * {
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.app-library button {
+    width: 100%;
+    text-align: left;
+}
+
+.app-library .app-pinned:is(button:hover, [data-pointed]) {
+    box-shadow: inset 0 0 0 999px color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.app-library .app-continue:is(button:hover, [data-pointed]) {
+    background: var(--app-tertiary);
 }
 
 /* The manuscript page */
@@ -979,51 +1044,112 @@ button.app-row:hover,
     color: var(--app-text-tertiary);
 }
 
-/* Continue from here. Every version of the suggestion shares one grid cell and holds
-   room for the menu, so a choice changes the text in place and the page keeps its height. */
-.eh-variants {
-    display: grid;
+/* What the mouse is holding selected while it drags (site-v2/pointer.js). */
+::highlight(app-selection) {
+    background-color: var(--app-active, #e8e8e8);
 }
 
-.eh-variant {
+/* Continue from here. The app hides the browser's caret and draws its own, which glows as
+   the pointer nears it, widens under it and opens a menu (CaretAssistCaret). */
+.app-caret,
+.eh-suggestion-end {
     position: relative;
-    grid-area: 1 / 1;
-    align-self: start;
-    padding-bottom: calc(var(--app-menu-height) + 8px);
+    display: inline-block;
+    width: 0;
+    height: 0;
+    vertical-align: text-top;
+}
+
+.app-caret-mark {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 2px;
+    height: 24px;
+    border-radius: 9999px;
+    background: var(--app-caret);
+    animation: app-caret-blink 1s var(--app-ease-standard) infinite;
+    transition: width 180ms var(--app-ease-standard), height 180ms var(--app-ease-standard), box-shadow 180ms var(--app-ease-standard);
+}
+
+/* Room round a thin mark for the pointer, as the app gives it. */
+button.app-caret-mark::after {
+    content: "";
+    position: absolute;
+    inset: -8px -12px;
+}
+
+.app-caret-mark:is([data-reach="near"], [data-reach="hover"]),
+[data-state="asking"] .app-caret-mark {
+    box-shadow: 0 0 4px color-mix(in srgb, var(--app-caret) 40%, transparent);
+    animation: none;
+}
+
+.app-caret-mark[data-reach="hover"] {
+    width: 4px;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--app-caret) 60%, transparent);
+}
+
+[data-state="asking"] .app-caret-mark {
+    width: 2px;
+    height: 12px;
+    box-shadow: 0 0 6px color-mix(in srgb, var(--app-caret) 40%, transparent);
+}
+
+@keyframes app-caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* The caret shows where the writer is: at the end of the line in Continue, and after the
+   words being typed elsewhere. */
+[data-view="continue"]:not([data-state="writing"], [data-state="asking"]) .app-caret-mark,
+[data-view="rewrite"]:not([data-state="reading"]) .app-caret-mark,
+[data-dragging] .app-caret-mark {
     visibility: hidden;
 }
 
-.eh-variant.is-shown {
-    visibility: visible;
+.app-caret-spinner {
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    display: none;
+    max-width: none;
+    color: var(--app-text);
+}
+
+[data-state="thinking"] .app-caret-spinner {
+    display: block;
+    animation: app-spin 420ms linear infinite;
+}
+
+.eh-suggestions {
+    position: relative;
+    min-height: 300px;
 }
 
 .eh-suggestion {
     color: var(--app-ai);
 }
 
-.eh-variant.is-shown .eh-suggestion {
-    animation: app-arrive 600ms ease-out backwards;
-}
-
-/* The app lets accepted text settle into the page's grey over 1.26s. Starting again
-   puts the blue back at once. */
+/* Accepted words keep their ink for a while, then dry to the page's own grey (freshInk). */
 [data-state="accepted"] .eh-suggestion {
     color: inherit;
-    transition: color 1260ms ease-out;
+    transition: color 2000ms ease-out 8000ms;
 }
 
-[data-state="dismissed"] .eh-suggestion,
-[data-view="continue"]:not([data-state="pending"]) .app-menu {
+[data-state="dismissed"] .eh-suggestion {
     visibility: hidden;
 }
 
+/* Menus. A row's highlight sits 4px inside the menu, and its icon 8px before its label. */
 .app-menu {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 2;
+    z-index: 4;
     display: flex;
     flex-direction: column;
+    gap: 2px;
     width: 192px;
     padding: 4px;
     border-radius: 12px;
@@ -1031,7 +1157,24 @@ button.app-row:hover,
     box-shadow: var(--app-shadow-floating);
     color: var(--app-text);
     font: 400 14px/20px var(--app-font);
-    letter-spacing: -0.06px;
+    letter-spacing: -0.056px;
+    animation: app-rise 140ms var(--app-ease-enter) backwards;
+}
+
+.app-menu[hidden],
+.app-menu-rows[hidden] {
+    display: none;
+}
+
+.app-menu--caret {
+    top: 0;
+    left: var(--menu-left, 7px);
+}
+
+.app-menu--options {
+    top: calc(100% + 3px);
+    right: 0;
+    width: 224px;
 }
 
 .app-menu-rows {
@@ -1042,35 +1185,97 @@ button.app-row:hover,
 
 .app-menu-item {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 8px;
     width: 100%;
     height: var(--app-menu-row);
     padding-inline: 8px;
+    border: 1px solid transparent;
     border-radius: 8px;
     text-align: left;
     white-space: nowrap;
 }
 
-.app-menu-item:hover {
+button.app-menu-item:hover,
+.app-menu-item[data-pointed] {
     background: var(--app-hover);
 }
 
-.app-menu-item:active {
+.app-menu-item:is(:active, [data-pressed]) {
     background: var(--app-active);
+}
+
+.app-menu-item--subtle {
+    color: var(--app-text-tertiary);
+}
+
+/* The return mark shows only on the row in hand. */
+.app-menu--caret .app-icon {
+    margin-left: auto;
+    visibility: hidden;
+}
+
+.app-menu--caret .app-menu-item:is(:hover, [data-pointed]) .app-icon {
+    visibility: visible;
+}
+
+/* What the app offers and this sample has no prepared answer for. While the sample plays
+   itself there is nothing to press, so the menus look as they do in the app. */
+.app-menu-item--away {
+    color: var(--app-text-disabled);
+}
+
+[data-autoplay] .app-menu-item--away:not(.app-menu-item--subtle) {
+    color: inherit;
+}
+
+.app-menu-rule {
+    flex-shrink: 0;
+    display: block;
+    height: 1px;
+    margin: 4px 0;
+    border: 0;
+    background: var(--app-border-subtle);
+}
+
+.app-menu-hint,
+.app-menu-notes {
+    color: var(--app-text-tertiary);
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0;
 }
 
 .app-menu-hint {
     display: flex;
     align-items: center;
-    height: 36px;
-    margin-top: 4px;
-    padding-inline: 8px;
-    border-top: 1px solid var(--app-border-subtle);
-    color: var(--app-text-tertiary);
-    font-size: 13px;
-    line-height: 18px;
-    letter-spacing: -0.026px;
+    height: 28px;
+    padding-inline: 9px;
+}
+
+.app-menu-notes {
+    display: grid;
+    gap: 4px;
+    padding: 8px 9px;
+}
+
+@keyframes app-rise {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-menu,
+    .app-bubble,
+    .app-darkmenu,
+    .app-rewrite,
+    .app-caret-mark,
+    .app-save[data-saving] {
+        animation: none;
+    }
 }
 
 /* The Scenes panel */
@@ -1199,7 +1404,7 @@ button.app-row:hover,
     transition: background-color 180ms var(--app-ease-standard);
 }
 
-.app-scenes-list:not([data-suppressed]) .app-scene-entry:is(:hover, :focus-within) .app-scene,
+.app-scenes-list:not([data-suppressed]) .app-scene-entry:is(:hover, [data-pointed], :focus-within) .app-scene,
 .app-scene-entry[data-pinned] .app-scene {
     background: var(--app-scene-highlight);
 }
@@ -1215,11 +1420,11 @@ button.app-scene-number {
     letter-spacing: -0.35px;
 }
 
-button.app-scene-number:hover {
+button.app-scene-number:is(:hover, [data-pointed]) {
     background: var(--app-hover);
 }
 
-button.app-scene-number:active {
+button.app-scene-number:is(:active, [data-pressed]) {
     background: var(--app-active);
 }
 
@@ -1279,7 +1484,7 @@ button.app-scene-number:focus-visible,
     transition: opacity 120ms var(--app-ease-standard);
 }
 
-.app-scenes-list:not([data-suppressed]) .app-scene-entry:is(:hover, :focus-within) .app-scene-actions,
+.app-scenes-list:not([data-suppressed]) .app-scene-entry:is(:hover, [data-pointed], :focus-within) .app-scene-actions,
 .app-scenes-list:not([data-suppressed]) .app-scene-entry[data-pinned] .app-scene-actions {
     opacity: 1;
     visibility: visible;
@@ -1298,8 +1503,8 @@ button.app-scene-number:focus-visible,
     transition: color 120ms var(--app-ease-standard);
 }
 
-.app-scene-action:hover,
-.app-scene-action:active {
+.app-scene-action:is(:hover, [data-pointed]),
+.app-scene-action:is(:active, [data-pressed]) {
     color: var(--app-text);
 }
 
@@ -1333,7 +1538,7 @@ button.app-scene-number:focus-visible,
         visibility 180ms var(--app-ease-standard);
 }
 
-.app-scene-action:is(:hover, :focus-visible)::after {
+.app-scene-action:is(:hover, [data-pointed], :focus-visible)::after {
     opacity: 1;
     visibility: visible;
     transition-delay: 500ms;
@@ -1371,7 +1576,7 @@ button.app-scene-number:focus-visible,
     content: "";
 }
 
-.app-scenes-list:not([data-suppressed]) .app-scene-entry:is(:hover, :focus-within) .app-scene-slot {
+.app-scenes-list:not([data-suppressed]) .app-scene-entry:is(:hover, [data-pointed], :focus-within) .app-scene-slot {
     height: 52px;
     opacity: 1;
     pointer-events: auto;
@@ -1394,12 +1599,12 @@ button.app-scene-number:focus-visible,
         background-color 120ms var(--app-ease-standard);
 }
 
-.app-scene-add:hover {
+.app-scene-add:is(:hover, [data-pointed]) {
     background: var(--app-hover);
     color: var(--app-text);
 }
 
-.app-scene-add:active {
+.app-scene-add:is(:active, [data-pressed]) {
     background: var(--app-active);
     color: var(--app-text);
 }
@@ -1462,8 +1667,8 @@ button.app-scene-number:focus-visible,
     text-align: left;
 }
 
-.app-scene-menu-item:hover,
-.app-scene-menu-cancel:hover {
+.app-scene-menu-item:is(:hover, [data-pointed]),
+.app-scene-menu-cancel:is(:hover, [data-pointed]) {
     background: var(--app-hover);
 }
 
@@ -1493,7 +1698,7 @@ button.app-scene-number:focus-visible,
     cursor: not-allowed;
 }
 
-.app-scene-menu-item:disabled:hover {
+.app-scene-menu-item:disabled:is(:hover, [data-pointed]) {
     background: none;
 }
 
@@ -1550,7 +1755,7 @@ button.app-scene-number:focus-visible,
     height: 10px;
 }
 
-.app-scene-count-button:hover {
+.app-scene-count-button:is(:hover, [data-pointed]) {
     background: var(--app-hover);
     color: var(--app-text);
 }
@@ -1581,7 +1786,7 @@ button.app-scene-number:focus-visible,
     color: var(--app-text);
 }
 
-.app-scene-small:hover {
+.app-scene-small:is(:hover, [data-pointed]) {
     background: var(--app-hover);
     color: var(--app-text);
 }
@@ -1860,10 +2065,14 @@ button.app-scene-number:focus-visible,
 
 .app-bubble {
     position: absolute;
+    right: 0;
     bottom: calc(100% + 8px);
     left: 0;
     z-index: 2;
     display: flex;
+    width: max-content;
+    margin-inline: auto;
+    animation: app-rise 180ms var(--app-ease-enter) backwards;
     align-items: center;
     gap: 2px;
     height: 36px;
@@ -1895,7 +2104,7 @@ button.app-scene-number:focus-visible,
     margin: 1px;
 }
 
-button.app-bubble-item:hover,
+button.app-bubble-item:is(:hover, [data-pointed]),
 .app-bubble-item[aria-expanded="true"] {
     background: var(--app-dark-hover);
 }
@@ -1984,7 +2193,7 @@ button.app-bubble-item:hover,
     white-space: nowrap;
 }
 
-button.app-darkmenu-row:hover,
+button.app-darkmenu-row:is(:hover, [data-pointed]),
 .app-darkmenu-row.is-open {
     background: var(--app-dark-hover);
 }
@@ -1992,6 +2201,10 @@ button.app-darkmenu-row:hover,
 /* A rewrite the app offers that this sample has no prepared answer for. */
 .app-darkmenu-row--away {
     color: var(--app-text-disabled);
+}
+
+[data-autoplay] .app-darkmenu-row--away {
+    color: inherit;
 }
 
 .app-rewrite {
@@ -2003,8 +2216,8 @@ button.app-darkmenu-row:hover,
     padding: 0 4px 4px;
     border-radius: 20px;
     background: var(--app-tertiary);
-    box-shadow: var(--app-shadow-raised);
     font-family: var(--app-font);
+    animation: app-rise 180ms var(--app-ease-enter) backwards;
 }
 
 .app-rewrite-bar {
@@ -2012,14 +2225,14 @@ button.app-darkmenu-row:hover,
     align-items: center;
     justify-content: space-between;
     height: 40px;
-    padding: 0 12px 0 14px;
+    padding: 0 8px 0 12px;
     color: var(--app-text-secondary);
     font: 500 14px/18px var(--app-font);
-    letter-spacing: -0.06px;
+    letter-spacing: -0.056px;
 }
 
 .app-rewrite-body {
-    padding: 12px 14px 14px;
+    padding: 12px;
     border-radius: 16px;
     background: var(--app-surface);
     box-shadow: var(--app-shadow-raised);
@@ -2027,61 +2240,80 @@ button.app-darkmenu-row:hover,
 
 .app-rewrite-text {
     color: var(--app-text);
-    font: 400 16px/24px var(--app-font);
-    letter-spacing: -0.13px;
+    font: 400 14px/20px var(--app-font);
+    letter-spacing: -0.056px;
+}
+
+/* The app marks the new words once the rewrite is whole; until then a caret ends it. */
+[data-state="rewriting"] .app-rewrite-text mark {
+    color: inherit;
+}
+
+[data-state="rewriting"] .app-rewrite-text::after {
+    content: "|";
+    color: var(--app-text-tertiary);
+    animation: app-caret-blink 900ms steps(1) infinite;
 }
 
 .app-rewrite-foot {
     display: flex;
     align-items: center;
+    min-height: 36px;
     margin-top: 16px;
-}
-
-.app-rewrite-foot[hidden] {
-    display: none;
 }
 
 .app-rewrite-refine,
 .app-rewrite-apply {
     display: flex;
     align-items: center;
-    height: 36px;
+    height: 32px;
+    padding-inline: 8px;
+    border: 1px solid transparent;
     border-radius: 12px;
-    font: 500 14px/18px var(--app-font);
-    letter-spacing: -0.1px;
+    font: 500 12px/16px var(--app-font);
+    letter-spacing: 0.12px;
     white-space: nowrap;
 }
 
 .app-rewrite-refine {
     margin-right: auto;
-    padding-inline: 14px;
     background: var(--app-active);
     color: var(--app-text-secondary);
 }
 
+.app-rewrite-toggle,
 .app-rewrite-tool {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    color: var(--app-text-tertiary);
 }
 
-button.app-rewrite-tool:hover {
-    background: var(--app-hover);
+.app-rewrite-toggle {
+    color: var(--app-text-muted);
+}
+
+.app-rewrite-tool:is(:hover, [data-pointed]) {
+    color: var(--app-text);
 }
 
 .app-rewrite-apply {
-    gap: 6px;
-    margin-left: 8px;
-    padding: 0 12px 0 14px;
+    gap: 4px;
+    margin-left: 6px;
     background: var(--app-inverse);
     color: var(--app-surface);
 }
 
-.app-rewrite-apply:hover {
+.app-rewrite-apply:enabled:is(:hover, [data-pointed]) {
     background: var(--app-inverse-hover);
+}
+
+.app-rewrite-apply:disabled {
+    background: var(--app-tertiary);
+    color: var(--app-text-disabled);
 }
 
 /* The Writing record is a page of its own in the app: no sidebar, no header. */
@@ -2103,6 +2335,8 @@ button.app-rewrite-tool:hover {
     position: relative;
     flex: 1;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-border) transparent;
 }
 
 /* The Mac app. Its window has an inset title bar (desktop/src/mainWindow.ts): the traffic
@@ -2167,6 +2401,10 @@ button.app-rewrite-tool:hover {
 }
 
 .app[data-shell="mac"] .app-brand-actions .app-iconbox:last-child {
+    display: none;
+}
+
+.app[data-shell="mac"] .app-user .app-iconbox {
     display: none;
 }
 
@@ -2722,6 +2960,12 @@ button.app-rewrite-tool:hover {
         overflow-y: visible;
         mask-image: none;
         padding-bottom: 12px;
+    }
+
+    .app-scenes-foot {
+        position: relative;
+        z-index: 1;
+        background: var(--app-surface);
     }
 
     /* No room beside the dropdown here, so a group's list opens under it. */
@@ -3474,7 +3718,7 @@ button.app-composer-send:enabled {
     cursor: pointer;
 }
 
-button.app-composer-send:enabled:hover {
+button.app-composer-send:enabled:is(:hover, [data-pointed]) {
     background: #e4e4e4;
 }
 

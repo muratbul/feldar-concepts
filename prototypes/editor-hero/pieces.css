@@ -665,7 +665,7 @@ button.app-composer-send:enabled {
     cursor: pointer;
 }
 
-button.app-composer-send:enabled:hover {
+button.app-composer-send:enabled:is(:hover, [data-pointed]) {
     background: #e4e4e4;
 }
 

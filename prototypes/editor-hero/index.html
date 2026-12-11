@@ -65,14 +65,14 @@
                     <canvas class="eh-ground" data-ink-ground aria-hidden="true"></canvas>
                     <div class="rv-wrap">
                         <div class="eh-stage" data-ink-clear>
-                            <!-- In the order of the pages they open in the sidebar: The Ledger, an essay
-                                 in a second project, Pryce's Gate, Hard Frost, then the novel's record. -->
+                            <!-- In the order a writing session takes them: the novel's pages as the sidebar
+                                 lists them, the novel's record, then an essay in a second project. -->
                             <div class="eh-parts" role="tablist" aria-label="Things to try in the sample library">
                                 <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-rewrite" aria-controls="eh-view-rewrite" aria-selected="true" data-part="rewrite">Rewrite a passage</button>
-                                <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-essay" aria-controls="eh-view-essay" aria-selected="false" tabindex="-1" data-part="essay">Revise an essay</button>
                                 <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-continue" aria-controls="eh-view-continue" aria-selected="false" tabindex="-1" data-part="continue">Continue from here</button>
                                 <button type="button" class="eh-part rv-part--plan" role="tab" id="eh-tab-plan" aria-controls="eh-view-plan" aria-selected="false" tabindex="-1" data-part="plan">Plan scenes</button>
                                 <button type="button" class="eh-part rv-part--keep" role="tab" id="eh-tab-record" aria-controls="eh-view-record" aria-selected="false" tabindex="-1" data-part="record">Writing record</button>
+                                <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-essay" aria-controls="eh-view-essay" aria-selected="false" tabindex="-1" data-part="essay">Revise an essay</button>
                             </div>
 
                             <!-- The app window, drawn from the production source. See app-window.css. -->
@@ -95,8 +95,9 @@
                                             <span class="app-iconbox"><svg class="app-icon"><use href="app-icons.svg#sidebar" /></svg></span>
                                         </span>
                                     </div>
+                                    <div data-for-screen="project">
                                     <div class="app-nav">
-                                        <p class="app-row"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#library" /></svg>Library</p>
+                                        <button type="button" class="app-row" data-open-library><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#library" /></svg>Library</button>
                                         <p class="app-row"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#canvas" /></svg>Canvas</p>
                                         <p class="app-row"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#new-page" /></svg>New page</p>
                                     </div>
@@ -112,12 +113,27 @@
                                             <p class="app-row" data-chapter-row>Wassail</p>
                                         </div>
                                     </div>
-                                    <div data-project-pages="Essays" hidden>
-                                        <p class="app-book">Essays</p>
+                                    <div data-project-pages="Ten Rivers" hidden>
+                                        <p class="app-book">Ten Rivers</p>
                                         <div class="app-chapters">
                                             <p class="app-row" data-chapter-row>The orchard in January</p>
                                             <button type="button" class="app-row" data-chapter-row data-open-part="essay">On keeping accounts</button>
                                             <p class="app-row" data-chapter-row>Letters I did not send</p>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <div data-for-screen="library" hidden>
+                                        <div class="app-nav">
+                                            <p class="app-row is-current"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#library" /></svg>Library</p>
+                                            <p class="app-row"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#new-project" /></svg>New project</p>
+                                        </div>
+                                        <p class="app-book app-book--recent">Recent</p>
+                                        <div class="app-chapters">
+                                            <button type="button" class="app-row" data-open-project="The Winter Ledger">The Winter Ledger</button>
+                                            <p class="app-row">Low Water</p>
+                                            <p class="app-row">Glasshouse</p>
+                                            <p class="app-row">Kington Stories</p>
+                                            <button type="button" class="app-row" data-open-project="Ten Rivers">Ten Rivers</button>
                                         </div>
                                     </div>
                                     <div class="app-user" aria-hidden="true">
@@ -135,15 +151,41 @@
                                             <span class="app-crumb-page" data-crumb>The Ledger</span>
                                         </p>
                                         <div class="app-header-end">
+                                            <p class="app-save" data-save aria-hidden="true"></p>
                                             <p class="app-count"><span data-count>121</span> words</p>
                                             <span class="app-divider" aria-hidden="true"></span>
                                             <div class="app-header-tools">
                                                 <button type="button" class="app-iconbutton" data-scenes-toggle aria-label="Show or hide the Scenes panel" aria-pressed="false"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#scenes" /></svg></button>
                                                 <span class="app-iconbox" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#chat" /></svg></span>
-                                                <span class="app-iconbox" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#more" /></svg></span>
+                                                <div class="app-options">
+                                                    <button type="button" class="app-iconbutton" data-more aria-label="Page options" aria-expanded="false" aria-controls="eh-options-menu"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#more" /></svg></button>
+                                                    <div class="app-menu app-menu--options" id="eh-options-menu" data-options-menu hidden>
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#share" /></svg>Share</p>
+                                                        <button type="button" class="app-menu-item" data-open-part="record"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#record" /></svg>Writing record</button>
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#page-history" /></svg>Page history</p>
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#import" /></svg>Import</p>
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#export" /></svg>Export</p>
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#duplicate" /></svg>Duplicate</p>
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#trash" /></svg>Move to Trash</p>
+                                                        <hr class="app-menu-rule" />
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#appearance" /></svg>Appearance</p>
+                                                        <hr class="app-menu-rule" />
+                                                        <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#minimal" /></svg>Minimal Mode</p>
+                                                        <hr class="app-menu-rule" />
+                                                        <div class="app-menu-notes">
+                                                            <p>Word count: <span data-count>121</span> words</p>
+                                                            <p>Last edited by Ruth</p>
+                                                            <p>just now</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
+
+                                    <!-- The Library, where projects open. Its content is the Library piece lower
+                                         on this page, copied in by the page that mounts the editor. -->
+                                    <div class="app-library" data-library hidden></div>
 
                                     <!-- Plan scenes -->
                                     <div
@@ -303,8 +345,11 @@
                                         data-view="continue"
                                         data-chapter="Pryce's Gate"
                                         data-project="The Winter Ledger"
-                                        data-state="pending"
-                                        data-status-pending="A suggestion is waiting on a sample chapter. Try Accept, Revise or Dismiss."
+                                        data-state="asking"
+                                        data-status-writing="A sample chapter with the caret at the end of a sentence. Press the caret for suggestions."
+                                        data-status-asking="The caret's menu is open on a sample chapter. Press Continue from here."
+                                        data-status-continuing="Feldar is writing the next lines."
+                                        data-status-pending="A suggestion is waiting. Try Accept, Revise or Dismiss."
                                         data-status-accepted="Accepted. The lines are part of the chapter now, and counted in the Writing record."
                                         data-status-dismissed="Dismissed. The page is as you left it."
                                         hidden
@@ -314,37 +359,47 @@
                                             <div class="app-column">
                                                 <p class="app-title">Pryce's Gate</p>
                                                 <div class="app-prose">
-                                                    <p data-prose>She took out the ledger and opened it on the press between them, at the column of two pounds, and waited.</p>
-                                                    <div class="eh-variants">
-                                                        <div class="eh-variant is-shown" data-variant="first">
-                                                            <p class="eh-suggestion">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.</p>
-                                                            <div class="app-menu" data-menu inert>
-                                                                <div class="app-menu-rows" data-choices="main">
-                                                                    <button type="button" class="app-menu-item" data-choice="accept"><img src="../../assets/ui/icon-check-16.svg" alt="" width="16" height="16" />Accept</button>
-                                                                    <button type="button" class="app-menu-item" data-choice="revise"><img src="../../assets/ui/icon-revise-16.svg" alt="" width="16" height="16" />Revise</button>
-                                                                    <button type="button" class="app-menu-item" data-choice="dismiss"><img src="../../assets/ui/icon-x-ink-16.svg" alt="" width="16" height="16" />Dismiss</button>
-                                                                </div>
-                                                                <div class="app-menu-rows" data-choices="revise" hidden>
-                                                                    <button type="button" class="app-menu-item" data-show="again">Try again</button>
-                                                                    <button type="button" class="app-menu-item" data-show="shorter">Shorter</button>
-                                                                    <button type="button" class="app-menu-item" data-show="longer">Longer</button>
-                                                                </div>
+                                                    <p data-prose>Daniel was washing down the press when she came in. He did not stop, but he moved his lamp along the beam to make room for her.</p>
+                                                    <p><span data-prose>She took out the ledger and opened it between them, <span data-typed>at the column of two pounds, and waited.</span></span><span class="app-caret" data-caret>
+                                                        <button type="button" class="app-caret-mark" data-caret-open aria-label="Open writing suggestions" aria-expanded="true" aria-controls="eh-caret-menu"></button>
+                                                        <svg class="app-icon app-icon--16 app-caret-spinner" aria-hidden="true"><use href="app-icons.svg#step-running" /></svg>
+                                                        <span class="app-menu app-menu--caret" id="eh-caret-menu" data-caret-menu inert>
+                                                            <button type="button" class="app-menu-item" data-intent="continue">Continue from here<svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#enter" /></svg></button>
+                                                            <span class="app-menu-item app-menu-item--away">Extend paragraph</span>
+                                                            <span class="app-menu-item app-menu-item--away">Add transition</span>
+                                                            <span class="app-menu-item app-menu-item--away">Add scene detail</span>
+                                                            <span class="app-menu-item app-menu-item--away">Start dialogue</span>
+                                                            <span class="app-menu-item app-menu-item--away">Expand beat</span>
+                                                            <span class="app-menu-rule"></span>
+                                                            <span class="app-menu-item app-menu-item--subtle app-menu-item--away">Settings</span>
+                                                        </span>
+                                                    </span></p>
+                                                    <div class="eh-suggestions" data-suggestions>
+                                                        <p class="eh-suggestion" data-suggestion></p>
+                                                        <div class="app-menu app-menu--preview" data-menu hidden>
+                                                            <div class="app-menu-rows" data-choices="main">
+                                                                <button type="button" class="app-menu-item" data-choice="accept"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#check" /></svg>Accept</button>
+                                                                <button type="button" class="app-menu-item" data-choice="revise"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#revise" /></svg>Revise</button>
+                                                                <button type="button" class="app-menu-item" data-choice="dismiss"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#close" /></svg>Dismiss</button>
+                                                                <hr class="app-menu-rule" />
                                                                 <p class="app-menu-hint">esc to dismiss</p>
                                                             </div>
-                                                        </div>
-                                                        <div class="eh-variant" data-variant="again">
-                                                            <p class="eh-suggestion">He did not come any closer. He read the two letters from where he stood, the way a man reads a notice nailed to a gate, and then he looked at her instead of the page.</p>
-                                                        </div>
-                                                        <div class="eh-variant" data-variant="shorter">
-                                                            <p class="eh-suggestion">He looked at the page for a long time without touching it. Then he wiped his hands on the sack at his waist, one finger at a time.</p>
-                                                        </div>
-                                                        <div class="eh-variant" data-variant="longer">
-                                                            <p class="eh-suggestion">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop. Then he folded the sack over once, like a letter he did not mean to answer.</p>
+                                                            <div class="app-menu-rows" data-choices="revise" hidden>
+                                                                <button type="button" class="app-menu-item" data-show="again">Try again</button>
+                                                                <button type="button" class="app-menu-item" data-show="shorter">Shorter</button>
+                                                                <button type="button" class="app-menu-item" data-show="longer">Longer</button>
+                                                                <hr class="app-menu-rule" />
+                                                                <button type="button" class="app-menu-item app-menu-item--subtle" data-choice="back">Back</button>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+                                        <template data-suggestion-text="first">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.</template>
+                                        <template data-suggestion-text="again">He did not come any closer. He read the two letters from where he stood, the way a man reads a notice nailed to a gate, and then he looked at her instead of the page.</template>
+                                        <template data-suggestion-text="shorter">He looked at the page for a long time without touching it. Then he wiped his hands on the sack at his waist, one finger at a time.</template>
+                                        <template data-suggestion-text="longer">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop. Then he folded the sack over once, like a letter he did not mean to answer.</template>
                                     </div>
 
                                     <!-- Rewrite a passage -->
@@ -357,6 +412,7 @@
                                         data-chapter="The Ledger"
                                         data-project="The Winter Ledger"
                                         data-state="selected"
+                                        data-status-reading="A sample chapter, with nothing selected."
                                         data-status-selected="A passage is selected. Open Define and pick a rewrite."
                                         data-status-choosing="This sample has one rewrite ready in each group. They are Tighten, Deepen description and Add foreshadowing."
                                         data-status-rewriting="Feldar is rewriting the passage."
@@ -366,6 +422,7 @@
                                         <div class="app-scroll">
                                             <span class="app-checks" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span>
                                             <div class="app-column">
+                                                <p class="app-title">The Ledger</p>
                                                 <div class="app-prose">
                                                     <p data-prose>On the first of every month, beneath the rates and the wages and the price of sulphur, he had written the same two letters and the same sum. M.P. Two pounds.</p>
                                                     <div class="app-select">
@@ -404,21 +461,21 @@
                                                         <div class="app-rewrite" data-card hidden>
                                                             <p class="app-rewrite-bar">
                                                                 <span data-card-title></span>
-                                                                <img src="../../assets/ui/icon-minus-faint-16.svg" alt="" width="16" height="16" />
+                                                                <span class="app-rewrite-toggle" aria-hidden="true"><svg class="app-icon app-icon--12"><use href="app-icons.svg#minus" /></svg></span>
                                                             </p>
                                                             <div class="app-rewrite-body">
                                                                 <p class="app-rewrite-text" data-card-text></p>
-                                                                <div class="app-rewrite-foot" data-card-foot hidden>
+                                                                <div class="app-rewrite-foot">
                                                                     <span class="app-rewrite-refine" aria-hidden="true">Refine</span>
-                                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-redo-18.svg" alt="" width="18" height="18" /></span>
-                                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-insert-18.svg" alt="" width="18" height="18" /></span>
-                                                                    <button type="button" class="app-rewrite-tool" data-keep aria-label="Discard the rewrite and keep your own words"><img src="../../assets/ui/icon-trash-18.svg" alt="" width="18" height="18" /></button>
-                                                                    <button type="button" class="app-rewrite-apply" data-apply>Apply<img src="../../assets/ui/icon-enter-white-15.svg" alt="" width="15" height="15" /></button>
+                                                                    <span class="app-rewrite-tool" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#again" /></svg></span>
+                                                                    <span class="app-rewrite-tool" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#add-versions" /></svg></span>
+                                                                    <button type="button" class="app-rewrite-tool" data-keep aria-label="Discard the rewrite and keep your own words"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#delete" /></svg></button>
+                                                                    <button type="button" class="app-rewrite-apply" data-apply disabled>Apply<svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#apply" /></svg></button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p data-prose>Two pounds was what he paid the pickers for a week. Two pounds was the coat she had wanted at fourteen and not been given, because, he said, there was no money for coats that year.</p>
+                                                    <p><span data-prose>Two pounds was what he paid the pickers for a week. Two pounds was the coat she had wanted at fourteen <span data-typed>and not been given, because, he said, there was no money for coats that year.</span></span><span class="app-caret" data-caret><span class="app-caret-mark"></span></span></p>
                                                 </div>
                                             </div>
                                         </div>
@@ -436,8 +493,9 @@
                                         aria-labelledby="eh-tab-essay"
                                         data-view="essay"
                                         data-chapter="On keeping accounts"
-                                        data-project="Essays"
+                                        data-project="Ten Rivers"
                                         data-state="selected"
+                                        data-status-reading="An essay in a second project, with nothing selected."
                                         data-status-selected="An essay in a second project, with a long sentence selected. Open Define and pick a rewrite."
                                         data-status-choosing="This sample has three rewrites ready for the essay. They are Tighten, Clarify and Strengthen voice."
                                         data-status-rewriting="Feldar is rewriting the passage."
@@ -448,6 +506,7 @@
                                         <div class="app-scroll">
                                             <span class="app-checks" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span>
                                             <div class="app-column">
+                                                <p class="app-title">On keeping accounts</p>
                                                 <div class="app-prose">
                                                     <p data-prose>My grandmother kept her accounts in a school exercise book with a blue cover. Every Friday she wrote down what came in and what went out, to the penny, and drew a line under it with a ruler.</p>
                                                     <div class="app-select">
@@ -486,16 +545,16 @@
                                                         <div class="app-rewrite" data-card hidden>
                                                             <p class="app-rewrite-bar">
                                                                 <span data-card-title></span>
-                                                                <img src="../../assets/ui/icon-minus-faint-16.svg" alt="" width="16" height="16" />
+                                                                <span class="app-rewrite-toggle" aria-hidden="true"><svg class="app-icon app-icon--12"><use href="app-icons.svg#minus" /></svg></span>
                                                             </p>
                                                             <div class="app-rewrite-body">
                                                                 <p class="app-rewrite-text" data-card-text></p>
-                                                                <div class="app-rewrite-foot" data-card-foot hidden>
+                                                                <div class="app-rewrite-foot">
                                                                     <span class="app-rewrite-refine" aria-hidden="true">Refine</span>
-                                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-redo-18.svg" alt="" width="18" height="18" /></span>
-                                                                    <span class="app-rewrite-tool" aria-hidden="true"><img src="../../assets/ui/icon-insert-18.svg" alt="" width="18" height="18" /></span>
-                                                                    <button type="button" class="app-rewrite-tool" data-keep aria-label="Discard the rewrite and keep your own words"><img src="../../assets/ui/icon-trash-18.svg" alt="" width="18" height="18" /></button>
-                                                                    <button type="button" class="app-rewrite-apply" data-apply>Apply<img src="../../assets/ui/icon-enter-white-15.svg" alt="" width="15" height="15" /></button>
+                                                                    <span class="app-rewrite-tool" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#again" /></svg></span>
+                                                                    <span class="app-rewrite-tool" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#add-versions" /></svg></span>
+                                                                    <button type="button" class="app-rewrite-tool" data-keep aria-label="Discard the rewrite and keep your own words"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#delete" /></svg></button>
+                                                                    <button type="button" class="app-rewrite-apply" data-apply disabled>Apply<svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#apply" /></svg></button>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -870,9 +929,9 @@
                                             <p class="eh-suggestion">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.</p>
                                             <div class="app-menu">
                                                 <div class="app-menu-rows">
-                                                    <span class="app-menu-item"><img src="../../assets/ui/icon-check-16.svg" alt="" width="16" height="16" />Accept</span>
-                                                    <span class="app-menu-item"><img src="../../assets/ui/icon-revise-16.svg" alt="" width="16" height="16" />Revise</span>
-                                                    <span class="app-menu-item"><img src="../../assets/ui/icon-x-ink-16.svg" alt="" width="16" height="16" />Dismiss</span>
+                                                    <span class="app-menu-item"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#check" /></svg>Accept</span>
+                                                    <span class="app-menu-item"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#revise" /></svg>Revise</span>
+                                                    <span class="app-menu-item"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#close" /></svg>Dismiss</span>
                                                 </div>
                                                 <p class="app-menu-hint">esc to dismiss</p>
                                             </div>
@@ -887,16 +946,16 @@
                                         <div class="app-rewrite">
                                             <p class="app-rewrite-bar">
                                                 <span>Deepen Description</span>
-                                                <img src="../../assets/ui/icon-minus-faint-16.svg" alt="" width="16" height="16" />
+                                                <svg class="app-icon app-icon--12" aria-hidden="true"><use href="app-icons.svg#minus" /></svg>
                                             </p>
                                             <div class="app-rewrite-body">
                                                 <p class="app-rewrite-text">She sat with the book open on her knees while the kitchen clock went on with its business, <mark>loud in the way clocks are only loud in an empty house</mark>. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows <mark>and stiffening the last windfalls where they lay</mark>, and the old trees stood in it with their arms raised, <mark>black against a sky the colour of pewter</mark>, as if someone had asked them a question.</p>
                                                 <div class="app-rewrite-foot">
                                                     <span class="app-rewrite-refine">Refine</span>
-                                                    <span class="app-rewrite-tool"><img src="../../assets/ui/icon-redo-18.svg" alt="" width="18" height="18" /></span>
-                                                    <span class="app-rewrite-tool"><img src="../../assets/ui/icon-insert-18.svg" alt="" width="18" height="18" /></span>
-                                                    <span class="app-rewrite-tool"><img src="../../assets/ui/icon-trash-18.svg" alt="" width="18" height="18" /></span>
-                                                    <span class="app-rewrite-apply">Apply<img src="../../assets/ui/icon-enter-white-15.svg" alt="" width="15" height="15" /></span>
+                                                    <span class="app-rewrite-tool"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#again" /></svg></span>
+                                                    <span class="app-rewrite-tool"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#add-versions" /></svg></span>
+                                                    <span class="app-rewrite-tool"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#delete" /></svg></span>
+                                                    <span class="app-rewrite-apply">Apply<svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#apply" /></svg></span>
                                                 </div>
                                             </div>
                                         </div>
@@ -1140,7 +1199,7 @@
                                     <p class="app-library-greeting">Good evening, Ruth</p>
                                     <p class="app-library-heading">Pinned</p>
                                     <div class="app-library-pinned">
-                                        <div class="app-pinned app-palette--terracotta">
+                                        <div class="app-pinned app-palette--terracotta" data-project="The Winter Ledger">
                                             <span class="app-cover app-cover--standard app-palette--terracotta">
                                                 <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Literary fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>
@@ -1163,7 +1222,7 @@
                                     </div>
                                     <p class="app-library-heading app-library-heading--next">Continue writing</p>
                                     <div class="app-library-continue">
-                                        <div class="app-continue">
+                                        <div class="app-continue" data-project="The Winter Ledger">
                                             <span class="app-cover app-cover--compact app-palette--terracotta">
                                                 <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Literary fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>
@@ -1187,7 +1246,7 @@
                                             </span>
                                             <span class="app-continue-copy"><span class="app-continue-title">Kington Stories</span><span class="app-continue-time">1w ago</span></span>
                                         </div>
-                                        <div class="app-continue">
+                                        <div class="app-continue" data-project="Ten Rivers">
                                             <span class="app-cover app-cover--compact app-palette--ochre">
                                                 <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Essays</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>

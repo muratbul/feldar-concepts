@@ -11,9 +11,9 @@
     --sx-gap: 6px;
     --sx-radius: 14px;
     --sx-bar: 64px;
-    /* The Mac app's window: the editor's size, and its height with the title bar strip. */
-    --sx-window: 1028px;
-    --sx-window-height: 796px;
+    /* The Mac app's window (showcase.js). */
+    --sx-window: 1100px;
+    --sx-window-height: 800px;
 }
 
 :root[data-look="dark"] {
@@ -21,11 +21,11 @@
     --sx-frame: #0e0f0d;
     --sx-screen: #181916;
     --sx-screen-deep: #070708;
-    --sx-on-wallpaper: rgb(255 255 255 / 0.82);
+    /* The terracotta of The Winter Ledger's cover, going down to a dark wine. */
     --sx-wallpaper:
-        radial-gradient(120% 85% at 12% 8%, #4466e0 0%, transparent 58%),
-        radial-gradient(95% 75% at 92% 96%, #8a4a9c 0%, transparent 62%),
-        linear-gradient(160deg, #22348a 0%, #2c2156 62%, #1b1533 100%);
+        radial-gradient(110% 90% at 10% 0%, #c9603f 0%, transparent 60%),
+        radial-gradient(95% 85% at 96% 100%, #5b2436 0%, transparent 62%),
+        linear-gradient(160deg, #8f3f2a 0%, #43201c 60%, #1d1110 100%);
     --sv-ground: var(--sx-frame);
     --sv-ink: #f1efe9;
     --sv-ink-lift: #dcd9d1;
@@ -41,7 +41,6 @@
     --sx-frame: #e4e1da;
     --sx-screen: #faf9f6;
     --sx-screen-deep: #151412;
-    --sx-on-wallpaper: rgb(21 20 18 / 0.72);
     --sx-wallpaper:
         radial-gradient(115% 85% at 8% 0%, #f5d6b6 0%, transparent 60%),
         radial-gradient(95% 85% at 94% 100%, #b8c8ec 0%, transparent 62%),
@@ -250,9 +249,16 @@ main {
 
 .sx-screen {
     --app-height: 760px;
+    /* The app's menus stack among themselves, under the mouse. */
+    isolation: isolate;
     display: grid;
     place-items: center;
     min-height: 0;
+}
+
+/* The panel's 40% is of the app's own window, which here is the drawn one. */
+.sx-screen .app-scenes {
+    flex-basis: calc(0.4 * var(--sx-window));
 }
 
 .sx-screen .app {
@@ -266,27 +272,39 @@ main {
         0 30px 80px -20px rgb(0 0 0 / 0.5);
 }
 
-/* Start again, in the wallpaper under the window: only once the visitor has taken over and
-   changed a page, since the hero puts its own changes back. */
-.sx-foot {
+/* The drawn mouse (pointer.js): one shape at a time, its hot spot on the element's point. */
+.sx-pointer {
     position: absolute;
-    inset: auto 0 14px;
-    z-index: 1;
-    display: grid;
-    justify-items: center;
-    color: var(--sx-on-wallpaper);
-    font-size: 0.875rem;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
 }
 
-.sx-hero[data-autoplay] .eh-reset {
+.sx-pointer[data-shown] {
+    opacity: 1;
+}
+
+.sx-pointer svg {
+    position: absolute;
     display: none;
+    max-width: none;
+    filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+    transition: scale 90ms ease-out;
 }
 
-.sx-foot .eh-reset {
-    color: inherit;
-    font-weight: 500;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+.sx-pointer[data-over="arrow"] [data-shape="arrow"],
+.sx-pointer[data-over="hand"] [data-shape="hand"],
+.sx-pointer[data-over="text"] [data-shape="text"] {
+    display: block;
+}
+
+.sx-pointer[data-held] :is([data-shape="arrow"], [data-shape="hand"]) {
+    scale: 0.88;
 }
 
 .sx-glass {
@@ -418,7 +436,7 @@ main {
     display: none;
 }
 
-/* The Library's pause, in the screen's corner as Rex's is: two bars while it plays, a
+/* The pause of what plays by itself, in its screen's corner as Rex's is: two bars while it plays, a
    triangle while it waits. */
 .sx-pause {
     position: absolute;
@@ -817,7 +835,15 @@ main {
     }
 
     .sx-screen {
-        aspect-ratio: 1028 / 860;
+        aspect-ratio: 1100 / 864;
+    }
+
+    /* Only a narrow strip of wallpaper is left under the window here. */
+    .sx-desktop .sx-pause {
+        right: 14px;
+        bottom: 2px;
+        width: 28px;
+        height: 28px;
     }
 }
 
@@ -842,7 +868,7 @@ main {
         container-type: inline-size;
         grid-template-columns: minmax(0, 1fr);
         aspect-ratio: auto;
-        padding: 16px 12px 44px;
+        padding: 16px 12px 36px;
     }
 
     /* One height for every page, each scrolling inside the window: the narrow layout grows
