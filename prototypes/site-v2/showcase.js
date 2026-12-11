@@ -13,7 +13,7 @@ import { initPlaneGl } from "./plane-gl.js";
 import { initPlans } from "./plans.js";
 import { initLineReveal } from "./reveal.js";
 import { initSage } from "./sage.js";
-import { dressTries, linkTries } from "./tries.js";
+import { dressTries, gatherNotes, linkTries } from "./tries.js";
 
 // The window keeps the app's own size and is zoomed to the desktop, leaving the wallpaper
 // round it. Its height is the editor's plus the Mac app's 36px title bar strip.
@@ -51,11 +51,15 @@ function linkReviewSwitch() {
 }
 
 // The editor's parts arrive together; each goes to its slot in the hero. They stay inside
-// the hero, which the editor listens on.
+// the hero, which the editor listens on. Of the foot, sighted visitors see only Start again:
+// what just happened is plain in the window, so its words are for screen readers.
 function placeParts(hero) {
     hero.querySelector('[data-slot="parts"]').append(hero.querySelector(":scope > .eh-parts"));
     hero.querySelector('[data-slot="window"]').append(hero.querySelector(":scope > .app"));
-    hero.querySelector('[data-slot="foot"]').append(hero.querySelector(":scope > .eh-foot"));
+    const foot = hero.querySelector(":scope > .eh-foot");
+    foot.querySelector(".eh-sample").remove();
+    foot.querySelector(".eh-status").classList.add("sr-only");
+    hero.querySelector('[data-slot="foot"]').append(foot);
 }
 
 // On a phone the zoomed window would be too small to read or press, so there it takes the
@@ -88,6 +92,7 @@ await Promise.all([mountEditor(hero), mountPieces(main), initKeys(document.query
 
 placeParts(hero);
 dressTries(hero);
+gatherNotes(hero);
 linkTries(hero, hero);
 fitParts(main);
 initCanvas(main.querySelector("[data-canvas]"));

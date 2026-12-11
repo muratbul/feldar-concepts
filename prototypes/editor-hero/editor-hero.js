@@ -632,10 +632,14 @@ function initRewrite(view, hero) {
         cardFoot.hidden = true;
         card.hidden = false;
         hero.setState(view, "rewriting");
-        revealInWindow(card);
+        // The window follows the card as it fills, so the words stay in sight in a short one.
+        const growth = new ResizeObserver(() => revealInWindow(card));
+        signal.addEventListener("abort", () => growth.disconnect(), { once: true });
+        growth.observe(card);
 
         if (!(await streamNodes(cardText, prepared.content.childNodes, signal))) return;
 
+        growth.disconnect();
         cardFoot.hidden = false;
         hero.setState(view, "rewritten");
         revealInWindow(card);

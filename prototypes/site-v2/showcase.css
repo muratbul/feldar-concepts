@@ -182,21 +182,66 @@ main {
     font-size: 0.9375rem;
 }
 
+/* One panel: the list, whose rows never move, and under it the open try's line. */
 .sx-tries {
     margin-top: 24px;
+    border: 1px solid var(--sv-rule);
+    border-radius: 18px;
+    background: var(--sv-surface);
+    box-shadow: var(--app-shadow-raised);
+}
+
+.sx-tries .sv-modes {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
 }
 
 .sx-tries .sv-mode {
     padding-block: 9px;
 }
 
-/* The desktop: a wallpaper of the page's own, the window on it, what the window is doing
-   written under it, and a pane of glass over it all, with a slow band of light and grain,
-   so it reads as a screen and not a picture. */
+/* The lines lie on top of each other, so the space is always the longest one's height. */
+.sx-notes {
+    display: grid;
+    margin-inline: 20px;
+    padding-block: 12px 16px;
+    border-top: 1px solid var(--sv-rule);
+    color: var(--sv-soft);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.sx-note {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 100ms ease-in,
+        visibility 0s 100ms;
+}
+
+.sx-note[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 200ms ease-out 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sx-note,
+    .sx-note[data-shown] {
+        transition: none;
+    }
+}
+
+/* The desktop: a wallpaper of the page's own, the window on it, and a pane of
+   glass over it all, with a slow band of light and grain, so it reads as a screen and not a
+   picture. */
 .sx-desktop {
     position: relative;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     min-width: 0;
     overflow: hidden;
     border-radius: var(--sx-radius);
@@ -221,32 +266,27 @@ main {
         0 30px 80px -20px rgb(0 0 0 / 0.5);
 }
 
-.sx-caption {
-    position: relative;
+/* Start again, in the wallpaper under the window: only once the visitor has taken over and
+   changed a page, since the hero puts its own changes back. */
+.sx-foot {
+    position: absolute;
+    inset: auto 0 14px;
     z-index: 1;
-    padding: 0 28px 20px;
+    display: grid;
+    justify-items: center;
     color: var(--sx-on-wallpaper);
     font-size: 0.875rem;
 }
 
-.sx-caption .eh-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 4px 16px;
-    text-align: center;
+.sx-hero[data-autoplay] .eh-reset {
+    display: none;
 }
 
-.sx-caption .eh-reset {
+.sx-foot .eh-reset {
     color: inherit;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 0.2em;
-}
-
-.sx-caption .eh-sample {
-    opacity: 0.7;
 }
 
 .sx-glass {
@@ -744,6 +784,22 @@ main {
     resize: vertical;
 }
 
+/* Too short for the whole pitch beside the desktop: the mark goes, as the bar above already
+   has the logo, and the list closes up. */
+@media (min-width: 1101px) and (max-height: 880px) {
+    .sx-mark {
+        display: none;
+    }
+
+    .sx-tries {
+        margin-top: 16px;
+    }
+
+    .sx-tries .sv-mode {
+        padding-block: 6px;
+    }
+}
+
 /* Too narrow for the pitch beside the desktop: the pitch comes first, the desktop under
    it at the window's proportions. */
 @media (max-width: 1100px) {
@@ -780,17 +836,30 @@ main {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* The app turns to its narrow layout by the width of the container it stands in. Only
+       here: on wider screens the window is zoomed and keeps its full layout. */
     .sx-screen {
+        container-type: inline-size;
+        grid-template-columns: minmax(0, 1fr);
         aspect-ratio: auto;
-        padding: 16px 12px 12px;
+        padding: 16px 12px 44px;
     }
 
+    /* One height for every page, each scrolling inside the window: the narrow layout grows
+       with its page, which would move the rest of the site as the hero plays. */
     .sx-screen .app {
         width: 100%;
-        height: auto;
+        height: min(640px, 100svh - 140px);
     }
 
-    .sx-caption {
-        padding-inline: 16px;
+    .sx-screen .app-view:not([data-panel]) > :is(.app-scroll, .app-record) {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden auto;
+    }
+
+    /* The Scenes panel stands under its page here, so the two scroll as one. */
+    .sx-screen .app-view[data-panel] {
+        overflow-y: auto;
     }
 }

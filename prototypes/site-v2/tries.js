@@ -59,6 +59,31 @@ export function dressTries(root) {
     }
 }
 
+// Takes each try's line out of its tab and into one place under the list, where the lines
+// share a space as tall as the longest. A hero that plays itself changes try every few
+// seconds, and lines opening and closing inside the list would move everything round them.
+export function gatherNotes(root) {
+    const tablist = root.querySelector(".eh-parts");
+    const notes = document.createElement("div");
+    notes.className = "sx-notes";
+    for (const tab of tablist.querySelectorAll(".eh-part")) {
+        const note = tab.querySelector(".sv-mode-text");
+        note.className = "sx-note";
+        note.id = `try-note-${tab.dataset.part}`;
+        note.dataset.note = tab.dataset.part;
+        tab.setAttribute("aria-describedby", note.id);
+        notes.append(note);
+    }
+    tablist.after(notes);
+
+    // The editor names the open try on its root, however it was opened.
+    const showNote = () => {
+        for (const note of notes.children) note.toggleAttribute("data-shown", note.dataset.note === root.dataset.part);
+    };
+    new MutationObserver(showNote).observe(root, { attributeFilter: ["data-part"] });
+    showNote();
+}
+
 // A card's link to a thing to try opens it in the hero's editor and brings the hero into
 // view, so the visitor sees it work in the real window.
 export function linkTries(root, scrollTarget) {

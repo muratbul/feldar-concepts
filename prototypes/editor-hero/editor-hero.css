@@ -3619,6 +3619,46 @@ button.app-rewrite-tool:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
     }
+
+    .app-record-model {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .app-record-log-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* The Mac window has no sidebar to hold its title bar here: the lights stand in the
+       page's header, and on the record page above its Back button. */
+    .app[data-shell="mac"] .app-titlebar-controls {
+        display: none;
+    }
+
+    .app[data-shell="mac"] .app-header {
+        padding-left: 84px;
+    }
+
+    /* The lights take the word count's room. */
+    .app[data-shell="mac"] .app-count,
+    .app[data-shell="mac"] .app-count + .app-divider {
+        display: none;
+    }
+
+    .app[data-shell="mac"] .app-crumb-page {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    [data-part="record"] .app[data-shell="mac"] .app-record-back {
+        top: 44px;
+        left: 16px;
+    }
+
+    [data-part="record"] .app[data-shell="mac"] .app-record-column {
+        padding-top: 88px;
+    }
 }
 
 /* A touch screen gets menu rows tall enough to press. */
