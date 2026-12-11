@@ -1,0 +1,89 @@
+/* The plans, set as a review sets its subscription rates: one table across the page. */
+
+.plans-table {
+    width: 100%;
+    margin-top: var(--space-12);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.plans-table th,
+.plans-table td {
+    padding: var(--space-5) var(--space-4) var(--space-5) 0;
+    border-bottom: 1px solid var(--rv-rule);
+    text-align: left;
+    vertical-align: baseline;
+}
+
+.plans-table thead th {
+    padding-top: 0;
+    border-bottom-color: var(--rv-ink);
+    font-size: var(--rv-size-small);
+    font-weight: var(--font-weight-regular);
+    color: var(--rv-soft);
+    white-space: nowrap;
+}
+
+.plans-table tbody th {
+    font-family: var(--rv-serif);
+    font-size: var(--rv-size-title);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.25;
+}
+
+.plans-table td {
+    font-size: var(--rv-size-lead);
+    line-height: 1.45;
+}
+
+.plans-terms {
+    margin-top: var(--space-5);
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    color: var(--rv-soft);
+}
+
+/* On a phone each plan becomes its own block, with the column names beside the figures. */
+@media (max-width: 40rem) {
+    .plans-table thead {
+        display: none;
+    }
+
+    .plans-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding-block: var(--space-5);
+        border-bottom: 1px solid var(--rv-rule);
+    }
+
+    .plans-table tbody tr:first-child {
+        border-top: 1px solid var(--rv-ink);
+    }
+
+    .plans-table tbody th,
+    .plans-table td {
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    .plans-table tbody th {
+        grid-column: 1 / -1;
+        margin-bottom: var(--space-2);
+    }
+
+    .plans-table td {
+        font-size: var(--rv-size-text);
+    }
+
+    .plans-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: var(--rv-size-small);
+        color: var(--rv-soft);
+    }
+
+    .plans-table td:last-child {
+        grid-column: 1 / -1;
+        margin-top: var(--space-2);
+    }
+}

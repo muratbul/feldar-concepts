@@ -1,0 +1,105 @@
+/* Machine mode: HUMAN/MACHINE toggle and the raw-markdown page view. */
+
+.machine-mode-toggle {
+    position: fixed;
+    bottom: 0.875rem;
+    right: 1rem;
+    z-index: 1100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem; /* invisible tap target */
+    font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
+}
+
+.machine-mode-toggle::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.machine-mode-toggle:hover {
+    color: var(--color-muted);
+}
+
+.machine-mode-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+html[data-view="machine"] body {
+    background: #0a0a0a;
+}
+
+html[data-view="machine"] body > :not(.machine-view):not(.machine-mode-toggle) {
+    display: none;
+}
+
+html[data-view="machine"] .machine-mode-toggle {
+    color: #f0f0f0;
+}
+
+html[data-view="machine"] .machine-mode-toggle:hover {
+    color: #b3b3b3;
+}
+
+@media (max-width: 48em) {
+    .machine-mode-toggle {
+        right: calc(1rem + env(safe-area-inset-right, 0px));
+        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        height: 1.375rem;
+        padding: 0 0.5rem;
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: var(--radius-full);
+    }
+
+    .footer-bottom > .machine-mode-toggle {
+        position: static;
+        flex: none;
+        margin-left: auto;
+    }
+
+    html[data-view="machine"] .machine-mode-toggle {
+        background: rgba(26, 26, 26, 0.88);
+    }
+}
+
+.machine-view {
+    display: none;
+}
+
+html[data-view="machine"] .machine-view {
+    display: block;
+    min-height: 100vh;
+    padding: 4rem 1.5rem 6rem;
+}
+
+.machine-view-content {
+    max-width: 48rem;
+    margin: 0 auto;
+    font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: #b3b3b3;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.machine-view-content a {
+    color: #ececec;
+}
+
+.machine-view-content a:hover {
+    text-decoration: underline;
+}
+
+.machine-view-url {
+    color: #6b6b6b;
+}

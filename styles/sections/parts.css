@@ -1,0 +1,264 @@
+/* The four parts of the page, Plan, Write, Revise and Keep. Each has its own
+   arrangement on the twelve columns. Two of them, Write and Keep, are bands: the
+   part's cloth runs the full width and carries the type. */
+
+.part {
+    padding-top: var(--rv-section);
+}
+
+.part-band {
+    --rv-focus: var(--rv-paper);
+    --rv-band-rule: color-mix(in oklab, var(--rv-paper) 35%, var(--rv-part));
+    margin-top: var(--rv-section);
+    padding-block: var(--space-24);
+    background: var(--rv-part);
+    color: var(--rv-paper);
+}
+
+.part-band .rv-note .rv-text {
+    color: inherit;
+}
+
+.part-more {
+    display: inline-block;
+    margin-top: var(--space-6);
+}
+
+/* A head that runs across the top of its part: the heading on the left, its line on the
+   right, their last lines level. */
+.part-head {
+    align-items: end;
+    row-gap: var(--space-5);
+}
+
+.part-head .rv-h2 {
+    grid-column: span 7;
+}
+
+.part-head-side {
+    grid-column: 9 / span 4;
+}
+
+/* Plan: the head stays in view in the first three columns, as the offer does on the
+   front page, while its two plates pass on the right. */
+.plan-head {
+    position: sticky;
+    top: calc(var(--rv-header) + var(--space-10));
+    grid-column: span 3;
+    align-self: start;
+}
+
+.plan-head .rv-lead {
+    margin-top: var(--space-5);
+}
+
+.plan-plates {
+    display: grid;
+    grid-column: span 9;
+    row-gap: var(--space-12);
+}
+
+/* A passage and the linked Canvas cards it draws on. The two crops are the same
+   height and the columns are in the ratio of their widths, so both show at one scale. */
+.plan-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 600fr) minmax(0, 265fr);
+    gap: var(--space-6);
+}
+
+.plan-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--rv-gap);
+    margin-top: var(--space-5);
+}
+
+/* Write: the rewrite card larger than life on the cloth, with the rewrites it can make
+   indexed beside it. The two other ways to ask sit under rules below. */
+.write-body {
+    align-items: start;
+    row-gap: var(--space-12);
+    margin-top: var(--space-12);
+}
+
+.write-plate {
+    grid-column: span 5;
+}
+
+.write-rewrites {
+    grid-column: 7 / span 6;
+}
+
+/* The app's own rewrite menu: its three groups, and each rewrite with the line the app
+   gives it. */
+.write-index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--rv-gap);
+    margin-top: var(--space-8);
+}
+
+.write-index-group {
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--rv-band-rule);
+    font-family: var(--rv-serif);
+    font-size: var(--rv-size-lead);
+    line-height: 1.25;
+}
+
+.write-index dl > div {
+    padding-bottom: var(--space-3);
+}
+
+.write-index dt {
+    font-size: var(--rv-size-text);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.45;
+}
+
+.write-index dd,
+.write-index-note {
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+/* The app only lists these four for a passage its own reading of the text suits. */
+.write-index-note {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--rv-band-rule);
+}
+
+.write-note {
+    grid-column: span 5;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--rv-band-rule);
+}
+
+.write-note--side {
+    grid-column: 7 / span 6;
+}
+
+/* Revise: the Checks panel on a narrow plate, then a chapter with its readers on a wide
+   one. Each plate is as tall as its own still, so the two are level at the top only. */
+.revise-plates {
+    align-items: start;
+    row-gap: var(--space-10);
+    margin-top: var(--space-12);
+}
+
+.revise-item {
+    grid-column: span 4;
+}
+
+.revise-item--wide {
+    grid-column: span 8;
+}
+
+.revise-item .rv-note {
+    margin-top: var(--space-5);
+}
+
+/* Keep: the record on the left, the words about it on the right. The text comes first
+   in the source, so it leads on a phone. */
+.keep-body {
+    align-items: start;
+    row-gap: var(--space-10);
+}
+
+.keep-text {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+}
+
+.keep-text .rv-lead {
+    margin-top: var(--space-5);
+}
+
+.keep-notes {
+    margin-top: var(--space-8);
+}
+
+.keep-notes .rv-note {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--rv-band-rule);
+}
+
+.keep-plates {
+    display: grid;
+    grid-column: 1 / span 7;
+    grid-row: 1;
+    row-gap: var(--space-6);
+}
+
+/* The Library still is one card wide, so it keeps the card's own size under the record. */
+.keep-plates figure + figure {
+    max-width: 26rem;
+}
+
+@media (max-width: 62.5rem) {
+    .part-head .rv-h2,
+    .part-head-side,
+    .plan-head,
+    .plan-plates,
+    .write-plate,
+    .write-rewrites,
+    .write-note,
+    .revise-item,
+    .keep-text,
+    .keep-plates {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .plan-head {
+        position: static;
+        margin-bottom: var(--space-10);
+    }
+
+    /* The rewrite card is shown larger than life already, so it keeps its width. */
+    .write-plate {
+        max-width: 33rem;
+    }
+
+    /* One column would blow the Checks panel up to twice its size, so on a tablet its
+       note sits beside the plate instead of under it. */
+    .revise-item:not(.revise-item--wide) {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        column-gap: var(--rv-gap);
+        align-items: center;
+    }
+
+    .revise-item:not(.revise-item--wide) .rv-note {
+        margin-top: 0;
+    }
+
+    .part-band {
+        padding-block: var(--space-20);
+    }
+}
+
+/* On a touch screen a link that stands alone gets a 44px target. */
+@media (max-width: 45rem), (pointer: coarse) {
+    .part-more {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        margin-top: var(--space-3);
+    }
+}
+
+@media (max-width: 40rem) {
+    .plan-pair,
+    .plan-notes,
+    .write-index,
+    .revise-item:not(.revise-item--wide) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--space-5);
+    }
+
+    .revise-item:not(.revise-item--wide) .rv-note {
+        margin-top: var(--space-5);
+    }
+}

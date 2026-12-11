@@ -1,0 +1,69 @@
+/* The recordings: the link under a still that plays one, and the page's one player,
+   which the link opens. */
+
+/* The link only stands on a part's cloth, where the ink focus ring would not show. */
+.rv-play {
+    --rv-focus: var(--rv-paper);
+    margin-top: var(--space-5);
+}
+
+.rv-play::before {
+    content: "";
+    border-block: 0.3125rem solid transparent;
+    border-left: 0.5rem solid currentColor;
+}
+
+/* The player is as wide as the page allows and never taller than the screen. Its shape
+   is the recording's own 1440 by 900, and 8rem is the foot plus air above and below.
+   The site's reset removes the margin a dialog centres itself with, so it is set here. */
+.rv-player {
+    --rv-focus: var(--rv-paper);
+    --player-shape: 1.6;
+    width: min(75rem, 100% - 2 * var(--rv-gutter), (100svh - 8rem) * var(--player-shape));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    border: 0;
+    background: var(--rv-ink);
+    color: var(--rv-paper);
+}
+
+.rv-player::backdrop {
+    background: color-mix(in oklab, var(--rv-ink) 72%, transparent);
+}
+
+.rv-player-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--player-shape);
+    object-fit: cover;
+    background: var(--rv-page);
+}
+
+/* The dialog clips whatever is drawn outside it, so the ring goes inside the frame. */
+.rv-player-video:focus-visible {
+    outline-offset: -2px;
+}
+
+.rv-player-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+}
+
+.rv-player-title {
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+/* The whole window would be too small to read on a phone, so the player turns upright
+   and shows the part of it where the recording happens. Each link says which part, as
+   data-focus. */
+@media (max-width: 40rem) {
+    .rv-player {
+        --player-shape: 0.8;
+    }
+}

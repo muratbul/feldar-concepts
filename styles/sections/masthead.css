@@ -1,0 +1,146 @@
+/* The masthead. The home page does not load components/nav.css. These are the same
+   hooks scripts/components/navbar.ts drives, drawn in the review's own vocabulary so
+   the edges, the rule and the controls match the page beneath. */
+
+/* The first stop for a keyboard. It shows only while it has focus. */
+.skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: calc(var(--rv-z-header) + 1);
+    padding: var(--space-2) var(--space-4);
+    background: var(--rv-ink);
+    color: var(--rv-paper);
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--rv-z-header);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--rv-header);
+    border-bottom: 3px solid var(--rv-ink);
+    background: var(--rv-paper);
+    view-transition-name: feldar-header;
+}
+
+.nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(var(--rv-container), 100% - 2 * var(--rv-gutter));
+    height: 100%;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    width: 3.6875rem;
+    min-height: 2.75rem;
+}
+
+.nav-logo img {
+    width: 100%;
+    height: auto;
+}
+
+.nav-links {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    transform: translate(-50%, -50%);
+}
+
+.nav-link {
+    padding-block: var(--space-2);
+    font-size: var(--rv-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    transition: color var(--rv-quick) ease-out;
+}
+
+.nav-link:hover,
+.nav-mobile-link:hover {
+    color: var(--rv-soft);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.nav-mobile-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.nav-mobile {
+    position: fixed;
+    inset: var(--rv-header) 0 0;
+    z-index: calc(var(--rv-z-header) - 1);
+    display: none;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--rv-gutter);
+    overflow-y: auto;
+    background: var(--rv-paper);
+}
+
+.nav-mobile.is-open {
+    display: flex;
+}
+
+.nav-mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.nav-mobile-link {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--rv-rule);
+    font-family: var(--rv-serif);
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: auto;
+}
+
+/* The page behind an open menu stays where it is. */
+body.nav-open {
+    overflow-y: hidden;
+}
+
+@media (max-width: 64em) {
+    .nav-links,
+    .nav-actions .rv-button--quiet {
+        display: none;
+    }
+
+    .nav-mobile-toggle {
+        display: flex;
+    }
+}

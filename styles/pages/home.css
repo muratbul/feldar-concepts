@@ -1,0 +1,288 @@
+/* The home page's own system, a literary review: its tokens, the twelve-column grid,
+   type roles, controls and the plates every section shares. The sections themselves
+   are in styles/sections/. */
+
+:root {
+    --rv-paper: #faf9f6;
+    --rv-well: #f1efea;
+    --rv-ink: #151412;
+    --rv-ink-lift: #33302c;
+    --rv-soft: #54514c;
+    --rv-rule: #d8d4cc;
+
+    /* The app's own page: white stock, its paragraph grey and its floating shadow. */
+    --rv-page: #ffffff;
+    --rv-page-text: #4d4d4d;
+    --rv-page-shadow:
+        0 4px 16px rgba(8, 8, 8, 0.1),
+        0 1px 4px rgba(8, 8, 8, 0.06),
+        0 0 0 1px rgba(8, 8, 8, 0.04);
+
+    /* The app marks suggested text in #4f9cf6, which is 2.8:1 on white. This is the
+       same hue taken down to 5.2:1 so the marked lines read as text. */
+    --rv-mark: #2466e0;
+
+    /* The four parts, each a deeper cloth of one of Feldar's accent hues so that
+       review-stock type on it clears 7:1. Ochre is too light for that and only ever
+       mounts a still. */
+    --rv-plan: #385d46;
+    --rv-write: #3b5488;
+    --rv-revise: #b77a33;
+    --rv-keep: #74465f;
+
+    --rv-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    --rv-size-display: clamp(2.25rem, 5.28vw, 4.75rem);
+    --rv-size-section: clamp(2rem, 3.62vw, 3.25rem);
+    --rv-size-title: 1.375rem;
+    --rv-size-lead: clamp(1.125rem, 1.39vw, 1.25rem);
+    --rv-size-text: 1rem;
+    --rv-size-small: 0.875rem;
+    /* Libre Baskerville's tall letters and tails together take 1.11 of the type size. A
+       heading set tighter than that lets one line's tails touch the next line's tops. */
+    --rv-leading-heading: 1.18;
+
+    --rv-container: 82rem;
+    --rv-gutter: clamp(1rem, 4.44vw, 4rem);
+    --rv-gap: 2rem;
+    --rv-section: clamp(5rem, 10vw, 9rem);
+    --rv-header: 3.25rem;
+    /* Above the page, below the machine-mode toggle. */
+    --rv-z-header: 1000;
+
+    --rv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --rv-quick: 120ms;
+    /* The app lets accepted text settle into the page's ink over 1.26s. */
+    --rv-settle: 1260ms;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+html {
+    scrollbar-color: var(--rv-soft) var(--rv-paper);
+    scroll-padding-top: calc(var(--rv-header) + var(--space-6));
+}
+
+body {
+    background: var(--rv-paper);
+    color: var(--rv-ink);
+    caret-color: var(--rv-mark);
+}
+
+::selection {
+    background: color-mix(in oklab, var(--rv-mark) 22%, transparent);
+    color: var(--rv-ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--rv-focus, var(--rv-ink));
+    outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+/* A display set on a class would otherwise bring a hidden element back. */
+[hidden] {
+    display: none !important;
+}
+
+.rv-wrap {
+    width: min(var(--rv-container), 100% - 2 * var(--rv-gutter));
+    margin-inline: auto;
+}
+
+.rv-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--rv-gap);
+}
+
+.rv-h2,
+.rv-h3 {
+    font-family: var(--rv-serif);
+    font-weight: var(--font-weight-regular);
+}
+
+.rv-h2 {
+    font-size: var(--rv-size-section);
+    line-height: var(--rv-leading-heading);
+    letter-spacing: -0.015em;
+}
+
+.rv-h3 {
+    font-size: var(--rv-size-title);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+}
+
+.rv-lead {
+    font-size: var(--rv-size-lead);
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.rv-text {
+    font-size: var(--rv-size-text);
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.rv-link {
+    font-size: var(--rv-size-text);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.rv-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+.rv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-button);
+    background: var(--rv-ink);
+    color: var(--rv-paper);
+    font-size: var(--rv-size-text);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+        background-color var(--rv-quick) ease-out,
+        transform var(--rv-quick) ease-out;
+}
+
+.rv-button:hover {
+    background: var(--rv-ink-lift);
+}
+
+.rv-button:active {
+    transform: translateY(1px);
+}
+
+/* The small button keeps its size on screen and still takes a 44px target. */
+.rv-button--small {
+    position: relative;
+    min-height: 2.125rem;
+    padding-inline: var(--space-3);
+    font-size: 0.9375rem;
+}
+
+.rv-button--small::after {
+    content: "";
+    position: absolute;
+    inset: -0.3125rem 0;
+}
+
+.rv-button--quiet {
+    background: transparent;
+    color: var(--rv-ink);
+    box-shadow: inset 0 0 0 1px var(--rv-ink);
+}
+
+.rv-button--quiet:hover {
+    background: var(--rv-well);
+}
+
+.rv-button--paper {
+    background: var(--rv-paper);
+    color: var(--rv-ink);
+}
+
+.rv-button--paper:hover {
+    background: var(--rv-rule);
+}
+
+/* Each part of the page carries one cloth, from the contents list to its plates. */
+.rv-part--plan {
+    --rv-part: var(--rv-plan);
+}
+
+.rv-part--write {
+    --rv-part: var(--rv-write);
+}
+
+.rv-part--revise {
+    --rv-part: var(--rv-revise);
+}
+
+.rv-part--keep {
+    --rv-part: var(--rv-keep);
+}
+
+/* A plate: one still of the app mounted on a field of its part's cloth. */
+.rv-plate {
+    padding: var(--space-10);
+    background: var(--rv-part);
+}
+
+/* A shot shows one region of a 1200px-wide still. Set the region inline in the still's
+   own pixels: --x and --y for its top left corner, --w and --h for its size, and --r
+   for the corner radius of a floating card when the region is exactly that card. */
+.rv-shot {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--w) / var(--h);
+    border-radius: calc(var(--r, 0) / var(--w) * 100%) / calc(var(--r, 0) / var(--h) * 100%);
+    background: var(--rv-page);
+}
+
+.rv-shot img {
+    position: absolute;
+    top: calc(var(--y) / var(--h) * -100%);
+    left: calc(var(--x) / var(--w) * -100%);
+    width: calc(1200 / var(--w) * 100%);
+    max-width: none;
+    height: auto;
+}
+
+.rv-note .rv-text {
+    margin-top: var(--space-2);
+    color: var(--rv-soft);
+}
+
+@media (max-width: 40rem) {
+    :root {
+        --rv-gap: 1rem;
+    }
+
+    .rv-plate {
+        padding: var(--space-4);
+    }
+
+    /* On a phone a shot may show a tighter region, set inline as --mx, --my, --mw
+       and --mh, so the app's own type stays readable. */
+    .rv-shot {
+        aspect-ratio: var(--mw, var(--w)) / var(--mh, var(--h));
+    }
+
+    .rv-shot img {
+        top: calc(var(--my, var(--y)) / var(--mh, var(--h)) * -100%);
+        left: calc(var(--mx, var(--x)) / var(--mw, var(--w)) * -100%);
+        width: calc(1200 / var(--mw, var(--w)) * 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

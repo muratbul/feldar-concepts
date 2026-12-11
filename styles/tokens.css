@@ -1,0 +1,371 @@
+/* ============================================
+   FELDAR DESIGN TOKENS
+   ============================================ */
+
+/* ==========================================
+   FONT FACES - Inter
+   ========================================== */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/InterVariable-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../assets/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../assets/fonts/InterVariable-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: optional;
+}
+
+/* Libre Baskerville: the serif the app offers for manuscripts and sets its Outline in. */
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('../assets/fonts/LibreBaskerville-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ==========================================
+   * COLORS
+   * ========================================== */
+  
+  /* Primary palette */
+  --color-primary: #0a0a0a;
+  --color-primary-alt: #101010;
+  --color-secondary: #262626;
+  --color-tertiary: #444444;
+  --color-muted: #737373;
+  --color-muted-light: #969696;
+  --color-text-nav: #303030;
+  --color-text-description: #5f5f5f;
+  --color-text-light: #606060;
+  
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #F5F3F1;  /* Feature cards, pricing cards */
+  --color-surface-tertiary: #fafafa;
+  --color-surface-elevated: #fafafa;
+  --color-surface-hover: #f1f1f1;      /* Card hover state */
+  --color-surface-active: #eeeeee;     /* Buttons, toggles, active states */
+  --color-surface-active-hover: #e5e5e5; /* Button hover */
+  
+  /* Borders */
+  --color-border: #e7e7e7;
+  --color-border-light: #ededed;
+  --color-border-muted: #dedede;
+  --color-border-button: #cbcbcb;
+  --color-border-faq: #e6e6e6;         /* FAQ dividers */
+  --color-border-hover: #d4d4d4;       /* Card hover border */
+  
+  /* Accents */
+  --color-accent-loader: #a3a3a3;
+  --color-accent-green: #507d5d;
+  --color-accent-green-bg: #edf2ef;
+  --color-accent-blue: #5672a5;
+  --color-accent-blue-bg: #eef1f6;
+  --color-accent-orange: #bd7e3c;
+  --color-accent-orange-bg: rgba(252, 245, 233, 0.35);
+  --color-accent-pink: #98637e;
+  --color-accent-pink-bg: #f5eff2;
+  
+  /* ==========================================
+   * TYPOGRAPHY
+   * ========================================== */
+  
+  /* Font families */
+  --font-display: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-system: var(--font-body);
+  --font-editor: var(--font-body);
+  
+  /* Font sizes - Using clamp for fluid scaling */
+  --font-size-display: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --font-size-h1: clamp(1.75rem, 1.35rem + 2vw, 2.75rem);
+  --font-size-h2: 1.125rem;
+  --font-size-body: 1.125rem;
+  --font-size-body-sm: 1rem;
+  --font-size-nav: 0.875rem;
+  --font-size-button: 0.875rem;
+  --font-size-button-lg: 1rem;
+  --font-size-caption: 0.75rem;
+  
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-book: 450;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line heights */
+  --line-height-tight: 1.07;
+  --line-height-heading: 1.14;
+  --line-height-body: 1.44;
+  --line-height-relaxed: 1.625;
+  
+  /* Letter spacing (3 tiers: tight for large, normal for body, wide for small) */
+  --letter-spacing-tight: -0.008em;   /* Display, headlines (44px+) */
+  --letter-spacing-normal: -0.005em;  /* Body, buttons, nav (14-18px) */
+  --letter-spacing-wide: -0.002em;    /* Small text (12-14px) */
+
+  /* Shared marketing/page title treatment (Figma: Inter 48px / 550 / 52px / -0.312px) */
+  --title-size: 3rem;                 /* 48px */
+  --title-weight: 600;
+  --title-line-height: 1.0833;        /* 52px at 48px */
+  --title-letter-spacing: -0.0065em;  /* -0.312px at 48px */
+  --title-max-width: 46.25rem;
+
+  /* Shared section title treatment (Figma: Inter Variable 36px / 550 / 42px / -0.234px) */
+  --section-title-size: 2.25rem;
+  --section-title-weight: 600;
+  --section-title-line-height: 2.625rem;
+  --section-title-letter-spacing: -0.234px;
+  --section-title-max-width: 26rem;
+  
+  /* ==========================================
+   * SPACING (4px base grid with flexibility)
+   * ========================================== */
+  
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+  --space-40: 10rem;    /* 160px */
+  --space-48: 12rem;    /* 192px */
+  
+  /* ==========================================
+   * TEXT SIZES (rem for accessibility)
+   * ========================================== */
+  
+  --text-2xs: 0.6875rem;  /* 11px */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-md: 1.125rem;    /* 18px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-2xl: 2rem;       /* 32px */
+  --text-3xl: 2.5rem;     /* 40px */
+  
+  /* Fluid spacing */
+  --space-section: clamp(4rem, 3rem + 5vw, 11.5rem);
+  --space-hero: clamp(3rem, 2rem + 5vw, 8rem);
+  --space-card-padding: clamp(1.125rem, 2vw, 3rem);
+  --container-padding: clamp(1rem, 5vw, 1.5rem);
+  
+  /* ==========================================
+   * LAYOUT
+   * ========================================== */
+  
+  --container-max: 83.75rem;    /* 1340px - max content width */
+  --container-max-large: 83.75rem; /* 1340px - same for consistency */
+  --container-text: 46.25rem;   /* 740px */
+  --container-narrow: 37.5rem;  /* 600px */
+  
+  /* 
+   * Responsive margin system:
+   * 
+   * ≥ 1440px: Fixed 1340px content, margins absorb extra space
+   *   - At 1440px → 50px margins, 1340px content
+   *   - At 1920px → 290px margins, 1340px content
+   *   - At 2560px → 610px margins, 1340px content
+   * 
+   * < 1440px: Proportional scaling with fluid margins
+   */
+  --page-margin: 2rem;
+  
+  /* Fluid container padding - scales with viewport */
+  --container-padding-fluid: clamp(1rem, 4vw, 1.5rem);
+  
+  /* ==========================================
+   * BORDERS & RADII
+   * ========================================== */
+  
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 0.875rem;  /* 14px */
+  --radius-full: 2.5rem;  /* 40px - pill buttons */
+  --radius-button: 3.125rem; /* 50px */
+  
+  /* ==========================================
+   * SHADOWS
+   * ========================================== */
+  
+  --shadow-sm: 
+    0 0.035rem 0.105rem rgba(0,0,0,0.08),
+    0 0 0.035rem rgba(0,0,0,0.25),
+    0 0.175rem 0.5625rem rgba(0,0,0,0.03);
+    
+  --shadow-md: 
+    0 0.25rem 0.5rem rgba(0,0,0,0.06),
+    0 0.375rem 1.5rem rgba(0,0,0,0.04),
+    0 0 0 0.0625rem rgba(0,0,0,0.06);
+    
+  --shadow-lg: 
+    0 0.5rem 1rem rgba(0,0,0,0.04),
+    0 0.25rem 0.5rem rgba(0,0,0,0.08);
+  
+  /* ==========================================
+   * TRANSITIONS
+   * ========================================== */
+  
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+  
+  /* ==========================================
+   * Z-INDEX SCALE
+   * ========================================== */
+  
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* ============================================
+   RESPONSIVE OVERRIDES
+   ============================================ */
+
+/* Large screens (≥1440px) - Full size, fixed content width */
+@media (min-width: 90em) {
+  :root {
+    --page-margin: 2rem;
+  }
+}
+
+/* Tablet/Desktop (1024px - 1439px) - Intermediate scaling */
+@media (max-width: 89.9375em) {
+  :root {
+    /* Text sizes scale down, 14px minimum */
+    --text-3xl: 2rem;       /* 32px (was 40px) */
+    --text-2xl: 1.75rem;    /* 28px (was 32px) */
+    --text-xl: 1.375rem;    /* 22px (was 24px) */
+    --text-lg: 1.125rem;    /* 18px (was 20px) */
+    --text-md: 1rem;        /* 16px (was 18px) */
+    --text-base: 1rem;      /* 16px - unchanged */
+    --text-sm: 0.875rem;    /* 14px - minimum */
+    --text-xs: 0.875rem;    /* 14px - bumped to minimum */
+    --text-2xs: 0.875rem;   /* 14px - bumped to minimum */
+    
+    /* Spacing scales down proportionally */
+    --space-48: 10rem;      /* 160px (was 192px) */
+    --space-40: 8rem;       /* 128px (was 160px) */
+    --space-32: 6rem;       /* 96px (was 128px) */
+    --space-24: 5rem;       /* 80px (was 96px) */
+    --space-20: 4rem;       /* 64px (was 80px) */
+    --space-16: 3rem;       /* 48px (was 64px) */
+    --space-14: 2.5rem;     /* 40px (was 56px) */
+    --space-12: 2rem;       /* 32px (was 48px) */
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 64em) {
+  :root {
+    --page-margin: 2rem;
+    
+    /* Text sizes scale down further */
+    --text-3xl: 1.75rem;    /* 28px */
+    --text-2xl: 1.5rem;     /* 24px */
+    --text-xl: 1.25rem;     /* 20px */
+    --text-lg: 1.125rem;    /* 18px */
+    --text-md: 1rem;        /* 16px */
+    
+    /* Spacing continues to scale */
+    --space-48: 8rem;       /* 128px */
+    --space-40: 6rem;       /* 96px */
+    --space-32: 5rem;       /* 80px */
+    --space-24: 4rem;       /* 64px */
+    --space-20: 3rem;       /* 48px */
+    --space-16: 2.5rem;     /* 40px */
+    --space-14: 2rem;       /* 32px */
+    --space-12: 1.5rem;     /* 24px */
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 48em) {
+  :root {
+    --page-margin: 2rem;
+    
+    /* Marketing/page titles scale down on small screens */
+    --title-size: 2.25rem;  /* 36px */
+
+    /* Text sizes at mobile minimum */
+    --text-3xl: 1.5rem;     /* 24px */
+    --text-2xl: 1.375rem;   /* 22px */
+    --text-xl: 1.25rem;     /* 20px */
+    --text-lg: 1.125rem;    /* 18px */
+    --text-md: 1rem;        /* 16px */
+    
+    /* Tighter spacing on mobile */
+    --space-48: 6rem;       /* 96px */
+    --space-40: 5rem;       /* 80px */
+    --space-32: 4rem;       /* 64px */
+    --space-24: 3rem;       /* 48px */
+    --space-20: 2.5rem;     /* 40px */
+    --space-16: 2rem;       /* 32px */
+    --space-14: 1.5rem;     /* 24px */
+    --space-12: 1.25rem;    /* 20px */
+    --space-10: 1.5rem;     /* 24px */
+    --space-8: 1.25rem;     /* 20px */
+  }
+}
+
+/* Small mobile (< 480px) */
+@media (max-width: 30em) {
+  :root {
+    --page-margin: 2rem;
+    
+    --title-size: 2rem;     /* 32px */
+    --section-title-size: 2rem;
+    --section-title-line-height: 2.375rem;
+
+    /* Smallest comfortable text */
+    --text-3xl: 1.375rem;   /* 22px */
+    --text-2xl: 1.25rem;    /* 20px */
+    --text-xl: 1.125rem;    /* 18px */
+    --text-lg: 1rem;        /* 16px */
+    --text-md: 1rem;        /* 16px */
+  }
+}

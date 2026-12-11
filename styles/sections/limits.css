@@ -1,0 +1,60 @@
+/* What Feldar will not do, under the front page. The heading takes the first three
+   columns, as the offer does above it, and the four statements are ruled beside it. */
+
+.limits {
+    padding-top: var(--rv-section);
+}
+
+.limits-title {
+    grid-column: span 3;
+}
+
+.limits-list {
+    display: grid;
+    grid-column: span 9;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--rv-gap);
+}
+
+.limits-item {
+    padding-block: var(--space-5) var(--space-10);
+    border-top: 1px solid var(--rv-ink);
+}
+
+.limits-item .rv-text {
+    max-width: 34ch;
+    margin-top: var(--space-2);
+    color: var(--rv-soft);
+}
+
+.limits-item a {
+    color: var(--rv-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.limits-item a:hover {
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 62.5rem) {
+    .limits-title,
+    .limits-list {
+        grid-column: 1 / -1;
+    }
+
+    .limits-title {
+        margin-bottom: var(--space-10);
+    }
+}
+
+@media (max-width: 40rem) {
+    .limits-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .limits-item {
+        padding-bottom: var(--space-6);
+    }
+}

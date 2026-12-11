@@ -1,0 +1,7 @@
+/* Deferred homepage CSS: everything below the front page. */
+@import './components/machine-mode.css';
+@import './sections/parts.css';
+@import './sections/plans.css';
+@import './sections/questions.css';
+@import './sections/player.css';
+@import './sections/close.css';

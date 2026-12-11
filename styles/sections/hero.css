@@ -1,0 +1,353 @@
+/* The front page: the headline across the full width, then three ruled columns holding
+   the offer, a live chapter and the contents list. */
+
+.hero {
+    padding-top: var(--rv-header);
+}
+
+.hero-title {
+    padding-block: var(--space-10) var(--space-8);
+    border-bottom: 1px solid var(--rv-rule);
+    font-family: var(--rv-serif);
+    font-size: var(--rv-size-display);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--rv-leading-heading);
+    letter-spacing: -0.02em;
+}
+
+.hero-front {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-10) var(--rv-gap);
+    align-items: start;
+    padding-block: var(--space-8) var(--space-10);
+}
+
+.hero-offer {
+    grid-column: span 3;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-7);
+}
+
+/* The Mac app is no use on a phone or tablet. */
+@media (hover: none) and (pointer: coarse) {
+    .hero-action--mac {
+        display: none;
+    }
+}
+
+.hero-terms {
+    margin-top: var(--space-5);
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    color: var(--rv-soft);
+    text-wrap: balance;
+}
+
+/* The plate: one page of the sample book with a suggestion waiting, and the menu
+   hanging under its last line as it does in the app. Every version of the suggestion
+   shares one grid cell and holds room for the menu, so the page is always as tall as
+   the longest. A choice changes the text in place and nothing around it moves. */
+.hero-plate {
+    /* The menu's height as the sum of its parts: three rows, the gaps and padding
+       around them, and the hint. */
+    --plate-row: 2.5rem;
+    --plate-hint: 2.5rem;
+    --plate-menu: calc(3 * var(--plate-row) + 4 * var(--space-1) + var(--plate-hint));
+    grid-column: span 6;
+}
+
+.plate-page {
+    padding: var(--space-7) var(--space-10) var(--space-6);
+    border: 1px solid var(--rv-rule);
+    background: var(--rv-page);
+    color: var(--rv-page-text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+}
+
+.plate-title {
+    margin-bottom: var(--space-4);
+    color: var(--rv-ink);
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    letter-spacing: -0.022em;
+}
+
+.plate-suggestions {
+    display: grid;
+    margin-top: var(--space-4);
+}
+
+.plate-variant {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: start;
+    padding-bottom: calc(var(--plate-menu) + var(--space-4));
+    visibility: hidden;
+}
+
+.plate-variant.is-shown {
+    visibility: visible;
+}
+
+.plate-suggestion {
+    color: var(--rv-mark);
+}
+
+.plate-variant.is-shown .plate-suggestion {
+    animation: plate-arrive 600ms var(--rv-ease-out) backwards;
+}
+
+/* Only the settling is slow. Starting again puts the mark back at once. */
+.hero-plate[data-state="accepted"] .plate-suggestion {
+    color: inherit;
+    transition: color var(--rv-settle) var(--rv-ease-out);
+}
+
+.hero-plate[data-state="dismissed"] .plate-suggestion {
+    visibility: hidden;
+}
+
+.plate-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 13.5rem;
+    height: var(--plate-menu);
+    padding: var(--space-1);
+    border-radius: 0.75rem;
+    background: var(--rv-page);
+    box-shadow: var(--rv-page-shadow);
+    color: var(--rv-ink);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.hero-plate:not([data-state="pending"]) .plate-menu {
+    visibility: hidden;
+}
+
+.plate-choices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.plate-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: var(--plate-row);
+    padding: 0 var(--space-2);
+    border-radius: 0.5rem;
+    text-align: left;
+    transition: background-color var(--rv-quick) ease-out;
+}
+
+.plate-choice:hover {
+    background: var(--rv-well);
+}
+
+.plate-choice:active {
+    background: var(--rv-rule);
+}
+
+.plate-hint {
+    display: flex;
+    align-items: center;
+    height: var(--plate-hint);
+    padding-inline: var(--space-2);
+    border-top: 1px solid var(--rv-well);
+    color: var(--rv-soft);
+}
+
+.plate-status {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 1.5rem;
+    margin-top: var(--space-3);
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    color: var(--rv-soft);
+}
+
+.plate-reset {
+    flex-shrink: 0;
+    color: var(--rv-ink);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.plate-reset:hover {
+    text-decoration-thickness: 2px;
+}
+
+@keyframes plate-arrive {
+    from {
+        opacity: 0;
+    }
+}
+
+.hero-contents {
+    grid-column: span 3;
+}
+
+.hero-contents-item {
+    border-top: 3px solid var(--rv-part);
+}
+
+.hero-contents-link {
+    display: block;
+    padding-block: var(--space-3) var(--space-6);
+}
+
+.hero-contents-title {
+    display: block;
+    font-family: var(--rv-serif);
+    font-size: var(--rv-size-title);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+}
+
+.hero-contents-link:hover .hero-contents-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.hero-contents-names {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--rv-size-small);
+    line-height: 1.45;
+    color: var(--rv-soft);
+}
+
+/* With all three columns the front page is the first screen and only the first screen.
+   The cap keeps a tall window from leaving the page empty under it. A hairline stands
+   in each gutter, as column rules do on a printed front page. */
+@media (min-width: 73.8125rem) {
+    .hero {
+        min-height: min(100svh, 60rem);
+    }
+
+    .hero-plate,
+    .hero-contents {
+        position: relative;
+    }
+
+    .hero-plate::before,
+    .hero-contents::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--rv-gap) / -2);
+        width: 1px;
+        background: var(--rv-rule);
+    }
+}
+
+@media (max-width: 73.75rem) {
+    /* In a narrower plate the line under it can wrap, so it always keeps two lines of
+       room and the plate stays one height in every state. */
+    .plate-status {
+        min-height: 2.9em;
+    }
+
+    .hero-offer {
+        grid-column: span 5;
+    }
+
+    .hero-plate {
+        grid-column: span 7;
+    }
+
+    .hero-contents {
+        grid-column: 1 / -1;
+    }
+
+    .hero-contents-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: var(--rv-gap);
+    }
+}
+
+@media (max-width: 56.25rem) {
+    .hero-contents-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* On a phone the chapter comes straight after the headline, so its three choices are in
+   the first screen. The masthead already carries the main action. */
+@media (max-width: 45rem) {
+    .hero-front {
+        row-gap: var(--space-5);
+    }
+
+    .hero-offer {
+        display: contents;
+    }
+
+    .hero-offer > *,
+    .hero-plate {
+        grid-column: 1 / -1;
+    }
+
+    .hero-plate {
+        order: -1;
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 0;
+    }
+
+    /* Slightly tighter, so both actions share one row. */
+    .hero-actions .rv-button {
+        padding-inline: var(--space-4);
+        font-size: 0.9375rem;
+    }
+
+    .hero-terms {
+        margin-top: 0;
+    }
+
+    .hero-contents-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .plate-page {
+        padding-inline: var(--space-5);
+    }
+}
+
+/* A finger needs a taller row than a pointer, and has no escape key to be told about. */
+@media (pointer: coarse) {
+    .hero-plate {
+        --plate-row: 2.75rem;
+        --plate-hint: 0rem;
+    }
+
+    .plate-hint {
+        display: none;
+    }
+}

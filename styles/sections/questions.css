@@ -1,0 +1,86 @@
+/* Common questions: the head on the left, the questions as ruled rows on the right. */
+
+.questions-head {
+    grid-column: span 3;
+}
+
+.questions-head .rv-lead {
+    margin-top: var(--space-5);
+}
+
+.questions-list {
+    grid-column: span 9;
+    border-top: 1px solid var(--rv-ink);
+}
+
+.questions-list .lp-faq-item {
+    border-bottom: 1px solid var(--rv-rule);
+}
+
+.questions-list summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-block: var(--space-5);
+    font-family: var(--rv-serif);
+    font-size: var(--rv-size-title);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    list-style: none;
+    cursor: pointer;
+}
+
+.questions-list summary::-webkit-details-marker {
+    display: none;
+}
+
+/* A chevron drawn from two borders, so it takes the text's colour. */
+.questions-list summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.2rem) rotate(45deg);
+    transition: transform var(--rv-quick) ease-out;
+}
+
+.questions-list .lp-faq-item[open] summary::after {
+    transform: translateY(0.1rem) rotate(225deg);
+}
+
+.questions-list .lp-faq-item p {
+    max-width: 58ch;
+    padding-bottom: var(--space-6);
+    font-size: var(--rv-size-text);
+    line-height: 1.6;
+    color: var(--rv-soft);
+    text-wrap: pretty;
+}
+
+.questions-list a,
+.questions-head a {
+    color: var(--rv-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.questions-list a:hover,
+.questions-head a:hover {
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 62.5rem) {
+    .questions-head,
+    .questions-list {
+        grid-column: 1 / -1;
+    }
+
+    .questions-head {
+        margin-bottom: var(--space-10);
+    }
+}
