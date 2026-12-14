@@ -169,6 +169,20 @@ export const mat4 = {
         return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * range, -1, 0, 0, 2 * far * near * range, 0]);
     },
 
+    // A camera without perspective: what lies further off is drawn no smaller. The view runs
+    // from left to right and bottom to top, and looks down the z axis.
+    orthographic(left, right, bottom, top, near, far) {
+        const width = right - left;
+        const height = top - bottom;
+        const depth = far - near;
+        return new Float32Array([
+            2 / width, 0, 0, 0,
+            0, 2 / height, 0, 0,
+            0, 0, -2 / depth, 0,
+            -(right + left) / width, -(top + bottom) / height, -(far + near) / depth, 1,
+        ]);
+    },
+
     multiply(a, b) {
         const out = new Float32Array(16);
         for (let column = 0; column < 4; column += 1) {

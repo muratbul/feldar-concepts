@@ -4,25 +4,25 @@
 import { PLACEMENT } from "./plane-gl.js";
 
 const CONTROLS = [
-    { group: "Camera and page" },
-    { path: "fieldOfView", label: "Lens width", min: 20, max: 80, step: 1, unit: "°" },
-    { path: "lookDown", label: "Look down", min: -20, max: 40, step: 1, unit: "°" },
-    { path: "pageWidth", label: "Page size", min: 2, max: 9, step: 0.1 },
-    { path: "cornerX", label: "Corner across", min: -1.2, max: 0.6, step: 0.01 },
-    { group: "As the section enters" },
-    { path: "enter.tilt", label: "Lay back", min: -10, max: 80, step: 1, unit: "°" },
-    { path: "enter.swing", label: "Turn away", min: -10, max: 80, step: 1, unit: "°" },
-    { path: "enter.rise", label: "Corner height", min: -1, max: 1, step: 0.01 },
-    { group: "As the section leaves" },
-    { path: "leave.tilt", label: "Lay back", min: -10, max: 80, step: 1, unit: "°" },
-    { path: "leave.swing", label: "Turn away", min: -10, max: 80, step: 1, unit: "°" },
-    { path: "leave.rise", label: "Corner height", min: -1, max: 1, step: 0.01 },
-    { group: "Fade" },
-    { path: "fade.topFrom", label: "Top, clear above", min: 0, max: 0.8, step: 0.01 },
-    { path: "fade.topTo", label: "Top, solid below", min: 0, max: 0.9, step: 0.01 },
-    { path: "fade.right", label: "Right edge", min: 0.01, max: 0.6, step: 0.01 },
-    { path: "fade.depthFrom", label: "Distance, starts", min: 2, max: 20, step: 0.1 },
-    { path: "fade.depthTo", label: "Distance, gone", min: 2, max: 30, step: 0.1 },
+    { group: "Angle and size" },
+    { path: "tilt", label: "Lay back", min: 0, max: 80, step: 1, unit: "°" },
+    { path: "turn", label: "Turn", min: -60, max: 60, step: 1, unit: "°" },
+    { path: "pageWidth", label: "Page size", min: 1, max: 8, step: 0.1 },
+    { path: "anchorX", label: "Pinned across", min: -1, max: 1, step: 0.01 },
+    { path: "anchorY", label: "Pinned height", min: -1, max: 1, step: 0.01 },
+    { group: "Part of the Library shown" },
+    { path: "enter.across", label: "Entering, across", min: 0, max: 1, step: 0.01 },
+    { path: "enter.down", label: "Entering, down", min: 0, max: 1, step: 0.01 },
+    { path: "leave.across", label: "Leaving, across", min: 0, max: 1, step: 0.01 },
+    { path: "leave.down", label: "Leaving, down", min: 0, max: 1, step: 0.01 },
+    { group: "Spotlight" },
+    { path: "light.x", label: "Centre across", min: 0, max: 1, step: 0.01 },
+    { path: "light.y", label: "Centre down", min: 0, max: 1, step: 0.01 },
+    { path: "light.full", label: "Full out to", min: 0, max: 1, step: 0.01 },
+    { path: "light.gone", label: "Gone by", min: 0.05, max: 1.5, step: 0.01 },
+    { path: "light.strength", label: "Brightness", min: 0.2, max: 1.5, step: 0.01 },
+    { group: "Colours" },
+    { path: "dark", label: "Dark app", min: 0, max: 1, step: 1 },
 ];
 
 const readPath = (target, path) => path.split(".").reduce((part, key) => part[key], target);
@@ -36,13 +36,13 @@ function writePath(target, path, number) {
 const decimalsOf = (step) => (String(step).split(".")[1] ?? "").length;
 
 function describe(placement) {
-    const { enter, leave, fade } = placement;
+    const { enter, leave, light } = placement;
     return [
         "Library plane",
-        `lens ${placement.fieldOfView}°, look down ${placement.lookDown}°, page ${placement.pageWidth}, corner across ${placement.cornerX}`,
-        `enter: lay back ${enter.tilt}°, turn away ${enter.swing}°, corner height ${enter.rise}`,
-        `leave: lay back ${leave.tilt}°, turn away ${leave.swing}°, corner height ${leave.rise}`,
-        `fade: top ${fade.topFrom} to ${fade.topTo}, right ${fade.right}, distance ${fade.depthFrom} to ${fade.depthTo}`,
+        `lay back ${placement.tilt}°, turn ${placement.turn}°, page ${placement.pageWidth}, pinned at ${placement.anchorX}, ${placement.anchorY}`,
+        `shows: entering ${enter.across}, ${enter.down}, leaving ${leave.across}, ${leave.down}`,
+        `spotlight: at ${light.x}, ${light.y}, full to ${light.full}, gone by ${light.gone}, brightness ${light.strength}`,
+        `dark app: ${placement.dark ? "on" : "off"}`,
     ].join("\n");
 }
 

@@ -343,9 +343,10 @@ main {
     }
 }
 
-/* The plane: a statement over the Library, the real page laid flat in perspective and
-   fading into the screen on every side but the near one. As the screen scrolls by, the
-   page leans back, as if the visitor were walking past a desk. */
+/* The plane: a statement over a story's Canvas, laid back and turned on the steep angle of
+   Linear's tiles, with no perspective, cropped close and lit in the middle. As the screen
+   scrolls by, the page slides a little along its columns. plane-gl.js draws it in WebGL;
+   this is the plane where WebGL2 is missing. */
 .sx-plane {
     position: relative;
     min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
@@ -373,28 +374,28 @@ main {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    perspective: 1600px;
-    perspective-origin: 40% 0%;
-    mask-image:
-        linear-gradient(to bottom, transparent 18%, #000 42%, #000 78%, transparent 100%),
-        linear-gradient(to right, transparent 0%, #000 12%, #000 70%, transparent 100%);
-    mask-composite: intersect;
+    mask-image: radial-gradient(ellipse 70% 75% at 62% 62%, #000 15%, transparent 75%);
 }
 
 .sx-plane-surface {
     position: absolute;
-    top: 26%;
-    left: 12%;
-    transform-origin: 0 0;
-    transform: rotateX(54deg) rotateZ(-14deg) scale(1.25);
+    top: 62%;
+    left: 62%;
+    transform-origin: 50% 50%;
+    transform: translate(-50%, -50%) rotateX(53deg) rotateZ(-28deg) scale(1.6);
 }
 
-.sx-plane-surface .app-piece {
-    box-shadow: 0 60px 120px -40px rgb(0 0 0 / 0.6);
+/* The picture's foot, the box for describing a change to a card, is cut off. */
+img.sx-plane-surface {
+    display: block;
+    width: 1100px;
+    max-width: none;
+    height: auto;
+    clip-path: inset(0 0 22% 0 round 12px);
 }
 
-:root[data-look="dark"] .sx-plane-surface .app-piece {
-    filter: brightness(0.92);
+:root[data-look="dark"] .sx-plane-surface {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.9);
 }
 
 .sx-plane .sx-band {
@@ -413,11 +414,11 @@ main {
 
 @keyframes sx-plane {
     from {
-        transform: translateY(120px) rotateX(62deg) rotateZ(-17deg) scale(1.25);
+        transform: translate(-50%, -50%) translateY(40px) rotateX(53deg) rotateZ(-28deg) scale(1.6);
     }
 
     to {
-        transform: translateY(-80px) rotateX(46deg) rotateZ(-11deg) scale(1.25);
+        transform: translate(-50%, -50%) translateY(-60px) rotateX(53deg) rotateZ(-28deg) scale(1.6);
     }
 }
 

@@ -64,12 +64,13 @@
 
             <!-- The cards: one part of the app each, a screen tall, with the part at its own size
                  (cards.css). Pieces marked data-app-piece are copied from prototypes/editor-hero. -->
-            <!-- The Library laid flat in perspective under a statement, after the tilted plane on
-                 superlogical.com/rex. The plane leans back as the screen scrolls by. -->
+            <!-- A story's Canvas laid back under a statement, on the angle of Linear's tiles
+                 (plane-gl.js draws it; ?plane=library shows the Library instead). The picture
+                 here is the plane where WebGL2 is missing. -->
             <section class="sx-tile sx-plane" aria-labelledby="plane-title">
-                <h2 class="sx-plane-text" id="plane-title"><span class="sx-strong">Feldar is one place for everything you are writing.</span> Novels, stories and essays sit side by side in your Library, each with its own pages and its own Writing record.</h2>
+                <h2 class="sx-plane-text" id="plane-title"><span class="sx-strong">Feldar is one place for everything you are writing.</span> On the Canvas, the characters, places and plot beats of each story sit on linked cards beside its pages.</h2>
                 <div class="sx-plane-scene" aria-hidden="true" data-nosnippet>
-                    <div class="sx-plane-surface" data-app-piece=".app-piece--library"></div>
+                    <img class="sx-plane-surface" src="../../assets/product/canvas-board-1200.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
                     <span class="sx-band"></span>
                 </div>
                 <button type="button" class="sx-pause" aria-label="Pause the Library" data-plane-pause hidden></button>
