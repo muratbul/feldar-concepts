@@ -143,26 +143,34 @@
     padding-bottom: 32px;
 }
 
-/* The record page runs on past its chart; the card shows a screen of it and fades. As the
-   visitor scrolls past, record.js moves the page on to its evidence log, and the top fades
-   too once the page has moved. On arrival the chart draws itself left to right and its end
-   dot comes in last. */
+/* In the window the page is the window's own, so the piece drops its card edge. */
+.sv-window-page .sv-card-try .app-piece--instruct {
+    padding-top: 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* The record page runs on past its chart. It takes the whole height the card has, the card
+   being as tall as the screen or its words, and fades at its foot where it runs on past it
+   (record.js marks that). The stage's own size is left out of the card's sizing, so the long
+   page cannot make the card taller. On arrival the chart draws itself left to right and its
+   end dot comes in last. */
+#record .sv-card-stage {
+    contain: size;
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+}
+
 .sv-card .app-piece--record {
     --sv-fit: 760;
-    max-height: 640px;
+    max-height: 100%;
+    align-self: start;
+}
+
+.sv-card .app-piece--record[data-overflow] {
     mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
-}
-
-.sv-card .app-piece--record[data-scrolled="moving"] {
-    mask-image: linear-gradient(to bottom, transparent, #000 72px, #000 calc(100% - 96px), transparent);
-}
-
-.sv-card .app-piece--record[data-scrolled="end"] {
-    mask-image: linear-gradient(to bottom, transparent, #000 72px);
-}
-
-.sv-card .app-piece--record .app-record-column {
-    will-change: transform;
 }
 
 [data-record] .app-record-model-bar i {
@@ -296,6 +304,16 @@
 
     .sv-card--wide .sv-card-copy {
         max-width: none;
+    }
+
+    /* With the copy above, the card has no height of its own to fill, so the record shows a
+       screen of its page. */
+    #record .sv-card-stage {
+        contain: none;
+    }
+
+    .sv-card .app-piece--record {
+        max-height: 640px;
     }
 
     /* Too narrow for the two parts beside each other, so the chat goes under the page. */

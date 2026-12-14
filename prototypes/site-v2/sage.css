@@ -61,90 +61,8 @@
     box-shadow: var(--sg-raised);
 }
 
-/* The desk: Low Water's slate blue going down to night, with the window standing on it and
-   running off its foot, as the hero's window does on its terracotta. */
-.sg-desk {
-    --sg-wallpaper:
-        radial-gradient(110% 90% at 10% 0%, #8a9fd0 0%, transparent 58%),
-        radial-gradient(95% 85% at 96% 100%, #3a2f5c 0%, transparent 62%),
-        linear-gradient(160deg, #5d6f99 0%, #2c3554 58%, #141729 100%);
-    overflow: hidden;
-    padding: clamp(20px, 3.4vw, 44px) clamp(16px, 3.4vw, 44px) 0;
-    border-radius: 20px;
-    background: var(--sg-wallpaper);
-}
-
-:root[data-look="light"] .sg-desk {
-    --sg-wallpaper:
-        radial-gradient(115% 85% at 8% 0%, #dfe6f5 0%, transparent 60%),
-        radial-gradient(95% 85% at 94% 100%, #9fb0d3 0%, transparent 62%),
-        linear-gradient(160deg, #c9d3e8 0%, #8e9dbd 100%);
-}
-
-.sg-window {
-    overflow: hidden;
-    border-radius: 12px 12px 0 0;
-    background: #fafafa;
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 40px 80px -30px rgb(0 0 0 / 0.55);
-}
-
-.sg-window-bar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    height: 44px;
-    padding-inline: 16px;
-    border-bottom: 1px solid var(--sg-border);
-    color: var(--sg-text-tertiary);
-    font: 400 13px/18px var(--sg-font);
-}
-
-.sg-lights {
-    display: flex;
-    flex-shrink: 0;
-    gap: 8px;
-    margin-right: 8px;
-}
-
-.sg-lights i {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ff5f57;
-    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.14);
-}
-
-.sg-lights i:nth-child(2) {
-    background: #febc2e;
-}
-
-.sg-lights i:nth-child(3) {
-    background: #28c840;
-}
-
-.sg-crumb {
-    display: flex;
-    gap: 6px;
-    min-width: 0;
-    white-space: nowrap;
-}
-
-.sg-crumb-slash {
-    color: var(--sg-text-disabled);
-}
-
-.sg-crumb-page {
-    overflow: hidden;
-    color: var(--sg-text);
-    text-overflow: ellipsis;
-}
-
-.sg-count {
-    margin-left: auto;
-    white-space: nowrap;
-}
-
-.sg-window .sg-page {
+/* In a window (site.css), the page is the window's own. */
+.sv-window .sg-page {
     min-height: 600px;
     padding-top: 56px;
     border: 0;
@@ -632,11 +550,6 @@
         padding: 28px 36px 28px 20px;
     }
 
-    /* The window's bar keeps the page's name, as the app's narrow header does. */
-    .sg-crumb > span:not(.sg-crumb-page),
-    .sg-count {
-        display: none;
-    }
 
     .sg-card {
         top: calc(var(--sg-mark-top, 0px) + 36px);

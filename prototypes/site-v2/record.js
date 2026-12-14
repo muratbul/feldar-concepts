@@ -1,9 +1,8 @@
 // The Writing record card. The page is the editor's own record (app-pieces.js copies it in);
 // this makes it count. When the card first arrives the totals count up from nothing, the bar
-// fills, the model bars grow and the activity chart draws itself from Oct 1 to Oct 22. Then,
-// as the visitor scrolls on past the card, the record moves on with them, down through the
-// models and the chart to the evidence log, so the whole page is seen, not only its top.
-// With reduced motion asked for, the record is shown complete and keeps still.
+// fills, the model bars grow and the activity chart draws itself from Oct 1 to Oct 22. The
+// page fills the card's height (cards.css) and fades at its foot only when it runs on past
+// it. With reduced motion asked for, the record is shown complete.
 const COUNT_MS = 1400;
 const ARRIVE_AT = 0.35;
 
@@ -21,6 +20,12 @@ export function initRecord(section) {
     const piece = section?.querySelector(".app-piece--record");
     const column = piece?.querySelector(".app-record-column");
     if (!column) return;
+
+    // The foot fades only where the page runs on past the card.
+    new ResizeObserver(() => {
+        piece.toggleAttribute("data-overflow", piece.scrollHeight > piece.clientHeight + 1);
+    }).observe(piece);
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Every number that counts, with the value the page shows when it is complete.
@@ -63,26 +68,4 @@ export function initRecord(section) {
         arrive();
     }, { threshold: ARRIVE_AT });
     watcher.observe(section);
-
-    // How far down the record to show: from its top while the card sits under the bar, to
-    // the foot of the evidence log as the card's foot passes a third of the way down the
-    // screen. The card can go a little past the bar before the page moves, so a visitor who
-    // stops on the card reads it from its top.
-    let frame = 0;
-    const follow = () => {
-        frame = 0;
-        const box = section.getBoundingClientRect();
-        const startAt = 40;
-        const endAt = window.innerHeight * 0.3 - box.height;
-        const progress = clamp((startAt - box.top) / (startAt - endAt));
-        const travel = Math.max(0, column.offsetHeight + column.offsetTop - piece.clientHeight + 24);
-        column.style.transform = `translateY(${(-progress * travel).toFixed(1)}px)`;
-        piece.dataset.scrolled = progress > 0.98 ? "end" : progress > 0 ? "moving" : "top";
-    };
-    const request = () => {
-        if (!frame) frame = requestAnimationFrame(follow);
-    };
-    window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
-    follow();
 }
