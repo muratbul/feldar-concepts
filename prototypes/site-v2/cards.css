@@ -143,11 +143,53 @@
     padding-bottom: 32px;
 }
 
-/* The record page runs on past its chart; the card shows it down to the chart and fades. */
+/* The record page runs on past its chart; the card shows a screen of it and fades. As the
+   visitor scrolls past, record.js moves the page on to its evidence log, and the top fades
+   too once the page has moved. On arrival the chart draws itself left to right and its end
+   dot comes in last. */
 .sv-card .app-piece--record {
     --sv-fit: 760;
     max-height: 640px;
     mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+}
+
+.sv-card .app-piece--record[data-scrolled="moving"] {
+    mask-image: linear-gradient(to bottom, transparent, #000 72px, #000 calc(100% - 96px), transparent);
+}
+
+.sv-card .app-piece--record[data-scrolled="end"] {
+    mask-image: linear-gradient(to bottom, transparent, #000 72px);
+}
+
+.sv-card .app-piece--record .app-record-column {
+    will-change: transform;
+}
+
+[data-record] .app-record-model-bar i {
+    transition: width 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms;
+}
+
+[data-record="waiting"] .app-record-lines {
+    clip-path: inset(0 100% 0 0);
+}
+
+[data-record="counting"] .app-record-lines,
+[data-record="counted"] .app-record-lines {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1600ms cubic-bezier(0.3, 0.6, 0.2, 1) 400ms;
+}
+
+[data-record] .app-record-end-dot,
+[data-record] .app-record-end-label {
+    opacity: 0;
+    transition: opacity 300ms ease-out 1900ms;
+}
+
+[data-record="counting"] .app-record-end-dot,
+[data-record="counting"] .app-record-end-label,
+[data-record="counted"] .app-record-end-dot,
+[data-record="counted"] .app-record-end-label {
+    opacity: 1;
 }
 
 /* The Canvas runs the whole card, cut to the three rows of cards. Zoomed, it shows more of

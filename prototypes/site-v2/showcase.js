@@ -10,6 +10,7 @@ import { initInstruct } from "./instruct.js";
 import { initKeys } from "./keys.js";
 import { initKeysGl } from "./keys-gl.js";
 import { initPlaneGl } from "./plane-gl.js";
+import { initRecord } from "./record.js";
 import { initPlans } from "./plans.js";
 import { initLineReveal } from "./reveal.js";
 import { initSage } from "./sage.js";
@@ -95,6 +96,7 @@ gatherNotes(hero);
 linkTries(hero, hero);
 fitParts(main);
 initCanvas(main.querySelector("[data-canvas]"));
+initRecord(main.querySelector("#record"));
 
 const appWindow = hero.querySelector(".app");
 appWindow.dataset.shell = "mac";

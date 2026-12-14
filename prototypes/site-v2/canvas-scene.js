@@ -3,10 +3,11 @@
 // join them are all the plane carries. The box is covered with empty board copied from its
 // left, moved by a whole number of the board's dots so the dots line up.
 //
-// One link draws itself: "Keeps it", from The ledger to Nell Ashby. The capture's line and
-// its label are kept aside and covered with empty board from four dots below them; draw()
-// lays the line back from the ledger's edge to Nell's, a dot leading it as a link being
-// made does, and then lets its label in.
+// The board's seven links draw themselves, one after another, as if the writer were joining
+// the cards: first the four from Nell Ashby, the card the story turns on, then the three
+// between the others. Each link's line and label are covered with empty board copied from
+// a whole number of dots away; draw() lays each line back from one card to the other, a dot
+// leading it as a link being made does, and then lets its label in.
 const CAPTURE = new URL("../../assets/product/canvas-board-2000.webp", import.meta.url).href;
 
 // In the 2,000px capture the board's dots are 43.75px apart, so four of them make 175px, a
@@ -16,20 +17,57 @@ const DOTS = 175;
 const BOX = { x: 615, y: 965, width: 840, height: 268 };
 const EMPTY_FROM = 90;
 
-// The link in the capture: a line 3px thick from the ledger card's right edge to Nell's
-// card's left border, and its label above it. LINK is the part covered and drawn again.
-const LINK = { x: 546, y: 466, width: 217, height: 52 };
-const LINE = { from: 548, to: 763, y: 505, height: 9, middle: 509.5 };
-const LABEL = { x: 600, y: 466, width: 162, height: 36 };
-const LINE_COLOUR = "rgb(61 96 173)";
-// When it plays, in seconds: a moment after the screen arrives, the line, then the label.
-const WAIT = 0.6;
-const DRAWING = 1.1;
-const LABEL_IN = 0.4;
-export const LINK_SECONDS = WAIT + DRAWING + LABEL_IN;
+const BLUE = "rgb(61 96 173)";
+const GREY = "rgb(185 185 185)";
+
+// Each link as measured in the capture: where its line leaves one card and meets the other,
+// how far either side of the line to cover, the label over it (its words, measured, and a
+// few pixels round them), and how far away, in dots,
+// the empty board that covers it lies. Times are seconds after the screen arrives.
+const LINKS = [
+    { name: "Comes home", from: [985.5, 387], to: [985.5, 322], side: 6, label: [923, 330, 125, 21], shift: [-1, 0], colour: BLUE, start: 0.6 },
+    { name: "Her father", from: [764, 406], to: [547, 306], side: 7, label: [609, 330, 97, 21], shift: [0, -1], colour: BLUE, start: 1.05 },
+    { name: "Keeps it", from: [763, 509.5], to: [548, 509.5], side: 7, label: [619, 482, 79, 22], shift: [0, 1], colour: BLUE, start: 1.5 },
+    { name: "Asks him", from: [985.5, 630], to: [985.5, 695], side: 6, label: [941, 634, 88, 21], shift: [-3, 0], colour: BLUE, start: 1.95 },
+    { name: "Ashby's Orchard to Wassail night", from: [1204, 204], to: [1425, 204], side: 6, shift: [-1, 3], colour: GREY, start: 2.55 },
+    { name: "The ledger to Payments to M.P.", from: [329.5, 627], to: [329.5, 697], side: 6, shift: [-1, 0], colour: GREY, start: 2.9 },
+    { name: "Daniel Pryce to Agnes Pryce", from: [1205, 712], to: [1424, 611], side: 9, shift: [0, 1], colour: GREY, start: 3.25 },
+];
+const DRAWING = 0.9;
+const LABEL_IN = 0.35;
+export const LINK_SECONDS = Math.max(...LINKS.map((link) => link.start)) + DRAWING + LABEL_IN;
 
 function easeInOut(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+function clamp(value) {
+    return Math.min(1, Math.max(0, value));
+}
+
+// The band either side of a line from a to b, as a path.
+function band(context, a, b, side) {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = (-(b[1] - a[1]) / length) * side;
+    const ny = ((b[0] - a[0]) / length) * side;
+    context.moveTo(a[0] + nx, a[1] + ny);
+    context.lineTo(b[0] + nx, b[1] + ny);
+    context.lineTo(b[0] - nx, b[1] - ny);
+    context.lineTo(a[0] - nx, a[1] - ny);
+    context.closePath();
+}
+
+// The area a link may change, the band and the label together, in whole pixels.
+function area({ from, to, side, label }) {
+    const xs = [from[0] - side, from[0] + side, to[0] - side, to[0] + side];
+    const ys = [from[1] - side, from[1] + side, to[1] - side, to[1] + side];
+    if (label) {
+        xs.push(label[0], label[0] + label[2]);
+        ys.push(label[1], label[1] + label[3]);
+    }
+    const x = Math.floor(Math.min(...xs));
+    const y = Math.floor(Math.min(...ys));
+    return { x, y, width: Math.ceil(Math.max(...xs)) - x, height: Math.ceil(Math.max(...ys)) - y };
 }
 
 export async function createCanvasScene() {
@@ -52,46 +90,74 @@ export async function createCanvasScene() {
         context.drawImage(canvas, from, BOX.y, width, BOX.height, x, BOX.y, width, BOX.height);
         x += width;
     }
-    // The link as captured, kept aside, then covered with the empty board four dots below.
-    const link = document.createElement("canvas");
-    link.width = LINK.width;
-    link.height = LINK.height;
-    link.getContext("2d").drawImage(canvas, LINK.x, LINK.y, LINK.width, LINK.height, 0, 0, LINK.width, LINK.height);
-    const empty = document.createElement("canvas");
-    empty.width = LINK.width;
-    empty.height = LINK.height;
-    empty.getContext("2d").drawImage(canvas, LINK.x, LINK.y + DOTS, LINK.width, LINK.height, 0, 0, LINK.width, LINK.height);
 
-    // draw(seconds) shows the link as it is that long after it starts, and hands back the
-    // region it changed, or none when nothing has changed since the last call.
-    let last = -1;
-    const draw = (seconds) => {
-        const line = easeInOut(Math.min(1, Math.max(0, (seconds - WAIT) / DRAWING)));
-        const label = Math.min(1, Math.max(0, (seconds - WAIT - DRAWING) / LABEL_IN));
+    // The board as captured, with every link in place, kept aside to draw links back from.
+    const board = document.createElement("canvas");
+    board.width = canvas.width;
+    board.height = canvas.height;
+    board.getContext("2d").drawImage(canvas, 0, 0);
+
+    const links = LINKS.map((link) => ({ ...link, area: area(link), last: -1 }));
+
+    // Covers a link's band, or only its label, with the empty board a whole number of dots
+    // away. The two are covered one at a time: in one path, where they overlap, their windings
+    // could cancel and leave the overlap uncovered.
+    const coverWith = (link, shape) => {
+        const { area: box, shift } = link;
+        context.save();
+        context.beginPath();
+        shape();
+        context.clip();
+        context.drawImage(board, box.x + shift[0] * DOTS, box.y + shift[1] * DOTS, box.width, box.height, box.x, box.y, box.width, box.height);
+        context.restore();
+    };
+    const cover = (link, labelOnly) => {
+        if (!labelOnly) coverWith(link, () => band(context, link.from, link.to, link.side));
+        if (link.label) coverWith(link, () => context.rect(...link.label));
+    };
+
+    // Lays a link back as it is that long after its start; true when it changed.
+    const drawLink = (link, seconds) => {
+        const line = easeInOut(clamp((seconds - link.start) / DRAWING));
+        const label = link.label ? clamp((seconds - link.start - DRAWING) / LABEL_IN) : 0;
         const state = Math.round(line * 400) + Math.round(label * 40) * 1000;
-        if (state === last) return [];
-        last = state;
+        if (state === link.last) return false;
+        link.last = state;
 
-        context.drawImage(empty, LINK.x, LINK.y);
-        const reach = LINE.from + (LINE.to - LINE.from) * line;
+        const { from, to, side, area: box } = link;
+        cover(link, false);
+        const reach = [from[0] + (to[0] - from[0]) * line, from[1] + (to[1] - from[1]) * line];
         if (line > 0) {
-            const width = Math.ceil(reach - LINK.x);
-            context.drawImage(link, 0, LINE.y - LINK.y, width, LINE.height, LINK.x, LINE.y, width, LINE.height);
+            context.save();
+            context.beginPath();
+            band(context, from, reach, side);
+            context.clip();
+            context.drawImage(board, box.x, box.y, box.width, box.height, box.x, box.y, box.width, box.height);
+            context.restore();
+            // In the capture the label sits over its line, which is hidden behind it, so the
+            // label's place stays empty board until the label comes in.
+            if (link.label) cover(link, true);
         }
         if (line > 0 && line < 1) {
-            context.fillStyle = LINE_COLOUR;
+            // The dot shrinks into the card as it arrives, so it never spills past the line.
+            const left = Math.hypot(to[0] - reach[0], to[1] - reach[1]);
+            context.fillStyle = link.colour;
             context.beginPath();
-            // The dot shrinks into Nell's border as it arrives, so it never spills past it.
-            context.arc(reach, LINE.middle, 4.5 * Math.min(1, (LINE.to - reach) / 6), 0, Math.PI * 2);
+            context.arc(reach[0], reach[1], 4.5 * Math.min(1, left / 6), 0, Math.PI * 2);
             context.fill();
         }
         if (label > 0) {
+            const [x, y, width, height] = link.label;
             context.globalAlpha = label;
-            context.drawImage(link, LABEL.x - LINK.x, 0, LABEL.width, LABEL.height, LABEL.x, LABEL.y, LABEL.width, LABEL.height);
+            context.drawImage(board, x, y, width, height, x, y, width, height);
             context.globalAlpha = 1;
         }
-        return [LINK];
+        return true;
     };
+
+    // draw(seconds) shows the board as it is that long after the links start, and hands back
+    // the regions it changed.
+    const draw = (seconds) => links.filter((link) => drawLink(link, seconds)).map((link) => link.area);
     draw(0);
 
     // Its cards are tinted, not pictures, so the whole board turns dark (plane-gl.js).
