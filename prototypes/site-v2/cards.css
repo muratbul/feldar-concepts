@@ -367,6 +367,32 @@
         height: 520px;
     }
 
+    /* Each model's bar goes under its name and count, as in the app's narrow record, and the
+       count under the name, so the name keeps the row's width. */
+    .sv-card .app-record-model {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .sv-card .app-record-model-copy {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    /* The suggestions wrap onto a second line rather than run off under the fade, so each
+       one can be read whole. */
+    .sv-card-try .app-composer-suggestions {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-right: 6px;
+        mask-image: none;
+    }
+
+    .sv-card-try .app-composer-chip {
+        max-width: 100%;
+    }
+
     .sv-card-pair,
     .sv-card-piece,
     .sv-card-piece .app-piece--checks,
