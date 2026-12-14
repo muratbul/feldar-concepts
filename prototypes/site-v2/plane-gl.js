@@ -9,7 +9,7 @@
 // visitor has not paused it. The plane is drawn only when the page scrolls or the picture
 // changes. Where WebGL2 is missing the CSS plane under it stays.
 import { createBuffer, createContext, createProgram, createTexture, drawOnDemand, fitCanvas, mat4, toRadians, updateTextureRegions } from "./gl.js";
-import { createCanvasScene } from "./canvas-scene.js";
+import { createCanvasScene, LINK_SECONDS } from "./canvas-scene.js";
 import { createLibraryScene } from "./library-scene.js";
 import { mapPage } from "./page-map.js";
 
@@ -221,6 +221,37 @@ function playStory({ section, library, gl, texture, redraw, button, playing: sta
     showButton();
 }
 
+// Plays the Canvas's link each time the screen arrives, from the start: it is over in about
+// two seconds, so it needs no pause. Once the screen has gone it is set back, ready to play
+// again. With reduced motion asked for, the link is simply there.
+function playOnArrival({ section, scene: picture, gl, texture, redraw, still, seconds }) {
+    const show = (time) => {
+        const regions = picture.draw(time);
+        if (!regions.length) return;
+        updateTextureRegions(gl, texture, picture.canvas, regions);
+        redraw();
+    };
+    if (still) {
+        show(seconds);
+        return;
+    }
+    let frame = 0;
+    let start = 0;
+    const tick = (time) => {
+        start ||= time;
+        const elapsed = (time - start) / 1000;
+        show(elapsed);
+        frame = elapsed < seconds ? requestAnimationFrame(tick) : 0;
+    };
+    new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        start = 0;
+        if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+        else show(0);
+    }, { threshold: 0.5 }).observe(section);
+}
+
 // Draws the Library plane in the scene and hands back its placement, a copy of PLACEMENT the
 // tuning panel may change, with redraw to show a change and hold to fix the scroll lean
 // (0 entering, 1 leaving; null follows the scroll again).
@@ -327,7 +358,8 @@ export async function initPlaneGl(scene, pauseButton) {
             redraw();
         }, MAP_SETTLE_MS);
     };
-    if (library.draw) playStory({ section, library, gl, texture, redraw: () => redraw(), button: pauseButton, playing: !still, onChange: remap });
+    if (SUBJECT === "canvas") playOnArrival({ section, scene: library, gl, texture, redraw: () => redraw(), still, seconds: LINK_SECONDS });
+    else playStory({ section, library, gl, texture, redraw: () => redraw(), button: pauseButton, playing: !still, onChange: remap });
 
     return {
         placement,
