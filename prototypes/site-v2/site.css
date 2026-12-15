@@ -1009,7 +1009,7 @@ body {
 /* A desk and the Mac app's window on it, for the demos that show a page: the window stands on
    a wallpaper in one of the book covers' colours and runs off the desk's foot, as the hero's
    window does on its terracotta. The bar carries the page's place and its word count. */
-.sv-desk {
+.sv-backdrop {
     overflow: hidden;
     padding: clamp(20px, 3.4vw, 44px) clamp(16px, 3.4vw, 44px) 0;
     border-radius: 20px;
@@ -1017,14 +1017,14 @@ body {
 }
 
 /* Low Water's slate blue going down to night. */
-.sv-desk--slate {
+.sv-backdrop--slate {
     --sv-wallpaper:
         radial-gradient(110% 90% at 10% 0%, #8a9fd0 0%, transparent 58%),
         radial-gradient(95% 85% at 96% 100%, #3a2f5c 0%, transparent 62%),
         linear-gradient(160deg, #5d6f99 0%, #2c3554 58%, #141729 100%);
 }
 
-:root[data-look="light"] .sv-desk--slate {
+:root[data-look="light"] .sv-backdrop--slate {
     --sv-wallpaper:
         radial-gradient(115% 85% at 8% 0%, #dfe6f5 0%, transparent 60%),
         radial-gradient(95% 85% at 94% 100%, #9fb0d3 0%, transparent 62%),
@@ -1032,14 +1032,14 @@ body {
 }
 
 /* Ten Rivers' ochre going down to a dark umber. */
-.sv-desk--ochre {
+.sv-backdrop--ochre {
     --sv-wallpaper:
         radial-gradient(110% 90% at 10% 0%, #e0b25a 0%, transparent 58%),
         radial-gradient(95% 85% at 96% 100%, #4a2a17 0%, transparent 62%),
         linear-gradient(160deg, #a77a35 0%, #4d3417 58%, #1c140b 100%);
 }
 
-:root[data-look="light"] .sv-desk--ochre {
+:root[data-look="light"] .sv-backdrop--ochre {
     --sv-wallpaper:
         radial-gradient(115% 85% at 8% 0%, #f6e7c6 0%, transparent 60%),
         radial-gradient(95% 85% at 94% 100%, #d4a95e 0%, transparent 62%),
@@ -1163,7 +1163,7 @@ body {
     background: none;
 }
 
-.sv-card-stage--desk > .sv-desk {
+.sv-card-stage--desk > .sv-backdrop {
     width: 100%;
 }
 

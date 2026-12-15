@@ -206,12 +206,12 @@
                             <button type="button" class="sv-mode" role="tab" id="sage-tab-ask" aria-controls="sage-view-ask" aria-selected="true" data-sage-mode="ask">
                                 <span class="sv-mode-icon" aria-hidden="true"><svg class="sg-icon"><use href="#sg-ask" /></svg></span>
                                 <span class="sv-mode-name">Ask Sage</span>
-                                <span class="sv-mode-text">Ask where you left off or what is in your library, and Sage can open the page for you.</span>
+                                <span class="sv-mode-text">Ask about anything in your story. Sage answers beside the page and names the pages it read.</span>
                             </button>
                             <button type="button" class="sv-mode" role="tab" id="sage-tab-follow" aria-controls="sage-view-follow" aria-selected="false" tabindex="-1" data-sage-mode="follow">
                                 <span class="sv-mode-icon" aria-hidden="true"><svg class="sg-icon"><use href="#sg-follow" /></svg></span>
                                 <span class="sv-mode-name">Follow me</span>
-                                <span class="sv-mode-text">Off until you turn it on. Sage then reads along as you write, keeps track of story details and leaves comments in the margin.</span>
+                                <span class="sv-mode-text">Off until you turn it on. Sage then reads each paragraph you finish and tells you when a detail clashes with an earlier page.</span>
                             </button>
                             <button type="button" class="sv-mode" role="tab" id="sage-tab-memories" aria-controls="sage-view-memories" aria-selected="false" tabindex="-1" data-sage-mode="memories">
                                 <span class="sv-mode-icon" aria-hidden="true"><svg class="sg-icon"><use href="#sg-memory" /></svg></span>
@@ -221,8 +221,8 @@
                         </div>
                     </div>
 
-                    <!-- Sage on the sample book's page, drawn from docs/seo/app-ui/production-sage-spec.md.
-                         It is Pryce's Gate, the chapter Continue from here writes on in the hero. -->
+                    <!-- Sage on a page of Feldar's example story, drawn from
+                         docs/seo/app-ui/production-sage-spec.md. -->
                     <div class="sv-sage-stage" data-sage-stage data-nosnippet>
                         <svg class="sg-defs" aria-hidden="true" focusable="false">
                             <defs>
@@ -245,7 +245,7 @@
                                 <symbol id="sg-chat" viewBox="0 0 14 14"><path d="M10.38 10.08C10.38 10.08 10.43 10.05 10.5 10C11.58 9.17 12.25 7.98 12.25 6.65C12.25 4.17 9.9 2.15 7 2.15C4.1 2.15 1.75 4.17 1.75 6.65C1.75 9.13 4.1 11.07 7 11.07C7.25 11.07 7.65 11.05 8.22 11.02C8.95 11.5 9.78 11.85 10.72 11.85C11.01 11.85 11.15 11.61 10.96 11.37C10.68 11.02 10.54 10.51 10.38 10.08Z" /></symbol>
                                 <symbol id="sg-copy" viewBox="0 0 14 14"><path d="M9.21 4.51V3.41C9.21 2.49 8.47 1.75 7.55 1.75H3.41C2.49 1.75 1.75 2.49 1.75 3.41V7.55C1.75 8.47 2.49 9.21 3.41 9.21H4.51" /><path d="M6.17 4.51H10.59C11.51 4.51 12.25 5.25 12.25 6.17V10.59C12.25 11.51 11.51 12.25 10.59 12.25H6.17C5.25 12.25 4.51 11.51 4.51 10.59V6.17C4.51 5.25 5.25 4.51 6.17 4.51Z" /></symbol>
                                 <symbol id="sg-check" viewBox="0 0 14 14"><path d="M2.75 7.25L5.5 10L11.25 4" /></symbol>
-                                <symbol id="sg-reaction" viewBox="0 0 14 14"><path d="M1.65 7A5.35 5.35 0 1 1 7 12.35H2.65Q1.65 12.35 1.65 11.35Z" /></symbol>
+                                <symbol id="sg-note" viewBox="0 0 14 14"><path d="M4 1.75H10C10.55 1.75 11 2.2 11 2.75V12.25L7 9.6L3 12.25V2.75C3 2.2 3.45 1.75 4 1.75Z" /></symbol>
                                 <symbol id="sg-ask" viewBox="0 -0.5 15 15"><path d="M11.3388 10.4652C11.3388 10.4652 11.3944 10.4258 11.4832 10.3585C12.8143 9.33752 13.6484 7.85805 13.6484 6.21094C13.6484 3.14024 10.7379 0.648438 7.14988 0.648438C3.56044 0.648438 0.648438 3.14024 0.648438 6.21094C0.648438 9.28307 3.55899 11.6889 7.14844 11.6889C7.45466 11.6889 7.95733 11.6688 8.65644 11.6287C9.56788 12.2162 10.588 12.6484 11.7522 12.6484C12.1126 12.6484 12.2824 12.3547 12.0512 12.0552C11.7002 11.6282 11.5265 10.9947 11.3388 10.4652Z" /></symbol>
                                 <symbol id="sg-follow" viewBox="0 0 14 14"><path d="M1.75 2.6Q1.5 1.5 2.6 1.75L12.05 5.45Q12.75 5.75 12.1 6.1L8.45 8Q8.15 8.15 8 8.45L6.1 12.1Q5.75 12.75 5.45 12.05Z" /></symbol>
                                 <symbol id="sg-voice-watch" viewBox="0 0 14 14"><path d="M7 13L2.4 7.3Q2.2 7 2.35 6.7L5 1.6Q7 0.75 9 1.6L11.65 6.7Q11.8 7 11.6 7.3Z" /><path d="M7 13V8.6" /><path d="M8 7A1 1 0 1 1 6 7A1 1 0 1 1 8 7Z" /></symbol>
@@ -257,27 +257,43 @@
                             </defs>
                         </svg>
 
+                        <!-- The page in the Mac app's window. It is Children of the Tunnels, the
+                             example story every new Feldar workspace opens with, so the desk is its
+                             slate-blue cover. The prose is the end of its third page, word for word. -->
+                        <div class="sv-backdrop sv-backdrop--slate">
+                        <div class="sv-window">
+                        <div class="sv-window-bar" aria-hidden="true">
+                            <span class="sv-lights"><i></i><i></i><i></i></span>
+                            <p class="sv-crumb"><span>Children of the Tunnels</span><span class="sv-crumb-slash">/</span><span class="sv-crumb-page">The Carrier Goes Second</span></p>
+                            <p class="sv-window-count">811 words</p>
+                        </div>
                         <div class="sg-page">
                             <div class="sg-column" data-sage-column>
-                                <p class="sg-title">Pryce's Gate</p>
+                                <p class="sg-title">The Carrier Goes Second</p>
                                 <div class="sg-prose">
-                                    <p>She took out the ledger and opened it on the press between them, at the column of two pounds, <span class="sg-about" data-sage-about>and waited.</span></p>
-                                    <p>He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.</p>
+                                    <p>Edrin lay against the wall with his eyes closed. Sora stood beside the gate, listening.</p>
+                                    <p>“Back to the living chambers,” Maren said. “Same order.”</p>
+                                    <p>Her own voice answered from beyond the bars.</p>
+                                    <p>“The carrier goes second.”</p>
+                                    <!-- Follow me: the paragraph the writer is drafting, typed in by sage.js. -->
+                                    <p class="sg-draft" data-sage-draft hidden></p>
                                 </div>
 
-                                <!-- Ask Sage: a question waits in the field under Sage. -->
-                                <div class="sg-view" id="sage-view-ask" role="tabpanel" aria-labelledby="sage-tab-ask" data-sage-view="ask" data-state="asking">
+                                <!-- Ask Sage: the writer types a question in the field under Sage. -->
+                                <div class="sg-view" id="sage-view-ask" role="tabpanel" aria-labelledby="sage-tab-ask" data-sage-view="ask" data-state="typing">
                                     <div class="sg-under">
                                         <svg class="sg-mark" aria-hidden="true"><use href="#sg-mark" /></svg>
                                         <div class="sg-thread">
-                                            <p class="sg-bubble sg-bubble--status" data-sage-status hidden><span class="sg-shimmer">Reading your page</span></p>
+                                            <p class="sg-bubble sg-bubble--asked" data-sage-asked hidden></p>
+                                            <p class="sg-bubble sg-bubble--status" data-sage-status hidden><span class="sg-shimmer">Looking through your project</span></p>
                                             <div class="sg-bubble" data-sage-answer hidden><p data-sage-answer-text></p></div>
                                             <p class="sg-bubble sg-bubble--saying" data-sage-saying hidden></p>
                                             <div class="sg-row">
                                                 <form class="sg-field" data-sage-form>
-                                                    <textarea class="sg-input" rows="1" aria-label="Message Sage" placeholder="Ask Sage anything" data-sage-input>Why does Nell open the ledger at the two pounds?</textarea>
-                                                    <span class="sg-well" data-sage-voice hidden><button type="button" class="sg-icon-button" aria-label="Dictate to Sage"><svg class="sg-icon"><use href="#sg-voice" /></svg></button></span>
-                                                    <button type="submit" class="sg-send" aria-label="Send to Sage" data-sage-send><svg class="sg-icon sg-icon--12"><use href="#sg-arrow-up" /></svg></button>
+                                                    <textarea class="sg-input" rows="1" aria-label="Message Sage" placeholder="Ask Sage anything" data-sage-input data-question="Has it copied anyone’s voice before this page?"></textarea>
+                                                    <span class="sg-typed" aria-hidden="true" data-sage-typed hidden></span>
+                                                    <span class="sg-well" data-sage-voice><button type="button" class="sg-icon-button" aria-label="Dictate to Sage"><svg class="sg-icon"><use href="#sg-voice" /></svg></button></span>
+                                                    <button type="submit" class="sg-send" aria-label="Send to Sage" data-sage-send hidden><svg class="sg-icon sg-icon--12"><use href="#sg-arrow-up" /></svg></button>
                                                 </form>
                                                 <div class="sg-actions" data-sage-actions hidden>
                                                     <button type="button" class="sg-action" aria-label="Continue in chat" title="Continue in chat"><svg class="sg-icon"><use href="#sg-chat" /></svg></button>
@@ -288,26 +304,35 @@
                                     </div>
                                 </div>
 
-                                <!-- Follow me: Sage has read along and left a reaction in the margin. -->
-                                <div class="sg-view" id="sage-view-follow" role="tabpanel" aria-labelledby="sage-tab-follow" data-sage-view="follow" data-state="left" hidden>
-                                    <button type="button" class="sg-margin-mark" aria-label="Sage's reaction: The ledger’s two pounds again." aria-expanded="false" aria-controls="sage-reaction" data-sage-mark data-unseen hidden>
-                                        <svg class="sg-icon"><use href="#sg-reaction" /></svg>
+                                <!-- Follow me: the writer finishes a paragraph, and Sage tells them which detail
+                                     clashes with an earlier page, with its fix, as a notice does in the app. -->
+                                <div class="sg-view" id="sage-view-follow" role="tabpanel" aria-labelledby="sage-tab-follow" data-sage-view="follow" data-state="writing" hidden>
+                                    <div class="sg-under">
+                                        <svg class="sg-mark" aria-hidden="true"><use href="#sg-mark" /></svg>
+                                        <div class="sg-thread sg-thread--wide">
+                                            <p class="sg-bubble sg-bubble--saying" data-sage-note hidden></p>
+                                            <div class="sg-notice-actions" data-sage-notice-actions hidden>
+                                                <button type="button" class="sg-pill" data-sage-fix><svg class="sg-icon"><use href="#sg-check" /></svg>Fix it</button>
+                                                <button type="button" class="sg-pill" data-sage-later><svg class="sg-icon"><use href="#sg-note" /></svg>Fix later</button>
+                                                <button type="button" class="sg-pill" data-sage-quiet><svg class="sg-icon"><use href="#sg-hide" /></svg>Don’t mention this again</button>
+                                            </div>
+                                            <p class="sg-bubble sg-bubble--saying" data-sage-follow-saying hidden></p>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="sg-margin-mark" aria-label="Sage's note" aria-expanded="false" aria-controls="sage-note-card" data-sage-mark data-unseen hidden>
+                                        <svg class="sg-icon"><use href="#sg-note" /></svg>
                                     </button>
-                                    <div class="sg-card" id="sage-reaction" role="dialog" aria-label="Sage's reaction" data-sage-card hidden>
+                                    <div class="sg-card" id="sage-note-card" role="dialog" aria-label="Sage's note" data-sage-card hidden>
                                         <div class="sg-thread">
                                             <div class="sg-bubble">
-                                                <p class="sg-kind">Sage’s reaction</p>
-                                                <p>The ledger’s two pounds again.</p>
+                                                <p class="sg-kind">Sage’s note</p>
+                                                <p data-sage-card-note></p>
                                             </div>
                                             <div class="sg-actions">
-                                                <button type="button" class="sg-action" aria-label="Done" title="Done" data-sage-done><svg class="sg-icon"><use href="#sg-check" /></svg></button>
+                                                <button type="button" class="sg-action" aria-label="Fix it" title="Fix it" data-sage-card-fix><svg class="sg-icon"><use href="#sg-check" /></svg></button>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- Sage walks from under the text to the reaction and says so beside it, as
-                                         Read this page does in the app (spec 4.3). -->
-                                    <span class="sg-walker" aria-hidden="true" data-sage-walker><svg class="sg-mark"><use href="#sg-mark" /></svg></span>
-                                    <p class="sg-bubble sg-bubble--saying sg-walk-saying" data-sage-follow-saying hidden>I left you a reaction in the margin. Press it to see what I felt.</p>
                                 </div>
 
                                 <!-- Memories: Sage's menu, opened with a right-click on Sage. -->
@@ -328,9 +353,11 @@
                                 </div>
                             </div>
                         </div>
+                        </div>
+                        </div>
 
                         <div class="sg-foot">
-                            <p class="sg-note" role="status" data-sage-status-line>A question is waiting for Sage. Press Send.</p>
+                            <p class="sg-note" role="status" data-sage-status-line>The writer is typing a question for Sage.</p>
                             <button type="button" class="sv-text-button" data-sage-reset hidden>Start again</button>
                         </div>
                     </div>

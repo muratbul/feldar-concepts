@@ -94,15 +94,51 @@
     margin-top: 20px;
 }
 
-/* 4.2: the words a reaction is about, washed while its card is open. */
+/* 4.2: the words a note is about, washed while Sage speaks of them or its card is open. */
 .sg-about {
     border-radius: 4px;
     transition: background-color 120ms var(--sg-standard);
 }
 
-/* Washed only while a reaction card is open in the mode on screen. */
-.sg-column:has(.sg-view:not([hidden]) [data-sage-card]:not([hidden])) .sg-about {
+.sg-column:has([data-sage-view="follow"]:not([hidden]):is([data-state="noticed"], [data-state="open"])) .sg-about {
     background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* Sage's fix goes in with a brief wash in Sage's light. */
+.sg-about.is-fixed {
+    animation: sg-fixed 1600ms ease-out both;
+}
+
+@keyframes sg-fixed {
+    from {
+        background: rgb(95 176 255 / 0.32);
+    }
+
+    to {
+        background: rgb(95 176 255 / 0);
+    }
+}
+
+/* The writer's caret, at the end of what they have typed so far. */
+.sg-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.15em;
+    background: var(--sg-focus);
+    animation: sg-caret 1s steps(1) infinite;
+}
+
+@keyframes sg-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* The paragraph the writer is drafting in Follow me. */
+.sg-prose > .sg-draft {
+    color: var(--sg-text);
 }
 
 /* Choosing a mode eases its moment in under the page's text: the view fades, and the block
@@ -263,6 +299,7 @@
 /* 3: the field under an answer, and the answer's actions. */
 .sg-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     align-self: stretch;
@@ -397,43 +434,102 @@
     }
 }
 
-/* Follow me: Sage walks from under the text to the reaction, its tip coming to rest on the
-   mark's lower right corner, and says so in a brief bubble under it (2.5, 2.7). The bubble's
-   corner nearest Sage, its top right, is squared. */
-.sg-walker {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 3;
-    pointer-events: none;
-    transform: translate(var(--walk-x, 0), var(--walk-y, 0));
+/* The writer's question, kept above Sage's answer so the answer reads against it. This is
+   the marketing page's, not the app's. */
+.sg-bubble--asked {
+    align-self: flex-end;
+    max-width: 288px;
+    padding: 8px 12px;
+    border-radius: 16px 16px 4px 16px;
+    background: #ffffff;
+    box-shadow: var(--sg-raised);
+    color: var(--sg-text-secondary);
 }
 
-.sg-walker.is-walking {
-    transition: transform 720ms cubic-bezier(0.2, 0.8, 0.2, 1);
+/* While the writer types, the field shows a copy of its text with a caret, and the focus ring
+   the field has when the writer is in it. */
+.sg-typed {
+    flex: 0 0 188px;
+    width: 188px;
+    min-height: 24px;
+    padding: 3px 8px;
+    color: var(--sg-text);
+    font: 400 13px/18px var(--sg-font);
 }
 
-/* The walker has no width of its own, so the site reset's max-width on svg would collapse
-   Sage to nothing. */
-.sg-walker .sg-mark {
-    left: -24px;
-    top: -24px;
-    max-width: none;
+.sg-field[data-typing] {
+    outline: 2px solid var(--sg-focus);
+    outline-offset: 2px;
 }
 
-.sg-walk-saying {
-    position: absolute;
-    left: var(--say-x, 0);
-    top: var(--say-y, 0);
-    z-index: 3;
-    /* Placed near the column's edge, so it is sized to its words rather than the room left. */
-    width: max-content;
-    max-width: 192px;
-    border-radius: 16px 4px 16px 16px;
-    translate: -100% 0;
+.sg-field:has(.sg-typed:not([hidden])) {
+    align-items: flex-end;
+    border-radius: 16px;
 }
 
-/* Until the reaction is first opened, a ring in Sage's light breathes around the mark. This
+/* Once the question is typed, Send breathes in Sage’s light until it is pressed. This is
+   the marketing page’s cue, not the app’s. */
+[data-sage-view="ask"][data-state="asking"] .sg-send {
+    animation: sg-breathe 1.8s ease-out infinite;
+}
+
+@keyframes sg-breathe {
+    from {
+        box-shadow: 0 0 0 0 rgb(95 176 255 / 0.65);
+    }
+
+    to {
+        box-shadow: 0 0 0 9px rgb(95 176 255 / 0);
+    }
+}
+
+/* Follow me: Sage's note says what clashes and where, with what the writer can do about it
+   under it, as SageNoticeBubble does in the app. */
+.sg-thread--wide {
+    max-width: 432px;
+}
+
+.sg-thread--wide .sg-bubble--saying {
+    max-width: 432px;
+}
+
+.sg-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    animation: sg-enter 160ms var(--sg-enter) both;
+}
+
+.sg-notice-actions[hidden] {
+    display: none;
+}
+
+.sg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px 0 8px;
+    border-radius: 9999px;
+    background: #ffffff;
+    box-shadow: var(--sg-raised);
+    color: var(--sg-text);
+    font: 500 12px/16px var(--sg-font);
+    letter-spacing: 0.12px;
+    white-space: nowrap;
+    transition: background-color 120ms var(--sg-standard);
+}
+
+.sg-pill:hover {
+    background: var(--sg-hover);
+}
+
+.sg-pill .sg-icon {
+    width: 12px;
+    height: 12px;
+}
+
+/* Until the note is first opened, a ring in Sage's light breathes around its mark. This
    is the marketing page's cue, not the app's. */
 .sg-margin-mark[data-unseen]::after {
     content: "";
@@ -530,8 +626,16 @@
     .sg-view:not([hidden]) .sg-under,
     .sg-bubble,
     .sg-shimmer,
-    .sg-margin-mark {
+    .sg-margin-mark,
+    .sg-notice-actions,
+    .sg-about.is-fixed,
+    .sg-caret {
         animation: none;
+    }
+
+    [data-sage-view="ask"][data-state="asking"] .sg-send {
+        animation: none;
+        box-shadow: 0 0 0 3px rgb(95 176 255 / 0.45);
     }
 }
 
@@ -553,5 +657,19 @@
 
     .sg-card {
         top: calc(var(--sg-mark-top, 0px) + 36px);
+    }
+
+    /* The field narrows to the column rather than run past the page's edge. */
+    .sg-field {
+        width: 100%;
+        max-width: 256px;
+        gap: 8px;
+    }
+
+    .sg-input,
+    .sg-typed {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
     }
 }
