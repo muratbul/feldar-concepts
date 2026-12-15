@@ -374,52 +374,40 @@ main {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    mask-image: radial-gradient(ellipse 70% 75% at 62% 62%, #000 15%, transparent 75%);
 }
 
+/* The plane without WebGL: a frame plane-gl.js drew, already laid back and lit, covering the
+   scene. Each frame is cropped round the point plane-gl.js pins Nell Ashby's card to, 69% across
+   and a little below the middle, rising on a narrower screen as the WebGL page does. */
 .sx-plane-surface {
     position: absolute;
-    top: 62%;
-    left: 62%;
-    transform-origin: 50% 50%;
-    transform: translate(-50%, -50%) rotateX(53deg) rotateZ(-28deg) scale(1.6);
-}
-
-/* The picture's foot, the box for describing a change to a card, is cut off. */
-img.sx-plane-surface {
-    display: block;
-    width: 1100px;
+    inset: 0;
+    width: 100%;
     max-width: none;
-    height: auto;
-    clip-path: inset(0 0 22% 0 round 12px);
+    height: 100%;
+    object-fit: cover;
+    object-position: 69% 62.5%;
 }
 
-:root[data-look="dark"] .sx-plane-surface {
-    filter: invert(0.92) hue-rotate(180deg) brightness(0.9);
+@media (max-aspect-ratio: 13/10) {
+    .sx-plane-surface {
+        object-position: 69% 60%;
+    }
+}
+
+@media (max-aspect-ratio: 3/4) {
+    .sx-plane-surface {
+        object-position: 69% 57%;
+    }
+}
+
+:root:not([data-look="light"]) .sx-plane-picture--light,
+:root[data-look="light"] .sx-plane-picture--dark {
+    display: none;
 }
 
 .sx-plane .sx-band {
     opacity: 0.12;
-}
-
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .sx-plane-surface {
-            animation: sx-plane linear both;
-            animation-timeline: view();
-            animation-range: cover 0% cover 100%;
-        }
-    }
-}
-
-@keyframes sx-plane {
-    from {
-        transform: translate(-50%, -50%) translateY(40px) rotateX(53deg) rotateZ(-28deg) scale(1.6);
-    }
-
-    to {
-        transform: translate(-50%, -50%) translateY(-60px) rotateX(53deg) rotateZ(-28deg) scale(1.6);
-    }
 }
 
 /* The WebGL scenes draw on a canvas over their CSS scenes, which they hide once drawing;
@@ -431,11 +419,7 @@ img.sx-plane-surface {
     height: 100%;
 }
 
-.sx-plane-scene[data-gl="on"] {
-    mask-image: none;
-}
-
-[data-gl="on"] > .sx-plane-surface,
+[data-gl="on"] > .sx-plane-picture,
 [data-gl="on"] > .sx-band,
 [data-gl="on"] > .sx-key {
     display: none;

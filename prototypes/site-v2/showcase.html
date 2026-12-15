@@ -65,12 +65,23 @@
             <!-- The cards: one part of the app each, a screen tall, with the part at its own size
                  (cards.css). Pieces marked data-app-piece are copied from prototypes/editor-hero. -->
             <!-- A story's Canvas laid back under a statement, on the angle of Linear's tiles
-                 (plane-gl.js draws it; ?plane=library shows the Library instead). The picture
-                 here is the plane where WebGL2 is missing. -->
+                 (plane-gl.js draws it; ?plane=library shows the Library instead). Where WebGL2 is
+                 missing, or ?render=css asks, the pictures here stand in: frames plane-gl.js drew
+                 with every link in place, one for each look and for a wide, square and tall
+                 screen. -->
             <section class="sx-tile sx-plane" aria-labelledby="plane-title">
                 <h2 class="sx-plane-text" id="plane-title"><span class="sx-strong">Feldar is one place for everything you are writing.</span> On the Canvas, the characters, places and plot beats of each story sit on linked cards beside its pages.</h2>
                 <div class="sx-plane-scene" aria-hidden="true" data-nosnippet>
-                    <img class="sx-plane-surface" src="../../assets/product/canvas-board-1200.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+                    <picture class="sx-plane-picture sx-plane-picture--dark">
+                        <source media="(min-aspect-ratio: 13/10)" srcset="../../assets/product/plane/plane-dark-wide.webp" width="1920" height="1200">
+                        <source media="(min-aspect-ratio: 3/4)" srcset="../../assets/product/plane/plane-dark-square.webp" width="1400" height="1400">
+                        <img class="sx-plane-surface" src="../../assets/product/plane/plane-dark-tall.webp" width="800" height="1600" alt="" loading="lazy" decoding="async">
+                    </picture>
+                    <picture class="sx-plane-picture sx-plane-picture--light">
+                        <source media="(min-aspect-ratio: 13/10)" srcset="../../assets/product/plane/plane-light-wide.webp" width="1920" height="1200">
+                        <source media="(min-aspect-ratio: 3/4)" srcset="../../assets/product/plane/plane-light-square.webp" width="1400" height="1400">
+                        <img class="sx-plane-surface" src="../../assets/product/plane/plane-light-tall.webp" width="800" height="1600" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <span class="sx-band"></span>
                 </div>
                 <button type="button" class="sx-pause" aria-label="Pause the Library" data-plane-pause hidden></button>
