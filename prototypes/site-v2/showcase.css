@@ -415,6 +415,12 @@ main {
     height: 100%;
 }
 
+/* The keys' canvas runs on behind the words below, so the lower row's glows fade out rather
+   than stop at its edge (keys-gl.js places the keys by the field alone). */
+.sx-keys > .sx-gl {
+    height: calc(100% + 120px);
+}
+
 [data-gl="on"] > .sx-plane-picture,
 [data-gl="on"] > .sx-band,
 [data-gl="on"] > .sx-key {
@@ -487,8 +493,11 @@ main {
     top: var(--y);
     left: var(--x);
     display: grid;
+    /* The icon is sized by the key, never the key by its icon. */
+    grid-template: 100% / 100%;
     place-items: center;
     width: clamp(52px, 8.4vw, 124px);
+    min-height: 0;
     aspect-ratio: 1;
     border-radius: 30%;
     background:
@@ -841,6 +850,13 @@ main {
         flex: none;
         height: 300px;
         min-height: 0;
+    }
+
+    /* The last key would stand over its neighbour and run off the card, so here it goes
+       below it. The important is for the place each key has in its own style. */
+    .sx-key[data-feature="mac"] {
+        --x: 82% !important;
+        --y: 76% !important;
     }
 
     .sx-also {

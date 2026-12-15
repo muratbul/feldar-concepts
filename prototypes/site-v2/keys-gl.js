@@ -19,6 +19,8 @@ const ATLAS_COLUMNS = 4;
 const LEAN = 10;
 // How a lit key comes forward, and how fast a key eases in or out of being lit.
 const LIFT = { depth: 1.6, grow: 0.1, face: 0.7, glow: 1.3, rest: 0.55, ease: 0.12 };
+// How far a turned key's corner reaches from its centre, in halves of its width.
+const CORNER_REACH = 1.25;
 // The keys' edges are curved and cross one another, so they need depth and smoothing. On an
 // ordinary screen multisampling smooths them; on a sharp screen the pixels are small enough
 // to do it themselves, so the costliest buffer is left out and the canvas draws at the
@@ -180,15 +182,21 @@ function parseColour(value) {
     return [0, 2, 4].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
 }
 
+// A key's place as shares of the field, which a phone may change (showcase.css).
+function readPlace(style) {
+    const [x, y] = ["--x", "--y"].map((name) => parseFloat(style.getPropertyValue(name)) / 100);
+    return { x, y };
+}
+
 // The CSS keys hold the scene: place, turn, delay, colours and icon of each key.
 function readKeys(field) {
     return [...field.querySelectorAll(".sx-key")].map((key, index) => {
         const style = getComputedStyle(key);
         return {
+            element: key,
             icon: key.dataset.keyIcon,
             cell: index,
-            x: parseFloat(key.style.getPropertyValue("--x")) / 100,
-            y: parseFloat(key.style.getPropertyValue("--y")) / 100,
+            ...readPlace(style),
             turn: parseFloat(key.style.getPropertyValue("--turn")),
             delay: parseFloat(key.style.getPropertyValue("--delay")),
             light: parseColour(style.getPropertyValue("--key-start")),
@@ -293,6 +301,7 @@ export async function initKeysGl(field, features) {
     let projection = mat4.identity();
     fitCanvas(canvas, gl, MOST_DENSITY, () => {
         projection = mat4.perspective(FIELD_OF_VIEW, canvas.width / canvas.height, 0.1, 60);
+        for (const key of keys) Object.assign(key, readPlace(getComputedStyle(key.element)));
     });
 
     const lean = { x: 0, y: 0, targetX: 0, targetY: 0 };
@@ -361,14 +370,24 @@ export async function initKeysGl(field, features) {
         const halfWidth = halfHeight * aspect;
         const scale = keyScale(canvas);
         const size = scale * 1.15;
-        const x = (key.x * 2 - 1) * halfWidth + size;
-        const y = (1 - key.y * 2) * halfHeight - size;
         const z = -DEPTH + Math.sin(key.cell * 2.3) * 1.4;
+        // A key keeps far enough from the sides that it is whole even when lit, at its
+        // largest and nearest.
+        const reach = scale * (1 + LIFT.grow) * CORNER_REACH * (z / (z + LIFT.depth));
+        const side = Math.max(0, halfWidth * (-z / DEPTH) - reach);
+        const x = Math.min(side, Math.max(-side, (key.x * 2 - 1) * halfWidth + size));
+        // The canvas runs on below the field to hold the lower row's glows (showcase.css).
+        const down = key.y * (field.clientHeight / canvas.clientHeight);
+        const y = (1 - down * 2) * halfHeight - size;
         const bob = Math.sin((seconds - key.delay) * 0.9) * 0.12;
         const sway = Math.sin((seconds - key.delay) * 0.45) * 5;
         const facing = 1 - LIFT.face * key.lift;
         const grown = scale * (1 + LIFT.grow * key.lift);
-        const centre = [x, y + bob, z + LIFT.depth * key.lift];
+        // Coming nearer would also carry a key outward from the middle of the screen, so it
+        // is drawn in by as much and grows where it stands.
+        const depth = z + LIFT.depth * key.lift;
+        const inward = depth / z;
+        const centre = [x * inward, (y + bob) * inward, depth];
         return {
             at: mat4.translation(...centre),
             turn: mat4.compose(
