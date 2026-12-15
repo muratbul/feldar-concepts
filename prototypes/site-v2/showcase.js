@@ -14,7 +14,7 @@ import { initRecord } from "./record.js";
 import { initPlans } from "./plans.js";
 import { initLineReveal } from "./reveal.js";
 import { initSage } from "./sage.js";
-import { dressTries, gatherNotes, linkTries } from "./tries.js";
+import { dressTries, gatherNotes } from "./tries.js";
 
 // The window is a size the Mac app opens at, wide enough for its full layout, and is zoomed
 // to the desktop, leaving the wallpaper round it.
@@ -93,7 +93,6 @@ const [stage] = await Promise.all([mountEditor(hero), mountPieces(main), initKey
 placeParts(hero);
 dressTries(hero);
 gatherNotes(hero);
-linkTries(hero, hero);
 fitParts(main);
 initCanvas(main.querySelector("[data-canvas]"));
 initRecord(main.querySelector("#record"));
