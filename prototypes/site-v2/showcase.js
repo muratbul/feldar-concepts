@@ -22,9 +22,9 @@ const WINDOW_WIDTH = 1100;
 const WINDOW_HEIGHT = 800;
 const DESKTOP_MARGIN = 32;
 
-// The review switch: each link changes one setting and keeps the other, and the current
-// look and rendering are marked. ?render=css shows the CSS 3D scenes in place of WebGL, and
-// ?tune opens the Library plane's tuning panel.
+// The review switch, shown only with ?compare: each link changes one setting and keeps the
+// others, and the current look and rendering are marked. ?render=css shows the CSS 3D scenes
+// in place of WebGL, and ?tune opens the Library plane's tuning panel.
 const settings = new URLSearchParams(location.search);
 const rendering = settings.get("render") === "css" ? "css" : "webgl";
 
@@ -49,6 +49,8 @@ function linkReviewSwitch() {
         next.set("tune", "");
     }
     tune.href = `?${next}`;
+
+    document.querySelector("[data-review-switch]").hidden = false;
 }
 
 // The editor's parts arrive together; each goes to its slot in the hero. They stay inside
@@ -78,7 +80,7 @@ function fitWindow(screen, appWindow) {
     phone.addEventListener("change", fit);
 }
 
-linkReviewSwitch();
+if (settings.has("compare")) linkReviewSwitch();
 initSage(document.querySelector("[data-sage-stage]").closest("section"));
 initLineReveal(document);
 initPlans(document.querySelector("[data-plans]"));
