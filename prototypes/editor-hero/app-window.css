@@ -2440,8 +2440,19 @@ button.app-darkmenu-row:is(:hover, [data-pointed]),
         text-overflow: ellipsis;
     }
 
+    /* The record and the Library have no header, so a strip of the same height stands behind
+       the lights and their pages scroll under it. */
+    :is([data-part="record"], [data-screen="library"]) .app[data-shell="mac"] .app-titlebar {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 3;
+        height: 44px;
+        border-bottom: 1px solid var(--app-border);
+        background: var(--app-surface);
+    }
+
     [data-part="record"] .app[data-shell="mac"] .app-record-back {
-        top: 44px;
+        top: 52px;
         left: 16px;
     }
 
