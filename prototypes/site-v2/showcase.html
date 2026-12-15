@@ -502,7 +502,7 @@
                         <span class="sx-key sx-key--slate-blue" style="--x: 87%; --y: 60%; --turn: -5deg; --delay: -2.2s" data-key-icon="download" data-feature="mac"></span>
                     </div>
                     <div class="sx-keys-copy">
-                        <h2 class="sx-plane-text" id="also-title"><span class="sx-strong">The whole workspace.</span> Point at a key to read what it does.</h2>
+                        <h2 class="sx-plane-text" id="also-title"><span class="sx-strong">The whole workspace.</span> Pick a key to read what it does.</h2>
                         <dl class="sx-also">
                             <div class="sx-feature" data-feature="library" style="--feature: var(--app-terracotta-start)"><dt>Library</dt><dd>Every project sits in your Library, with the ones you pin at the top.</dd></div>
                             <div class="sx-feature" data-feature="canvas" style="--feature: var(--app-slate-blue-start)"><dt>Canvas</dt><dd>Characters, places and plot beats sit on linked cards beside your story.</dd></div>
@@ -517,6 +517,12 @@
                             <div class="sx-feature" data-feature="models" style="--feature: var(--app-dusty-rose-start)"><dt>Model choice</dt><dd>Pick the AI model Feldar uses. Which models you can choose depends on your plan.</dd></div>
                             <div class="sx-feature" data-feature="mac" style="--feature: var(--app-slate-blue-start)"><dt>Mac app</dt><dd>Write in your browser or in the Mac app, native on Apple silicon.</dd></div>
                         </dl>
+                        <!-- On a phone, where one entry shows at a time (features.js). -->
+                        <div class="sx-steps">
+                            <p class="sx-steps-count" role="status" data-feature-count></p>
+                            <button type="button" class="sx-step" aria-label="Previous feature" data-feature-step="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.75 3.5L5.25 7L8.75 10.5" /></svg></button>
+                            <button type="button" class="sx-step" aria-label="Next feature" data-feature-step="1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5.25 3.5L8.75 7L5.25 10.5" /></svg></button>
+                        </div>
                     </div>
                 </section>
             </div>

@@ -343,6 +343,8 @@ export async function initKeysGl(field, features) {
         const box = card.getBoundingClientRect();
         lean.targetY = ((event.clientX - box.left) / box.width - 0.5) * LEAN;
         lean.targetX = ((event.clientY - box.top) / box.height - 0.5) * LEAN;
+        // A finger moving here is scrolling the page; its tap lights a key, below.
+        if (event.pointerType === "touch") return;
         // The entries light themselves; over them the keys are not looked for.
         if (event.target.closest(".sx-keys-copy")) return;
         // Only a key lights a feature; the space between keys leaves the light where it is.

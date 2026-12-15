@@ -641,6 +641,47 @@ main {
     opacity: 0.45;
 }
 
+/* The steps through the entries, for a phone alone. */
+.sx-steps {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.sx-steps-count {
+    margin-right: auto;
+    color: var(--sv-soft);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sx-step {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--sv-rule);
+    border-radius: 50%;
+    color: var(--sv-ink);
+    cursor: pointer;
+    transition: background-color var(--sv-quick) ease-out;
+}
+
+.sx-step:active {
+    background: color-mix(in oklab, var(--sv-ink) 10%, transparent);
+}
+
+.sx-step svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* The CSS keys, where WebGL2 is missing, come forward the same way. */
 .sx-key {
     cursor: pointer;
@@ -880,8 +921,38 @@ main {
         --y: 76% !important;
     }
 
+    /* One entry at a time, for the lit key. They share a place as tall as the longest, so
+       stepping through them moves nothing, and the rest stay there for a screen reader. */
     .sx-also {
         grid-template-columns: minmax(0, 1fr);
+        margin-top: 20px;
+        padding-top: 20px;
+    }
+
+    .sx-feature {
+        grid-area: 1 / 1;
+        align-self: start;
+    }
+
+    .sx-keys-card {
+        min-height: 0;
+    }
+
+    .sx-feature dt {
+        font-size: 1.125rem;
+    }
+
+    .sx-feature dd {
+        font-size: 1rem;
+    }
+
+    .sx-feature:not([data-lit]) {
+        opacity: 0 !important;
+        pointer-events: none;
+    }
+
+    .sx-steps {
+        display: flex;
     }
 
     /* The app turns to its narrow layout by the width of the container it stands in. Only
