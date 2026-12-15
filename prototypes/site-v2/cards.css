@@ -364,7 +364,8 @@
 
     .sv-card .app-piece--board {
         --sv-fit: 420;
-        height: 520px;
+        /* The three rows of cards, whole. */
+        height: 572px;
     }
 
     /* Each model's bar goes under its name and count, as in the app's narrow record, and the

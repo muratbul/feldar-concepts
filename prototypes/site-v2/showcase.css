@@ -80,8 +80,18 @@ main {
     min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
 }
 
-.sv-card--grid {
+/* A card with its copy above its part is as tall as the two: a screen's height would leave a
+   band under them on a tall, narrow screen. The wide cards stack at every width, the others
+   from the width at which cards.css stacks them. */
+.sv-card--grid,
+.sv-card--wide {
     min-height: 0;
+}
+
+@media (max-width: 1240px) {
+    .sv-card {
+        min-height: 0;
+    }
 }
 
 /* The deep screens stay dark in both looks: the ink cards and the close. */
