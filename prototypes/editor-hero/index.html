@@ -65,8 +65,8 @@
                     <canvas class="eh-ground" data-ink-ground aria-hidden="true"></canvas>
                     <div class="rv-wrap">
                         <div class="eh-stage" data-ink-clear>
-                            <!-- In the order a writing session takes them: the novel's pages as the sidebar
-                                 lists them, the novel's record, then an essay in a second project. -->
+                            <!-- In the order a writing session takes them: the story's pages as the sidebar
+                                 lists them, the story's record, then an essay in a second project. -->
                             <div class="eh-parts" role="tablist" aria-label="Things to try in the sample library">
                                 <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-rewrite" aria-controls="eh-view-rewrite" aria-selected="true" data-part="rewrite">Rewrite a passage</button>
                                 <button type="button" class="eh-part rv-part--write" role="tab" id="eh-tab-continue" aria-controls="eh-view-continue" aria-selected="false" tabindex="-1" data-part="continue">Continue from here</button>
@@ -103,14 +103,13 @@
                                     </div>
                                     <!-- The sidebar lists the pages of the open project only, as the app's
                                          ProjectNav does, so the essay's project has a list of its own. -->
-                                    <div data-project-pages="The Winter Ledger">
-                                        <p class="app-book">The Winter Ledger</p>
+                                    <div data-project-pages="Children of the Tunnels">
+                                        <p class="app-book">Children of the Tunnels</p>
                                         <div class="app-chapters">
-                                            <p class="app-row" data-chapter-row>The Burying Field</p>
-                                            <button type="button" class="app-row is-current" data-chapter-row data-open-part="rewrite">The Ledger</button>
-                                            <button type="button" class="app-row" data-chapter-row data-open-part="continue">Pryce's Gate</button>
-                                            <button type="button" class="app-row" data-chapter-row data-open-part="plan">Hard Frost</button>
-                                            <p class="app-row" data-chapter-row>Wassail</p>
+                                            <button type="button" class="app-row is-current" data-chapter-row data-open-part="rewrite">The Crucible</button>
+                                            <button type="button" class="app-row" data-chapter-row data-open-part="continue">Three Knocks</button>
+                                            <p class="app-row" data-chapter-row>The Carrier Goes Second</p>
+                                            <button type="button" class="app-row" data-chapter-row data-open-part="plan">The Twelfth Voice</button>
                                         </div>
                                     </div>
                                     <div data-project-pages="Ten Rivers" hidden>
@@ -129,7 +128,7 @@
                                         </div>
                                         <p class="app-book app-book--recent">Recent</p>
                                         <div class="app-chapters">
-                                            <button type="button" class="app-row" data-open-project="The Winter Ledger">The Winter Ledger</button>
+                                            <button type="button" class="app-row" data-open-project="Children of the Tunnels">Children of the Tunnels</button>
                                             <p class="app-row">Low Water</p>
                                             <p class="app-row">Glasshouse</p>
                                             <p class="app-row">Kington Stories</p>
@@ -146,13 +145,13 @@
                                 <div class="app-panel">
                                     <div class="app-header">
                                         <p class="app-crumb">
-                                            <span data-crumb-project>The Winter Ledger</span>
+                                            <span data-crumb-project>Children of the Tunnels</span>
                                             <svg class="app-slash" aria-hidden="true"><use href="app-icons.svg#slash" /></svg>
-                                            <span class="app-crumb-page" data-crumb>The Ledger</span>
+                                            <span class="app-crumb-page" data-crumb>The Crucible</span>
                                         </p>
                                         <div class="app-header-end">
                                             <p class="app-save" data-save aria-hidden="true"></p>
-                                            <p class="app-count"><span data-count>121</span> words</p>
+                                            <p class="app-count"><span data-count>138</span> words</p>
                                             <span class="app-divider" aria-hidden="true"></span>
                                             <div class="app-header-tools">
                                                 <button type="button" class="app-iconbutton" data-scenes-toggle aria-label="Show or hide the Scenes panel" aria-pressed="false"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#scenes" /></svg></button>
@@ -173,7 +172,7 @@
                                                         <p class="app-menu-item app-menu-item--away"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#minimal" /></svg>Minimal Mode</p>
                                                         <hr class="app-menu-rule" />
                                                         <div class="app-menu-notes">
-                                                            <p>Word count: <span data-count>121</span> words</p>
+                                                            <p>Word count: <span data-count>138</span> words</p>
                                                             <p>Last edited by Ruth</p>
                                                             <p>just now</p>
                                                         </div>
@@ -194,13 +193,13 @@
                                         role="tabpanel"
                                         aria-labelledby="eh-tab-plan"
                                         data-view="plan"
-                                        data-chapter="Hard Frost"
-                                        data-project="The Winter Ledger"
+                                        data-chapter="The Twelfth Voice"
+                                        data-project="Children of the Tunnels"
                                         data-state="empty"
                                         data-panel="open"
                                         data-status-empty="An empty chapter in the sample book. Press Generate scenes."
                                         data-status-planning="Feldar is reading the book and planning the chapter."
-                                        data-status-planned="Five scenes, yours to edit. Draft Page writes a first pass from them."
+                                        data-status-planned="Three scenes, yours to edit. Draft Page writes a first pass from them."
                                         data-status-drafting="Feldar is drafting the page from the scenes."
                                         data-status-drafted="A first pass to rework. It is counted in the Writing record."
                                         hidden
@@ -208,14 +207,16 @@
                                         <div class="app-scroll">
                                             <span class="app-checks" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span>
                                             <div class="app-column">
-                                                <p class="app-title">Hard Frost</p>
+                                                <p class="app-title">The Twelfth Voice</p>
                                                 <div class="app-prose">
                                                     <p class="app-placeholder" data-placeholder>Write your story here...</p>
                                                     <div class="app-draft" data-draft hidden>
-                                                        <p data-prose>Daniel would not say. He stood with his back to the press while she held the ledger open between them, and when she read the two letters aloud he looked at the door, as though someone might come through it.</p>
-                                                        <p data-prose>"Ask my mother," he said at last. "It's hers to tell, not mine."</p>
-                                                        <p data-prose>Then he took the lantern from its nail and went out to the low rows, where the smudge pots stood in their lines between the Foxwhelps, and she understood that she was meant to follow him or go home.</p>
-                                                        <p data-prose>She followed him. The cold had a weight to it now, a stillness that pressed the smoke flat along the ground, and the fires they lit one after another made small rooms of light in the dark, each with a tree standing in it like a guest no one had expected.</p>
+                                                        <p data-prose>Maren shut the lantern to a sliver and stepped back from the bars. “Away from the gate,” she said. “All of you.” Ten children moved. Sora did not.</p>
+                                                        <p data-prose>“The carrier goes second,” said the voice in the dark. It had found the rasp now, and the small drop at the end of the line.</p>
+                                                        <p data-prose>“It isn’t coming closer,” Sora whispered, her ear against the iron. “It’s walking along the gate. One end, then the other.”</p>
+                                                        <p data-prose>Nobody spoke. Rust flaked from the hinges and ticked against the stone, and each small sound came back to them a moment late, as if the tunnel were trying it on.</p>
+                                                        <p data-prose>Edrin had not opened his eyes. “It did that to us,” he said. “At the cut. It called us by name, in our own voices, until somebody answered.”</p>
+                                                        <p data-prose>Maren counted the children. Eleven. On the far side of the gate, softly, something went on counting.</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -236,56 +237,34 @@
                                                 <p class="app-scenes-label">PAGE 4</p>
                                                 <ol class="app-scenes-list" data-scene-list>
                                                     <li class="app-scene-entry">
-                                                        <article class="app-scene" aria-label="Scene 1" data-rewrite-name="The lantern on its nail" data-rewrite-text="Nell reads the two letters aloud in the cider house. Daniel takes the lantern down, says it is his mother's business and not his, and goes out into the cold.">
+                                                        <article class="app-scene" aria-label="Scene 1" data-rewrite-name="The length of the gate" data-rewrite-text="Maren closes the lantern until only a thread of light is left. Behind the bars her own lesson is said again, closer to right each time, while Sora follows the footsteps with her ear: one end of the gate, then the other.">
                                                             <button type="button" class="app-scene-number" aria-label="Select scene 1" aria-pressed="false" data-scene-number>1</button>
                                                             <div class="app-scene-body">
                                                                 <div class="app-scene-copy">
-                                                                    <p class="app-scene-name" aria-label="Scene 1 title" data-scene-name>Daniel will not say</p>
-                                                                    <p class="app-scene-text" aria-label="Scene 1 description" data-scene-text>In the cider house Daniel will not tell Nell who M.P. is. He says she should ask his mother, then goes out to light the smudge pots before she can answer.</p>
+                                                                    <p class="app-scene-name" aria-label="Scene 1 title" data-scene-name>Beyond the Gate</p>
+                                                                    <p class="app-scene-text" aria-label="Scene 1 description" data-scene-text>Maren shuts the lantern to a sliver and orders the children to retreat from the iron gate. The mimicking voice repeats her lesson from the dark, each repetition more accurate. Sora keeps her ear to the bars and reports that the footsteps are no longer approaching. They are pacing the gate's length, as if testing it.</p>
                                                                 </div>
                                                             </div>
                                                         </article>
                                                     </li>
                                                     <li class="app-scene-entry">
-                                                        <article class="app-scene" aria-label="Scene 2" data-rewrite-name="Smoke along the ground" data-rewrite-text="All night they keep the smudge pots burning between the Foxwhelps. Near dawn Daniel says the year 1932 and nothing after it.">
+                                                        <article class="app-scene" aria-label="Scene 2" data-rewrite-name="Called by name" data-rewrite-text="Edrin tells Maren the part he left out. On the second night his team heard themselves calling from the cut, in their own voices, and one of them went to answer. Maren understands that the thing knew the settlement before Edrin ever left it.">
                                                             <button type="button" class="app-scene-number" aria-label="Select scene 2" aria-pressed="false" data-scene-number>2</button>
                                                             <div class="app-scene-body">
                                                                 <div class="app-scene-copy">
-                                                                    <p class="app-scene-name" aria-label="Scene 2 title" data-scene-name>Fires in the low rows</p>
-                                                                    <p class="app-scene-text" aria-label="Scene 2 description" data-scene-text>They work through the night lighting fires between the Foxwhelps. In the smoke and the cold he starts to tell her about the winter of 1932, and stops.</p>
+                                                                    <p class="app-scene-name" aria-label="Scene 2 title" data-scene-name>What the Mountain Learned</p>
+                                                                    <p class="app-scene-text" aria-label="Scene 2 description" data-scene-text>Edrin, propped against the wall, whispers what he withheld earlier: his team's voices came back to them from the cut beyond Marker Nine, calling them by name, before the marks appeared on the walls. Maren listens, hand on her knife, and realizes the thing has been listening to the settlement for far longer than six days.</p>
                                                                 </div>
                                                             </div>
                                                         </article>
                                                     </li>
                                                     <li class="app-scene-entry">
-                                                        <article class="app-scene" aria-label="Scene 3" data-rewrite-name="The good coat" data-rewrite-text="Nell goes down to Pryce's Gate as the light comes. Agnes opens it before she can knock, dressed for a visit she has waited thirty years to have.">
+                                                        <article class="app-scene" aria-label="Scene 3" data-rewrite-name="Eleven, and one more" data-rewrite-text="Maren counts the children by touch, a hand on each head, and gets eleven. From beyond the gate the count comes back to her a moment late, and it does not stop at eleven.">
                                                             <button type="button" class="app-scene-number" aria-label="Select scene 3" aria-pressed="false" data-scene-number>3</button>
                                                             <div class="app-scene-body">
                                                                 <div class="app-scene-copy">
-                                                                    <p class="app-scene-name" aria-label="Scene 3 title" data-scene-name>Agnes at the gate</p>
-                                                                    <p class="app-scene-text" aria-label="Scene 3 description" data-scene-text>At first light Nell walks down to Pryce's Gate. Agnes is already there in her good coat, as if she has been expecting this visit for thirty years.</p>
-                                                                </div>
-                                                            </div>
-                                                        </article>
-                                                    </li>
-                                                    <li class="app-scene-entry">
-                                                        <article class="app-scene" aria-label="Scene 4" data-rewrite-name="A name in the Bible" data-rewrite-text="Agnes lays the family Bible open on the kitchen table. Under the births, in a hand Nell knows from the ledger, is one more name.">
-                                                            <button type="button" class="app-scene-number" aria-label="Select scene 4" aria-pressed="false" data-scene-number>4</button>
-                                                            <div class="app-scene-body">
-                                                                <div class="app-scene-copy">
-                                                                    <p class="app-scene-name" aria-label="Scene 4 title" data-scene-name>The page of births</p>
-                                                                    <p class="app-scene-text" aria-label="Scene 4 description" data-scene-text>In Agnes's kitchen the family Bible lies open at its page of births.</p>
-                                                                </div>
-                                                            </div>
-                                                        </article>
-                                                    </li>
-                                                    <li class="app-scene-entry">
-                                                        <article class="app-scene" aria-label="Scene 5" data-rewrite-name="What the money bought" data-rewrite-text="Agnes tells Nell what her father paid for, month after month, and waits to hear what Nell will do with it.">
-                                                            <button type="button" class="app-scene-number" aria-label="Select scene 5" aria-pressed="false" data-scene-number>5</button>
-                                                            <div class="app-scene-body">
-                                                                <div class="app-scene-copy">
-                                                                    <p class="app-scene-name" aria-label="Scene 5 title" data-scene-name>Two pounds a month</p>
-                                                                    <p class="app-scene-text" aria-label="Scene 5 description" data-scene-text>Agnes tells Nell what the two pounds were for, and asks what she means to do now that she knows.</p>
+                                                                    <p class="app-scene-name" aria-label="Scene 3 title" data-scene-name>Counting Breaths</p>
+                                                                    <p class="app-scene-text" aria-label="Scene 3 description" data-scene-text>As they prepare to move, Sora notices that the voice beyond the gate has gone silent and that a child's whimper is being echoed faintly, a half-second late, from the dark. Maren counts the children again and gets eleven. The echo, however, keeps counting twelve.</p>
                                                                 </div>
                                                             </div>
                                                         </article>
@@ -293,14 +272,12 @@
                                                 </ol>
                                                 <!-- Continue from here draws on these, in order, after the scene it is asked from. -->
                                                 <template data-scene-continuations>
-                                                    <article data-name="The ledger by lamplight" data-rewrite-name="A month missing" data-rewrite-text="Turning the ledger pages by lamplight, Nell sees that one spring the two pounds were not paid, and that the next month her father paid four." data-text="Alone in the cider house, Nell turns back through the ledger and finds the two pounds stop for one month in the spring of 1933, then start again."></article>
-                                                    <article data-name="Frost on the press" data-rewrite-name="Tea on the bench" data-rewrite-text="Frost has whitened the press overnight. Daniel clears it without speaking, and there is tea on the bench when she comes down." data-text="By morning the press is white with frost. Daniel scrapes it clean without a word and leaves a mug of tea on the bench where she will see it."></article>
-                                                    <article data-name="The second hand" data-rewrite-name="Dates on a loose page" data-rewrite-text="Tucked in the back of the ledger is a loose page of dates, written in a hand Nell does not know." data-text="On a loose page at the back of the ledger Nell finds a list of dates in a hand that is not her father's."></article>
-                                                    <article data-name="Walking the low rows" data-rewrite-name="What the night cost" data-rewrite-text="At noon Nell walks the low rows. The fires saved most of the Foxwhelps, but three trees by the wall are lost." data-text="Nell walks the low rows at noon to see what the night cost them. Most of the Foxwhelps held. Three trees by the wall did not."></article>
-                                                    <article data-name="A letter to Bristol" data-rewrite-name="Not back after Christmas" data-rewrite-text="Nell writes to the school in Bristol to say she will not return after Christmas, and cannot get past the second line." data-text="Nell starts a letter to the school to say she will not be back after Christmas, and stops at the second line."></article>
-                                                    <article data-name="Daniel at the wall" data-rewrite-name="Stones the frost lifted" data-rewrite-text="Daniel is putting back the stones the frost lifted from the wall. Without looking up, he asks what she means to do with the orchard." data-text="Daniel is mending the wall where the frost lifted the stones. He asks what she will do with the orchard, and does not look at her when he asks."></article>
-                                                    <article data-name="The postmistress" data-rewrite-name="Mondays in 1932" data-rewrite-text="The postmistress tells Nell who came for the letters to M.P. in 1932. It was always a Monday, she says, and always the same person." data-text="In the village the postmistress remembers who collected the letters for M.P. in 1932, and that it was always on a Monday."></article>
-                                                    <article data-name="The kitchen clock" data-rewrite-name="Sitting up with the clock" data-rewrite-text="With the ledger closed in front of her and her father's clock ticking, Nell sits up late deciding whether to go back to Pryce's Gate." data-text="Nell sits up with her father's kitchen clock ticking and the ledger shut on the table, deciding whether to go back to Pryce's Gate."></article>
+                                                    <article data-name="Two knocks, then one" data-rewrite-name="The answer" data-rewrite-text="Edrin taps two knocks and then one before Maren can stop him. On the other side, whatever is walking stands still." data-text="Edrin gives the answer to the return signal, very quietly, against the stone. Beyond the gate the footsteps stop at once."></article>
+                                                    <article data-name="The white circle" data-rewrite-name="The longer way" data-rewrite-text="Maren leaves the red marks and follows the white circle to the cistern, where the water is loud enough to hide eleven pairs of boots." data-text="Maren leads them by the cistern marks instead of the red ones. The way is longer, and the running water covers the sound of their boots."></article>
+                                                    <article data-name="What Cael is for" data-rewrite-name="The tallest in the class" data-rewrite-text="The bridge over the shaft is gone. Maren looks at Cael, and tells him at last what she has been training him to reach." data-text="At a shaft too wide for the others, Maren tells Cael why she has been watching how tall he grows."></article>
+                                                    <article data-name="Word from the living chambers" data-rewrite-name="The inner door" data-rewrite-text="The door to the living chambers is barred. The man behind it has already let in one Maren tonight." data-text="They reach the inner door and find it shut from the inside. A watchman asks who is there, and does not believe Maren's voice."></article>
+                                                    <article data-name="Marker Nine" data-rewrite-name="A line in chalk" data-rewrite-text="Edrin draws the cut beyond Marker Nine from memory. Maren lays her knife along it, and the blade points back at the Crucible." data-text="Edrin draws the cut on the floor in chalk. Maren sees that its line, carried on, runs straight under the Crucible."></article>
+                                                    <article data-name="A new lesson" data-rewrite-name="The rule without words" data-rewrite-text="Maren teaches the drill again with her hands and not her voice. Nobody asks her why." data-text="In the morning Maren takes the class back to the chalk line and changes the rule, and will not say it aloud."></article>
                                                 </template>
                                                 <div class="app-scenes-foot">
                                                     <p class="app-credit">No credits used</p>
@@ -343,8 +320,8 @@
                                         role="tabpanel"
                                         aria-labelledby="eh-tab-continue"
                                         data-view="continue"
-                                        data-chapter="Pryce's Gate"
-                                        data-project="The Winter Ledger"
+                                        data-chapter="Three Knocks"
+                                        data-project="Children of the Tunnels"
                                         data-state="asking"
                                         data-status-writing="A sample chapter with the caret at the end of a sentence. Press the caret for suggestions."
                                         data-status-asking="The caret's menu is open on a sample chapter. Press Continue from here."
@@ -357,10 +334,11 @@
                                         <div class="app-scroll">
                                             <span class="app-checks" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span>
                                             <div class="app-column">
-                                                <p class="app-title">Pryce's Gate</p>
+                                                <p class="app-title">Three Knocks</p>
                                                 <div class="app-prose">
-                                                    <p data-prose>Daniel was washing down the press when she came in. He did not stop, but he moved his lamp along the beam to make room for her.</p>
-                                                    <p><span data-prose>She took out the ledger and opened it between them, <span data-typed>at the column of two pounds, and waited.</span></span><span class="app-caret" data-caret>
+                                                    <p data-prose>Three knocks was the settlement’s return signal. The proper answer was two knocks, followed by one.</p>
+                                                    <p data-prose>Maren gave no answer.</p>
+                                                    <p><span data-prose>Edrin caught her wrist. <span data-typed>His grip was weak but urgent. “It learned that on the second night.”</span></span><span class="app-caret" data-caret>
                                                         <button type="button" class="app-caret-mark" data-caret-open aria-label="Open writing suggestions" aria-expanded="true" aria-controls="eh-caret-menu"></button>
                                                         <svg class="app-icon app-icon--16 app-caret-spinner" aria-hidden="true"><use href="app-icons.svg#step-running" /></svg>
                                                         <span class="app-menu app-menu--caret" id="eh-caret-menu" data-caret-menu inert>
@@ -396,10 +374,10 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <template data-suggestion-text="first">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.</template>
-                                        <template data-suggestion-text="again">He did not come any closer. He read the two letters from where he stood, the way a man reads a notice nailed to a gate, and then he looked at her instead of the page.</template>
-                                        <template data-suggestion-text="shorter">He looked at the page for a long time without touching it. Then he wiped his hands on the sack at his waist, one finger at a time.</template>
-                                        <template data-suggestion-text="longer">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop. Then he folded the sack over once, like a letter he did not mean to answer.</template>
+                                        <template data-suggestion-text="first">The knocks came again. Three, evenly spaced. Maren pulled free and snuffed the lantern between damp fingers. Across the Crucible, the remaining flames burned on, small and exposed.</template>
+                                        <template data-suggestion-text="again">She looked at the boy, then at the passage. A patrol would have called out by now. Whatever was there had knocked, and stopped, and was listening for the answer.</template>
+                                        <template data-suggestion-text="shorter">The knocks came again. Three, evenly spaced. Maren snuffed the lantern between damp fingers.</template>
+                                        <template data-suggestion-text="longer">The knocks came again. Three, evenly spaced. Maren pulled free and snuffed the lantern between damp fingers. Across the Crucible, the remaining flames burned on, small and exposed. She counted them from habit. Three flames, eleven children, and one way out.</template>
                                     </div>
 
                                     <!-- Rewrite a passage -->
@@ -409,8 +387,8 @@
                                         role="tabpanel"
                                         aria-labelledby="eh-tab-rewrite"
                                         data-view="rewrite"
-                                        data-chapter="The Ledger"
-                                        data-project="The Winter Ledger"
+                                        data-chapter="The Crucible"
+                                        data-project="Children of the Tunnels"
                                         data-state="selected"
                                         data-status-reading="A sample chapter, with nothing selected."
                                         data-status-selected="A passage is selected. Open Define and pick a rewrite."
@@ -422,9 +400,9 @@
                                         <div class="app-scroll">
                                             <span class="app-checks" aria-hidden="true"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span>
                                             <div class="app-column">
-                                                <p class="app-title">The Ledger</p>
+                                                <p class="app-title">The Crucible</p>
                                                 <div class="app-prose">
-                                                    <p data-prose>On the first of every month, beneath the rates and the wages and the price of sulphur, he had written the same two letters and the same sum. M.P. Two pounds.</p>
+                                                    <p data-prose>The elders called it the Crucible: a wide chamber carved from the mountain's belly during the first years, when the adults still had the numbers and the will to swing pickaxes. Now it served as a gymnasium. Footwork lines ran the walls in painted chalk, faded to ghost-white where boots had scuffed through them a thousand times.</p>
                                                     <div class="app-select">
                                                         <div class="app-bubble" data-bubble>
                                                             <span class="app-bubble-item">Ask<span class="app-bubble-ask" aria-hidden="true"></span></span>
@@ -457,7 +435,7 @@
                                                             <span class="app-darkmenu-row app-darkmenu-row--away">Change POV</span>
                                                             <span class="app-darkmenu-row app-darkmenu-row--away">Change tense</span>
                                                         </div>
-                                                        <p data-prose><span class="app-range" data-passage>She sat with the book open on her knees while the kitchen clock went on with its business. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows, and the old trees stood in it with their arms raised, as if someone had asked them a question.</span></p>
+                                                        <p data-prose><span class="app-range" data-passage>The ceiling hung low enough that a full swing would clip the stone, close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets, throwing long wavering shadows across the chalk lines and the rough-hewn walls.</span></p>
                                                         <div class="app-rewrite" data-card hidden>
                                                             <p class="app-rewrite-bar">
                                                                 <span data-card-title></span>
@@ -475,13 +453,14 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p><span data-prose>Two pounds was what he paid the pickers for a week. Two pounds was the coat she had wanted at fourteen <span data-typed>and not been given, because, he said, there was no money for coats that year.</span></span><span class="app-caret" data-caret><span class="app-caret-mark"></span></span></p>
+                                                    <p data-prose>Their teacher, Maren, was nineteen years old.</p>
+                                                    <p><span data-prose>She walked the line of eleven children <span data-typed>with her arms at her back, boots scraping softly against stone dust.</span></span><span class="app-caret" data-caret><span class="app-caret-mark"></span></span></p>
                                                 </div>
                                             </div>
                                         </div>
-                                        <template data-rewrite-text="tighten" data-label="Tighten">She sat with the book open on her knees while the kitchen clock <mark>kept on</mark>. Outside, frost was coming down over the Lugg meadows, silvering the grass between the rows. The old trees stood in it with their arms raised, as if someone had asked them a question.</template>
-                                        <template data-rewrite-text="deepen" data-label="Deepen Description">She sat with the book open on her knees while the kitchen clock went on with its business, <mark>loud in the way clocks are only loud in an empty house</mark>. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows <mark>and stiffening the last windfalls where they lay</mark>, and the old trees stood in it with their arms raised, <mark>black against a sky the colour of pewter</mark>, as if someone had asked them a question.</template>
-                                        <template data-rewrite-text="foreshadow" data-label="Add Foreshadowing">She sat with the book open on her knees while the kitchen clock went on with its business. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows, and the old trees stood in it with their arms raised, as if someone had asked them a question <mark>they had been told, long ago, not to answer</mark>.</template>
+                                        <template data-rewrite-text="tighten" data-label="Tighten">The ceiling hung low enough that a full swing would clip the stone, <mark>and the</mark> older children ducked out of habit. They trained by lantern light, <mark>three or four flames throwing</mark> long shadows across the chalk lines and the <mark>rough</mark> walls.</template>
+                                        <template data-rewrite-text="deepen" data-label="Deepen Description">The ceiling hung low enough that a full swing would clip the stone, <mark>as the pale nicks overhead could show,</mark> close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets <mark>and smelling of hot tallow</mark>, throwing long wavering shadows across the chalk lines and the rough-hewn walls<mark>, so that every child fought beside a giant</mark>.</template>
+                                        <template data-rewrite-text="foreshadow" data-label="Add Foreshadowing">The ceiling hung low enough that a full swing would clip the stone, close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets, throwing long wavering shadows across the chalk lines and the rough-hewn walls. <mark>Some nights there seemed to be one more shadow than there were children.</mark></template>
                                     </div>
 
                                     <!-- Revise an essay: the same rewrite menu on a page in a second project. Only
@@ -575,8 +554,8 @@
                                         role="tabpanel"
                                         aria-labelledby="eh-tab-record"
                                         data-view="record"
-                                        data-chapter="The Ledger"
-                                        data-project="The Winter Ledger"
+                                        data-chapter="The Crucible"
+                                        data-project="Children of the Tunnels"
                                         data-state="resting"
                                         data-status-resting="A private count of the words you typed and the words that came from Feldar."
                                         data-status-some="{words} of Feldar's words here are from this visit, counted because you accepted or applied them."
@@ -585,7 +564,7 @@
                                         <div class="app-record" data-record data-typed="7645" data-feldar="610" data-pasted="120">
                                             <button type="button" class="app-iconbutton app-record-back" data-record-back aria-label="Back to the editor"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#back" /></svg></button>
                                             <div class="app-record-column">
-                                                <p class="app-record-book">The Winter Ledger</p>
+                                                <p class="app-record-book">Children of the Tunnels</p>
                                                 <p class="app-record-headline">
                                                     <span><span data-total>8,375</span> words entered.</span>
                                                     <span><span data-share="typed">92%</span> by hand, <span data-share="feldar">7%</span> Feldar, <span data-share="pasted">1%</span> pasted.</span>
@@ -661,23 +640,23 @@
                                                         <div class="app-record-day">
                                                             <p class="app-record-day-head"><span class="app-record-day-date">Oct 22, 2026</span><span class="app-record-day-sum">800 typed · 80 Feldar</span><span class="app-record-day-time">1h 12m active</span></p>
                                                             <ol class="app-record-receipts">
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Caret assist</span><span class="app-record-detail">+46 words · Page 3: Pryce's Gate</span><span class="app-record-when">4:12 PM<span>›</span></span></li>
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Rewrite</span><span class="app-record-detail">+34 words · 28 replaced · Page 2: The Ledger</span><span class="app-record-when">2:31 PM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Caret assist</span><span class="app-record-detail">+46 words · Page 2: Three Knocks</span><span class="app-record-when">4:12 PM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Rewrite</span><span class="app-record-detail">+34 words · 28 replaced · Page 1: The Crucible</span><span class="app-record-when">2:31 PM<span>›</span></span></li>
                                                             </ol>
                                                         </div>
                                                         <div class="app-record-day">
                                                             <p class="app-record-day-head"><span class="app-record-day-date">Oct 21, 2026</span><span class="app-record-day-sum">625 typed · 110 Feldar · 50 pasted</span><span class="app-record-day-time">1h 28m active</span></p>
                                                             <ol class="app-record-receipts">
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Rewrite</span><span class="app-record-detail">+38 words · 31 replaced · Page 2: The Ledger</span><span class="app-record-when">5:47 PM<span>›</span></span></li>
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Caret assist</span><span class="app-record-detail">+42 words · Page 3: Pryce's Gate</span><span class="app-record-when">3:10 PM<span>›</span></span></li>
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Chat</span><span class="app-record-detail">+30 words · Page 3: Pryce's Gate</span><span class="app-record-when">11:05 AM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Rewrite</span><span class="app-record-detail">+38 words · 31 replaced · Page 1: The Crucible</span><span class="app-record-when">5:47 PM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Caret assist</span><span class="app-record-detail">+42 words · Page 2: Three Knocks</span><span class="app-record-when">3:10 PM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Chat</span><span class="app-record-detail">+30 words · Page 2: Three Knocks</span><span class="app-record-when">11:05 AM<span>›</span></span></li>
                                                             </ol>
                                                         </div>
                                                         <div class="app-record-day">
                                                             <p class="app-record-day-head"><span class="app-record-day-date">Oct 20, 2026</span><span class="app-record-day-sum">590 typed · 90 Feldar · 30 pasted</span><span class="app-record-day-time">1h 5m active</span></p>
                                                             <ol class="app-record-receipts">
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Checks</span><span class="app-record-detail">+12 words · 14 replaced · Page 2: The Ledger</span><span class="app-record-when">6:20 PM<span>›</span></span></li>
-                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Caret assist</span><span class="app-record-detail">+48 words · Page 3: Pryce's Gate</span><span class="app-record-when">4:02 PM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Checks</span><span class="app-record-detail">+12 words · 14 replaced · Page 1: The Crucible</span><span class="app-record-when">6:20 PM<span>›</span></span></li>
+                                                                <li class="app-record-receipt"><i></i><span class="app-record-feature">Caret assist</span><span class="app-record-detail">+48 words · Page 2: Three Knocks</span><span class="app-record-when">4:02 PM<span>›</span></span></li>
                                                             </ol>
                                                         </div>
                                                         <div class="app-record-log-foot">
@@ -752,22 +731,22 @@
                                             <li class="app-scene">
                                                 <span class="app-scene-number">1</span>
                                                 <div>
-                                                    <p class="app-scene-name">Daniel will not say</p>
-                                                    <p class="app-scene-text">In the cider house Daniel will not tell Nell who M.P. is. He says she should ask his mother, then goes out to light the smudge pots before she can answer.</p>
+                                                    <p class="app-scene-name">Beyond the Gate</p>
+                                                    <p class="app-scene-text">Maren shuts the lantern to a sliver and orders the children to retreat from the iron gate. The mimicking voice repeats her lesson from the dark, each repetition more accurate. Sora keeps her ear to the bars and reports that the footsteps are no longer approaching. They are pacing the gate's length, as if testing it.</p>
                                                 </div>
                                             </li>
                                             <li class="app-scene">
                                                 <span class="app-scene-number">2</span>
                                                 <div>
-                                                    <p class="app-scene-name">Fires in the low rows</p>
-                                                    <p class="app-scene-text">They work through the night lighting fires between the Foxwhelps. In the smoke and the cold he starts to tell her about the winter of 1932, and stops.</p>
+                                                    <p class="app-scene-name">What the Mountain Learned</p>
+                                                    <p class="app-scene-text">Edrin, propped against the wall, whispers what he withheld earlier: his team's voices came back to them from the cut beyond Marker Nine, calling them by name, before the marks appeared on the walls. Maren listens, hand on her knife, and realizes the thing has been listening to the settlement for far longer than six days.</p>
                                                 </div>
                                             </li>
                                             <li class="app-scene">
                                                 <span class="app-scene-number">3</span>
                                                 <div>
-                                                    <p class="app-scene-name">Agnes at the gate</p>
-                                                    <p class="app-scene-text">At first light Nell walks down to Pryce's Gate. Agnes is already there in her good coat, as if she has been expecting this visit for thirty years.</p>
+                                                    <p class="app-scene-name">Counting Breaths</p>
+                                                    <p class="app-scene-text">As they prepare to move, Sora notices that the voice beyond the gate has gone silent and that a child's whimper is being echoed faintly, a half-second late, from the dark. Maren counts the children again and gets eleven. The echo, however, keeps counting twelve.</p>
                                                 </div>
                                             </li>
                                         </ol>
@@ -797,49 +776,49 @@
                                             <line class="app-board-line app-board-line--held" x1="631" y1="131" x2="631" y2="326" />
                                             <line class="app-board-line app-board-line--held" x1="211" y1="326" x2="631" y2="326" />
                                             <line class="app-board-line app-board-line--held" x1="631" y1="326" x2="631" y2="521" />
-                                            <text class="app-board-label" x="421" y="222.5">Her father</text>
-                                            <text class="app-board-label" x="631" y="222.5">Comes home</text>
-                                            <text class="app-board-label" x="421" y="320">Keeps it</text>
-                                            <text class="app-board-label" x="631" y="417.5">Asks him</text>
+                                            <text class="app-board-label" x="421" y="222.5">Holds him up</text>
+                                            <text class="app-board-label" x="631" y="222.5">Teaches in</text>
+                                            <text class="app-board-label" x="421" y="320">Her rule</text>
+                                            <text class="app-board-label" x="631" y="417.5">Trains him</text>
                                         </svg>
                                         <div class="app-card" style="left: 71px; top: 56px">
-                                            <p class="app-card-title">Tom Ashby</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Her father. Forty years on the same eleven acres. Paid every bill on the first of the month and never once explained himself.</p></div>
+                                            <p class="app-card-title">Edrin Vale</p>
+                                            <div class="app-card-surface"><p class="app-card-body">Western survey team. Left six days ago with four others and food for twelve. Came back alone, asking for the lights to be put out.</p></div>
                                         </div>
                                         <div class="app-card" style="left: 491px; top: 56px">
-                                            <p class="app-card-title">Ashby's Orchard</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Eleven acres above the Lugg meadows. Kingston Blacks and Foxwhelps, half of them past bearing. The frost settles first in the low rows.</p></div>
+                                            <p class="app-card-title">The Crucible</p>
+                                            <div class="app-card-surface"><p class="app-card-body">A wide chamber cut from the mountain. Chalk lines on the walls, a few lanterns burning, and a dark passage to the west.</p></div>
                                         </div>
                                         <div class="app-card app-card--item" style="left: 911px; top: 56px">
-                                            <p class="app-card-title">Wassail night</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Twelfth Night in the old trees. Cider poured on the roots, toast left in the branches, the orchard shouted awake for the year.</p></div>
+                                            <p class="app-card-title">Three knocks</p>
+                                            <div class="app-card-surface"><p class="app-card-body">The settlement's return signal. The answer is two knocks, then one. It came from the western passage, and Maren gave no answer.</p></div>
                                         </div>
                                         <div class="app-card app-card--item" style="left: 71px; top: 251px">
-                                            <p class="app-card-title">The Ledger</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Green cloth, black at the corners. Thirty years of rates, wages and sulphur, and on the first of every month: M.P., two pounds.</p></div>
+                                            <p class="app-card-title">The carrier goes second</p>
+                                            <div class="app-card-surface"><p class="app-card-body">The one in front goes by sound, smell and memory. If they are taken, the one behind still has the light.</p></div>
                                         </div>
                                         <div class="app-card is-selected" style="left: 491px; top: 251px">
-                                            <p class="app-card-title">Nell Ashby</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Thirty-one. Teaches in Bristol. Came home for the funeral and stayed for the frost. Carries her father's ledger in her coat and reads it like a letter.</p></div>
+                                            <p class="app-card-title">Maren</p>
+                                            <div class="app-card-surface"><p class="app-card-body">Nineteen. Teaches eleven children to survive the tunnels. Her collarbone healed badly, and she lets them see what the tunnels cost.</p></div>
                                         </div>
                                         <div class="app-card" style="left: 911px; top: 251px">
-                                            <p class="app-card-title">Agnes Pryce</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Daniel's mother, behind the gate at the end of the lane. Sent a cake on the day of the funeral, and no card.</p></div>
+                                            <p class="app-card-title">Sora</p>
+                                            <div class="app-card-surface"><p class="app-card-body">Thirteen, and small enough for any passage. Leads the line, and hears the second sound before anyone else does.</p></div>
                                         </div>
                                         <div class="app-card app-card--plot" style="left: 71px; top: 446px">
-                                            <p class="app-card-title">Payments to M.P.</p>
+                                            <p class="app-card-title">The lesson comes back</p>
                                             <div class="app-card-surface">
-                                                <p class="app-card-body">Two pounds a month since 1932, through the flood and the year her mother died. Paid to whom?</p>
+                                                <p class="app-card-body">Beyond the gate, her own voice repeats the rule. The second time, it sounds almost right.</p>
                                                 <p class="app-card-foot"><span class="app-card-act"><svg class="app-icon app-icon--12"><use href="app-icons.svg#plot-act" /></svg>Act</span></p>
                                             </div>
                                         </div>
                                         <div class="app-card" style="left: 491px; top: 446px">
-                                            <p class="app-card-title">Daniel Pryce</p>
-                                            <div class="app-card-surface"><p class="app-card-body">Has worked the orchard since the war. Makes the cider, mends the ladders, looks at the ground when Nell asks a straight question.</p></div>
+                                            <p class="app-card-title">Cael</p>
+                                            <div class="app-card-surface"><p class="app-card-body">Twelve, and the tallest in the class. Carries the light one pace behind Sora. Maren has a role in mind for him, and has not told him.</p></div>
                                         </div>
                                         <div class="app-card" style="left: 911px; top: 446px">
-                                            <p class="app-card-title">Hale and Sons, Leominster</p>
-                                            <div class="app-card-surface"><p class="app-card-body">The bank. Mr Hale has written twice since the funeral, both times about the overdraft, both times with sympathy.</p></div>
+                                            <p class="app-card-title">Beyond Marker Nine</p>
+                                            <div class="app-card-surface"><p class="app-card-body">A cut that is not on the old maps, and too straight to be natural. Edrin's team went in. There were fresh marks on the walls.</p></div>
                                         </div>
                                     </div>
                                 </div>
@@ -924,9 +903,9 @@
                             <div class="sc-shot" id="write-continue-shot">
                                 <div class="app-piece app-piece--page">
                                     <div class="app-prose">
-                                        <p>She took out the ledger and opened it on the press between them, at the column of two pounds, and waited.</p>
+                                        <p>Edrin caught her wrist. His grip was weak but urgent. “It learned that on the second night.”</p>
                                         <div>
-                                            <p class="eh-suggestion">He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.</p>
+                                            <p class="eh-suggestion">The knocks came again. Three, evenly spaced. Maren pulled free and snuffed the lantern between damp fingers. Across the Crucible, the remaining flames burned on, small and exposed.</p>
                                             <div class="app-menu">
                                                 <div class="app-menu-rows">
                                                     <span class="app-menu-item"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#check" /></svg>Accept</span>
@@ -942,14 +921,14 @@
                             <div class="sc-shot" id="write-rewrites-shot" hidden>
                                 <div class="app-piece app-piece--page" data-state="rewritten">
                                     <div class="app-prose">
-                                        <p><span class="app-range">She sat with the book open on her knees while the kitchen clock went on with its business. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows, and the old trees stood in it with their arms raised, as if someone had asked them a question.</span></p>
+                                        <p><span class="app-range">The ceiling hung low enough that a full swing would clip the stone, close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets, throwing long wavering shadows across the chalk lines and the rough-hewn walls.</span></p>
                                         <div class="app-rewrite">
                                             <p class="app-rewrite-bar">
                                                 <span>Deepen Description</span>
                                                 <svg class="app-icon app-icon--12" aria-hidden="true"><use href="app-icons.svg#minus" /></svg>
                                             </p>
                                             <div class="app-rewrite-body">
-                                                <p class="app-rewrite-text">She sat with the book open on her knees while the kitchen clock went on with its business, <mark>loud in the way clocks are only loud in an empty house</mark>. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows <mark>and stiffening the last windfalls where they lay</mark>, and the old trees stood in it with their arms raised, <mark>black against a sky the colour of pewter</mark>, as if someone had asked them a question.</p>
+                                                <p class="app-rewrite-text">The ceiling hung low enough that a full swing would clip the stone, <mark>as the pale nicks overhead could show,</mark> close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets <mark>and smelling of hot tallow</mark>, throwing long wavering shadows across the chalk lines and the rough-hewn walls<mark>, so that every child fought beside a giant</mark>.</p>
                                                 <div class="app-rewrite-foot">
                                                     <span class="app-rewrite-refine">Refine</span>
                                                     <span class="app-rewrite-tool"><svg class="app-icon" aria-hidden="true"><use href="app-icons.svg#again" /></svg></span>
@@ -965,7 +944,7 @@
                             <div class="sc-shot" id="write-instruct-shot" hidden>
                                 <div class="app-piece app-piece--page app-piece--instruct">
                                     <div class="app-prose">
-                                        <p>She sat with the book open on her knees while the kitchen clock went on with its business. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows, and the old trees stood in it with their arms raised, as if someone had asked them a question.</p>
+                                        <p>The ceiling hung low enough that a full swing would clip the stone, close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets, throwing long wavering shadows across the chalk lines and the rough-hewn walls.</p>
                                         <div class="app-select">
                                             <div class="app-composer">
                                                 <div class="app-composer-body">
@@ -973,14 +952,14 @@
                                                     <span class="app-composer-send"><svg class="app-icon"><use href="app-icons.svg#arrow-up" /></svg></span>
                                                 </div>
                                                 <div class="app-composer-suggestions">
-                                                    <span class="app-composer-chip">Vary the repeated “pounds”</span>
+                                                    <span class="app-composer-chip">Show more of the room</span>
                                                     <span class="app-composer-chip">Add depth and sensory detail</span>
                                                     <span class="app-composer-chip">Make meaning clearer</span>
                                                 </div>
                                             </div>
-                                            <p><span class="app-range app-range--held">Two pounds was what he paid the pickers for a week. Two pounds was the coat she had wanted at fourteen and not been given, because, he said, there was no money for coats that year.</span></p>
+                                            <p><span class="app-range app-range--held">She walked the line of eleven children with her arms at her back, boots scraping softly against stone dust. At each one she paused to correct a stance or reposition a guard, two fingers pressed light against an elbow or a hip.</span></p>
                                         </div>
-                                        <p>"Who were you paying?" she said to the page, and was ashamed of how loud it sounded in the empty house.</p>
+                                        <p>"Narrow passage, two of you," she said, her voice flat and carrying in the stone hush.</p>
                                     </div>
                                 </div>
                             </div>
@@ -993,15 +972,15 @@
                                                 <p class="app-settings-title">Project</p>
                                                 <p class="app-settings-help">Choose the project whose writing voice you want to shape.</p>
                                             </div>
-                                            <span class="app-select-trigger">The Winter Ledger<svg class="app-icon app-icon--12"><use href="app-icons.svg#chevron-down" /></svg></span>
+                                            <span class="app-select-trigger">Children of the Tunnels<svg class="app-icon app-icon--12"><use href="app-icons.svg#chevron-down" /></svg></span>
                                         </div>
                                         <div class="app-settings-block app-settings-block--divided">
                                             <div class="app-settings-copy">
                                                 <p class="app-settings-title">Project voice</p>
                                                 <p class="app-settings-help">Optional. Describe this project’s voice in a few words, for example “concise and direct”. Caret and Page Draft follow it in this project, after your own instructions.</p>
                                             </div>
-                                            <p class="app-textarea">Close third person, past tense, British English. Plain words and long sentences that turn at the end. Let the weather and the objects carry the feeling.</p>
-                                            <p class="app-settings-count">152 of 500 characters</p>
+                                            <p class="app-textarea">Close third person, past tense. Short sentences, and plain words for frightening things. Let sound and lantern light tell the reader what is near.</p>
+                                            <p class="app-settings-count">146 of 500 characters</p>
                                             <span class="app-settings-actions"><span class="app-settings-button">Save voice</span></span>
                                         </div>
                                         <div class="app-settings-block">
@@ -1037,9 +1016,9 @@
                             <div class="sc-plate" aria-hidden="true" data-nosnippet>
                                 <div class="app-piece app-piece--page app-piece--checks">
                                     <div class="app-prose">
-                                        <p>His hand had not changed in thirty years. <span class="app-issue app-issue--craft">The same upright figures, the same small flourish on every four, the same habit</span> of pressing so hard at the foot of a column that the total stood up from the paper like braille. Feed for the ewes. Two new ladders. Sixpence for the boy who came about the wasps.</p>
-                                        <p>Nell turned back a year, then ten. The orchard had been losing money since before she left for Bristol, a little each season, the way a tree loses ground to canker: nothing you could point to, and then a limb on the grass one morning.</p>
-                                        <p>But it was the other column that held her. On the first of every month, beneath the rates and the wages and the price of sulphur, he had written the same two letters and the same sum. <span class="app-issue app-issue--clarity">M.P</span>. Two pounds. It ran back through the bad winters and the good ones, through the year of the flood and the year her mother died, as steady as a pulse.</p>
+                                        <p>Maren raised one fist, the signal for silence, and the room <span class="app-issue app-issue--craft">went still in the way children go still</span> when the danger is adult-shaped and real, breath held, eyes fixed on her hand.</p>
+                                        <p>The lantern flames shivered with a draft from deep in the rock, throwing quick shudders of shadow across the walls. The sound did not repeat. It might have been a shift in the stone, a pocket of warm air disturbing loose rock, a trick of acoustics in a place honeycombed with routes they hadn't all mapped.</p>
+                                        <p>Maren believed none of <span class="app-issue app-issue--clarity">these things</span>. She had been in the tunnels long enough to know the difference between the mountain settling and something deliberate going quiet.</p>
                                     </div>
                                     <span class="app-checks-tool"><span class="app-checks-button"><svg class="app-icon"><use href="app-icons.svg#checks" /></svg></span></span>
                                     <div class="app-checks-panel">
@@ -1087,7 +1066,7 @@
                                                 </svg>
                                                 Critic
                                             </p>
-                                            <p class="app-chat-text">The ledger is a strong engine: two letters and a sum carry more suspense than a locked door. My concern is the middle. The canker and the coat make the same point about money, and the coat is better because it is hers. Cut the canker. The last line works because the answer is in Daniel's posture, not in his mouth.</p>
+                                            <p class="app-chat-text">The drill is a strong engine: a rule taught to children carries more threat than any noise in the passage. My concern is the list of harmless causes. Three guesses in a row let the fear out of the room. Keep one. The last line works because Maren gives an order and not an explanation.</p>
                                             <span class="app-chat-actions">
                                                 <span class="app-chat-action"><svg class="app-icon"><use href="app-icons.svg#copy" /></svg></span>
                                                 <span class="app-chat-action"><svg class="app-icon"><use href="app-icons.svg#read-aloud" /></svg></span>
@@ -1110,7 +1089,7 @@
                                                 </svg>
                                                 Poet
                                             </p>
-                                            <p class="app-chat-text">The old trees with their arms raised, as if someone had asked them a question, is the image this chapter will be remembered by. "The same" three times is a chant. Keep it if you want the ledger to sound like a prayer.</p>
+                                            <p class="app-chat-text">Something deliberate going quiet is the phrase this page will be remembered by. “Still” comes twice in one sentence, like a held breath. Keep both if you want the reader to stop breathing too.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1170,7 +1149,7 @@
                             <div class="sc-shot" id="keep-record-shot">
                                 <div class="app-piece app-piece--record">
                                     <div class="app-record-column">
-                                        <p class="app-record-book">The Winter Ledger</p>
+                                        <p class="app-record-book">Children of the Tunnels</p>
                                         <p class="app-record-headline">
                                             <span>8,375 words entered.</span>
                                             <span>92% by hand, 7% Feldar, 1% pasted.</span>
@@ -1199,18 +1178,18 @@
                                     <p class="app-library-greeting">Good evening, Ruth</p>
                                     <p class="app-library-heading">Pinned</p>
                                     <div class="app-library-pinned">
-                                        <div class="app-pinned app-palette--terracotta" data-project="The Winter Ledger">
-                                            <span class="app-cover app-cover--standard app-palette--terracotta">
-                                                <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Literary fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
+                                        <div class="app-pinned app-palette--slate-blue" data-project="Children of the Tunnels">
+                                            <span class="app-cover app-cover--standard app-palette--slate-blue">
+                                                <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>
                                             <span class="app-pinned-copy">
-                                                <span class="app-pinned-title">The Winter Ledger</span>
-                                                <span class="app-pinned-preview">The ledger was in the bottom drawer of the bureau, under a seed catalogue from 1958 and a tin of the mints her father had sucked for his chest.</span>
+                                                <span class="app-pinned-title">Children of the Tunnels</span>
+                                                <span class="app-pinned-preview">The elders called it the Crucible: a wide chamber carved from the mountain's belly during the first years, when the adults still had the numbers and the will to swing pickaxes.</span>
                                                 <span class="app-pinned-time">1h ago</span>
                                             </span>
                                         </div>
-                                        <div class="app-pinned app-palette--slate-blue">
-                                            <span class="app-cover app-cover--standard app-palette--slate-blue">
+                                        <div class="app-pinned app-palette--terracotta">
+                                            <span class="app-cover app-cover--standard app-palette--terracotta">
                                                 <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Literary fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>
                                             <span class="app-pinned-copy">
@@ -1222,14 +1201,14 @@
                                     </div>
                                     <p class="app-library-heading app-library-heading--next">Continue writing</p>
                                     <div class="app-library-continue">
-                                        <div class="app-continue" data-project="The Winter Ledger">
-                                            <span class="app-cover app-cover--compact app-palette--terracotta">
-                                                <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Literary fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
+                                        <div class="app-continue" data-project="Children of the Tunnels">
+                                            <span class="app-cover app-cover--compact app-palette--slate-blue">
+                                                <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>
-                                            <span class="app-continue-copy"><span class="app-continue-title">The Winter Ledger</span><span class="app-continue-time">1h ago</span></span>
+                                            <span class="app-continue-copy"><span class="app-continue-title">Children of the Tunnels</span><span class="app-continue-time">1h ago</span></span>
                                         </div>
                                         <div class="app-continue">
-                                            <span class="app-cover app-cover--compact app-palette--slate-blue">
+                                            <span class="app-cover app-cover--compact app-palette--terracotta">
                                                 <span class="app-cover-art"><img class="app-cover-card" src="cover-card.svg" alt="" width="45" height="45" /><span class="app-cover-genre">Literary fiction</span><img class="app-cover-spine" src="cover-spine.png" alt="" width="9" height="178" /></span>
                                             </span>
                                             <span class="app-continue-copy"><span class="app-continue-title">Low Water</span><span class="app-continue-time">2d ago</span></span>
@@ -1269,7 +1248,7 @@
                                         <ul class="app-files">
                                             <li class="app-file">
                                                 <svg class="app-icon app-icon--16"><use href="app-icons.svg#file" /></svg>
-                                                <span class="app-file-name">the-winter-ledger-draft.docx</span>
+                                                <span class="app-file-name">children-of-the-tunnels.docx</span>
                                                 <span class="app-file-state"><svg class="app-icon"><use href="app-icons.svg#check" /></svg></span>
                                             </li>
                                         </ul>

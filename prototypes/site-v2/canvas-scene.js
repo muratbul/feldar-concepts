@@ -1,23 +1,21 @@
-// The Canvas the plane shows: the production capture of a story's Canvas board, with the
-// box for describing a change to a card taken out, so the board's cards and the lines that
-// join them are all the plane carries. The box is covered with empty board copied from its
-// left, moved by a whole number of the board's dots so the dots line up.
+// The Canvas the plane shows: the app's Canvas with the board of Children of the Tunnels, the
+// example story every new workspace starts with. The picture is a production capture with
+// the story's cards and links drawn over it from the board in prototypes/editor-hero, and
+// without the box for describing a change to a card, so the cards and the lines that join
+// them are all the plane carries.
 //
 // The board's seven links draw themselves, one after another, as if the writer were joining
-// the cards: first the four from Nell Ashby, the card the story turns on, then the three
+// the cards: first the four from Maren, the card the story turns on, then the three
 // between the others. Each link's line and label are covered with empty board copied from
 // a whole number of dots away; draw() lays each line back from one card to the other, a dot
 // leading it as a link being made does, and then lets its label in.
-const CAPTURE = new URL("../../assets/product/canvas-board-2000.webp", import.meta.url).href;
+const CAPTURE = new URL("../../assets/product/canvas-tunnels-2000.webp", import.meta.url).href;
 
 // In the 2,000px capture the board's dots are 43.75px apart, so four of them make 175px, a
 // whole number of pixels to move a copy by.
 const DOTS = 175;
-// The change box and its shadow, and the empty board to its left that covers it.
-const BOX = { x: 615, y: 965, width: 840, height: 268 };
-const EMPTY_FROM = 90;
 
-const BLUE = "rgb(61 96 173)";
+const BLUE = "rgb(52 101 201)";
 const GREY = "rgb(185 185 185)";
 
 // Each link as measured in the capture: where its line leaves one card and meets the other,
@@ -25,13 +23,13 @@ const GREY = "rgb(185 185 185)";
 // few pixels round them), and how far away, in dots,
 // the empty board that covers it lies. Times are seconds after the screen arrives.
 const LINKS = [
-    { name: "Comes home", from: [985.5, 387], to: [985.5, 322], side: 6, label: [923, 330, 125, 21], shift: [-1, 0], colour: BLUE, start: 0.6 },
-    { name: "Her father", from: [764, 406], to: [547, 306], side: 7, label: [609, 330, 97, 21], shift: [0, -1], colour: BLUE, start: 1.05 },
-    { name: "Keeps it", from: [763, 509.5], to: [548, 509.5], side: 7, label: [619, 482, 79, 22], shift: [0, 1], colour: BLUE, start: 1.5 },
-    { name: "Asks him", from: [985.5, 630], to: [985.5, 695], side: 6, label: [941, 634, 88, 21], shift: [-3, 0], colour: BLUE, start: 1.95 },
-    { name: "Ashby's Orchard to Wassail night", from: [1204, 204], to: [1425, 204], side: 6, shift: [-1, 3], colour: GREY, start: 2.55 },
-    { name: "The ledger to Payments to M.P.", from: [329.5, 627], to: [329.5, 697], side: 6, shift: [-1, 0], colour: GREY, start: 2.9 },
-    { name: "Daniel Pryce to Agnes Pryce", from: [1205, 712], to: [1424, 611], side: 9, shift: [0, 1], colour: GREY, start: 3.25 },
+    { name: "Teaches in", from: [985.5, 387], to: [985.5, 322], side: 6, label: [934, 330, 104, 22], shift: [-1, 0], colour: BLUE, start: 0.6 },
+    { name: "Holds him up", from: [764, 406], to: [547, 306], side: 7, label: [595, 330, 126, 22], shift: [0, -1], colour: BLUE, start: 1.05 },
+    { name: "Her rule", from: [763, 509.5], to: [548, 509.5], side: 7, label: [618, 482, 79, 22], shift: [0, 1], colour: BLUE, start: 1.5 },
+    { name: "Trains him", from: [985.5, 630], to: [985.5, 695], side: 6, label: [936, 634, 100, 22], shift: [-3, 0], colour: BLUE, start: 1.95 },
+    { name: "The Crucible to Three knocks", from: [1204, 204], to: [1425, 204], side: 6, shift: [0, 5], colour: GREY, start: 2.55 },
+    { name: "The carrier goes second to The lesson comes back", from: [329.5, 627], to: [329.5, 697], side: 6, shift: [-1, 0], colour: GREY, start: 2.9 },
+    { name: "Cael to Sora", from: [1205, 712], to: [1424, 611], side: 9, shift: [0, 1], colour: GREY, start: 3.25 },
 ];
 const DRAWING = 0.9;
 const LABEL_IN = 0.35;
@@ -80,16 +78,6 @@ export async function createCanvasScene() {
     canvas.height = picture.naturalHeight;
     const context = canvas.getContext("2d");
     context.drawImage(picture, 0, 0);
-
-    // Each copy is the widest run of empty board that is a whole number of dots and still
-    // starts right of the sidebar, moved right by a whole number of dots.
-    for (let x = BOX.x; x < BOX.x + BOX.width;) {
-        const shift = Math.ceil((x - EMPTY_FROM) / DOTS) * DOTS;
-        const from = x - shift;
-        const width = Math.min(BOX.x + BOX.width - x, BOX.x - from);
-        context.drawImage(canvas, from, BOX.y, width, BOX.height, x, BOX.y, width, BOX.height);
-        x += width;
-    }
 
     // The board as captured, with every link in place, kept aside to draw links back from.
     const board = document.createElement("canvas");

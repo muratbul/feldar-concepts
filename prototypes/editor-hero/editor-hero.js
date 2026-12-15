@@ -842,7 +842,7 @@ export function fillLibrary(root, piece) {
 
 // The page each project opens on, and the states a visitor should never be left in: the ones
 // a page passes through only while it plays itself.
-const PROJECT_PARTS = { "The Winter Ledger": "rewrite", "Ten Rivers": "essay" };
+const PROJECT_PARTS = { "Children of the Tunnels": "rewrite", "Ten Rivers": "essay" };
 const HALFWAY_STATES = new Set(["reading", "writing"]);
 
 export function initEditorHero(root) {
@@ -974,7 +974,7 @@ export function initEditorHero(root) {
         showOptions(false);
         onScreen().hidden = true;
         showScreen("library");
-        status.textContent = "The Library. The Winter Ledger and Ten Rivers open from here.";
+        status.textContent = "The Library. Children of the Tunnels and Ten Rivers open from here.";
         resetButton.hidden = true;
     };
 

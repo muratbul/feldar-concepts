@@ -355,7 +355,7 @@
 
     /* Zoomed to a phone, the parts would be too small to read. The page, the record and the
        chat reflow to the plate as the app's own narrow layouts do, so they keep their size;
-       the board shows the part around Nell Ashby's card at a size a finger can move. */
+       the board shows the part around Maren's card at a size a finger can move. */
     .sv-card-try .app-piece--instruct,
     .sv-card .app-piece--record,
     .sv-card-pair {

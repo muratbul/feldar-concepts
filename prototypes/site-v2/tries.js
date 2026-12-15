@@ -7,7 +7,7 @@ const SVG = "http://www.w3.org/2000/svg";
 const TRIES = {
     plan: {
         icon: "scenes",
-        text: "An empty chapter gets five scenes to edit, and Draft Page writes a first pass from them.",
+        text: "An empty page gets three scenes to edit, and Draft Page writes a first pass from them.",
     },
     continue: {
         icon: "scribble",

@@ -1,39 +1,39 @@
 // The ground under the sample editor: a ruled manuscript page of the sample book, written
 // out by hand. The window lies on the page, so only its margins and the lines under it
-// show. The page is the chapter The Ledger and the opening of Pryce's Gate, word for word
+// show. The page is the page The Crucible, word for word
 // as the sample book has them, and the author rings a word in a margin. Under the window
-// is the paragraph of The Ledger that the app rewrote with Deepen description: Feldar's
+// is the passage of The Crucible that the app rewrote with Deepen description: Feldar's
 // three phrases arrive in blue above the line, the author strikes one out and the other
 // two settle into the ink. The hand, its size, the line spacing and the inks are custom
 // properties set on the canvas by the stylesheet.
 
 const PAGE = [
-    "The ledger was in the bottom drawer of the bureau, under a seed catalogue from 1958 and a tin of the mints her father had sucked for his chest. It was bound in green cloth gone black at the corners, and it fell open, as she had known it would, at the last page he had used.",
-    "His hand had not changed in thirty years. The same upright figures, the same small flourish on every four, the same habit of pressing so hard at the foot of a column that the total stood up from the paper like braille. Feed for the ewes. Two new ladders. Sixpence for the boy who came about the wasps.",
-    "Nell turned back a year, then ten. The orchard had been losing money since before she left for Bristol, a little each season, the way a tree loses ground to canker: nothing you could point to, and then a limb on the grass one morning.",
-    "But it was the other column that held her. On the first of every month, beneath the rates and the wages and the price of sulphur, he had written the same two letters and the same sum. M.P. Two pounds. It ran back through the bad winters and the good ones, through the year of the flood and the year her mother died, as steady as a pulse.",
-    "Two pounds was what he paid the pickers for a week. Two pounds was the coat she had wanted at fourteen and not been given, because, he said, there was no money for coats that year.",
-    '"Who were you paying?" she said to the page, and was ashamed of how loud it sounded in the empty house.',
-    "In the morning she would walk down to the cider house and ask Daniel Pryce, who had worked for her father since the war, and who would know, and who would look at the ground when he answered.",
-    "The lane was white by eight o'clock, and Nell walked down the middle of it where the cart tracks had frozen into ridges, her father's ledger buttoned inside her coat like something that might get away.",
-    "Daniel was in the cider house, as she had known he would be, rolling the empty casks into a line along the wall. He did not stop when she came in. He said it was a hard frost, and that it would be harder tonight, and that the Foxwhelps in the bottom rows would feel it first.",
-    "She took out the ledger and opened it on the press between them, at the column of two pounds, and waited.",
-    "He looked at the page for a long time without touching it. Then he wiped his hands on the sack tied round his waist, slowly, one finger at a time, as if there were a great deal of cider on them and he meant to have every drop.",
+    "The elders called it the Crucible: a wide chamber carved from the mountain's belly during the first years, when the adults still had the numbers and the will to swing pickaxes. Now it served as a gymnasium. Footwork lines ran the walls in painted chalk, faded to ghost-white where boots had scuffed through them a thousand times. There was electricity deeper in the settlement, but the Crucible sat close to the outer passages, and burning a current this far out was waste no one would sanction. The air held the cold, mineral smell of raw rock, and every breath fogged faintly in the lantern glow.",
+    "She walked the line of eleven children with her arms at her back, boots scraping softly against stone dust. At each one she paused to correct a stance or reposition a guard, two fingers pressed light against an elbow or a hip. Her first expedition had come at thirteen. Her second at fourteen, after a broken collarbone healed badly enough to leave a permanent ridge above her right shoulder, a hard pale seam visible in the lantern light. She never hid it. Sleeveless shirts in the Crucible, always, so the children could see exactly what the tunnels cost.",
+    "\"Narrow passage, two of you,\" she said, her voice flat and carrying in the stone hush. \"One behind the other. Who leads?\"",
+    "No one answered immediately. Feet shifted against chalk lines. Twelve-year-old Cael raised his hand.",
+    "\"The one with the light?\"",
+    "\"No.\" Maren stopped in front of him, close enough that he had to tilt his chin up. \"Think about that. If the carrier goes first, and something takes them, what happens to the one behind?\"",
+    "Cael's hand lowered. \"They're in the dark.\"",
+    "\"They're dead,\" Maren said, without particular drama, the word landing flat and final in the stillness. \"The carrier goes second. The one in front uses sound, smell, and what they know about the map in their head. The lantern is a tool for reading the passage, not a torch to wave at the lead.\" She moved to the chalk mark on the floor, heel grinding a faint white smear into the stone. \"Again. Pairs. Cael, you're behind Sora.\"",
+    "They took their positions, boots settling into the worn grooves at the chalk line. Sora was thirteen and had the advantage of being small: in the tunnels, compact bodies found options that larger ones missed. Cael was the tallest in the class, his shadow stretching long and thin up the wall in the lantern light. Maren had quietly been designing his role around that, though she hadn't told him yet. The children didn't know what she was building them toward. They would, when they were ready.",
+    "From somewhere deep in the western passage, something moved.",
+    "Everyone heard it. Not loud, just a low shift in the dark beyond the lantern's reach, swallowed almost as soon as it started.",
 ];
 
 // The paragraph as the author wrote it, and the three phrases the app's Deepen
 // description rewrite adds to it, each placed after the words it follows.
 const REVISED = {
-    text: "She sat with the book open on her knees while the kitchen clock went on with its business. Outside, the frost was already coming down over the Lugg meadows, silvering the grass between the rows, and the old trees stood in it with their arms raised, as if someone had asked them a question.",
+    text: "The ceiling hung low enough that a full swing would clip the stone, close enough that the older children ducked out of habit even when they didn't need to. They trained here by lantern light, three or four flames guttering in their brackets, throwing long wavering shadows across the chalk lines and the rough-hewn walls.",
     insertions: [
-        { after: "went on with its business", words: "loud in the way clocks are only loud in an empty house", kept: true },
-        { after: "silvering the grass between the rows", words: "and stiffening the last windfalls where they lay", kept: false },
-        { after: "with their arms raised,", words: "black against a sky the colour of pewter", kept: true },
+        { after: "would clip the stone,", words: "as the pale nicks overhead could show", kept: true },
+        { after: "guttering in their brackets", words: "and smelling of hot tallow", kept: false },
+        { after: "the rough-hewn walls", words: "so that every child fought beside a giant", kept: true },
     ],
 };
 
 // Words worth a ring, best first. The first one that shows in a margin is ringed.
-const RING_WORDS = ["M.P.", "braille.", "Bristol,", "canker:", "Foxwhelps", "1958", "sulphur,", "wasps."];
+const RING_WORDS = ["collarbone", "Crucible:", "pickaxes.", "Maren.", "carrier", "lantern", "chalk,", "Cael"];
 
 const EDGE = 24;
 // Less margin than this beside the window would show only the edges of letters, so the

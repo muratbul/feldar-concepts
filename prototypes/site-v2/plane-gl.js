@@ -58,7 +58,7 @@ const LIBRARY = Object.freeze({
     dark: 1,
 });
 
-// The Canvas board, pinned at Nell Ashby's card, the one the others are joined to.
+// The Canvas board, pinned at Maren's card, the one the others are joined to.
 const CANVAS = Object.freeze({
     ...LIBRARY,
     pageWidth: 2,

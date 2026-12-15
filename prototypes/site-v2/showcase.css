@@ -21,7 +21,7 @@
     --sx-frame: #0e0f0d;
     --sx-screen: #181916;
     --sx-screen-deep: #070708;
-    /* The terracotta of The Winter Ledger's cover, going down to a dark wine. */
+    /* The terracotta of the app's own book covers, going down to a dark wine. */
     --sx-wallpaper:
         radial-gradient(110% 90% at 10% 0%, #c9603f 0%, transparent 60%),
         radial-gradient(95% 85% at 96% 100%, #5b2436 0%, transparent 62%),
@@ -400,7 +400,7 @@ main {
 }
 
 /* The plane without WebGL: a frame plane-gl.js drew, already laid back and lit, covering the
-   scene. Each frame is cropped round the point plane-gl.js pins Nell Ashby's card to, 69% across
+   scene. Each frame is cropped round the point plane-gl.js pins Maren's card to, 69% across
    and a little below the middle, rising on a narrower screen as the WebGL page does. */
 .sx-plane-surface {
     position: absolute;

@@ -2355,6 +2355,13 @@ button.app-darkmenu-row:is(:hover, [data-pointed]),
         border-left: 0;
     }
 
+    /* The panel is as tall as its scenes, and its footer stays at the window's foot while
+       they scroll under it. */
+    .app-scenes-body,
+    .app-scenes-list {
+        flex: 1 0 auto;
+    }
+
     .app-scenes-list {
         overflow-y: visible;
         mask-image: none;
@@ -2362,7 +2369,8 @@ button.app-darkmenu-row:is(:hover, [data-pointed]),
     }
 
     .app-scenes-foot {
-        position: relative;
+        position: sticky;
+        bottom: 0;
         z-index: 1;
         background: var(--app-surface);
     }

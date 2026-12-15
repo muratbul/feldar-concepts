@@ -142,7 +142,7 @@
     padding-top: 0;
 }
 
-/* The Canvas board, centred on Nell Ashby's card. The board keeps the captured layout in
+/* The Canvas board, centred on Maren's card. The board keeps the captured layout in
    the app's own coordinates (a 1280 by 800 window, the board from y 44) and the piece
    shows the part of it around that card. */
 .app-piece--board {

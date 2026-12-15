@@ -46,7 +46,7 @@ const SCENES = {
             writer.stage.reset();
             writer.stage.expect("rewrite");
             writer.stage.prepare("rewrite");
-            await writer.press('.app-pinned[data-open-project="The Winter Ledger"]');
+            await writer.press('.app-pinned[data-open-project="Children of the Tunnels"]');
         },
         async work(writer) {
             await writer.rest(700);

@@ -440,6 +440,11 @@ body {
     .sv-window-cell .app {
         width: 100%;
     }
+
+    /* The Scenes panel stands under its page here, so the two scroll as one. */
+    .sv-window-cell .app-view[data-panel] {
+        overflow-y: auto;
+    }
 }
 
 /* Too narrow for the offer beside the headline, so it goes under it. */
