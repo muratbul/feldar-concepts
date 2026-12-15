@@ -127,6 +127,17 @@ main {
     padding-top: 96px;
 }
 
+/* In one column the open sections stand among cards with little room round them, so theirs
+   comes down to match; a desktop's would read as an empty band on a phone. */
+@media (max-width: 960px) {
+    .sv-sage,
+    .sv-plans,
+    .sv-questions,
+    .sv-footer {
+        padding-block: clamp(36px, 7vw, 64px);
+    }
+}
+
 /* The hero: the pitch on a narrow screen, the desktop on the rest, a screen tall. */
 .sx-hero {
     display: grid;

@@ -616,6 +616,364 @@
     background: var(--sg-border-subtle);
 }
 
+button.sg-menu-row {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Memories: the app's Settings, Sage's page, in the window in place of the manuscript. The
+   bar names it, and the page's title and words step aside (memories.js). */
+.sg-crumb-settings,
+[data-settings] .sg-crumb-page,
+[data-settings] .sv-window-count,
+[data-settings] .sg-column > :is(.sg-title, .sg-prose) {
+    display: none;
+}
+
+[data-settings] .sg-crumb-settings {
+    display: flex;
+}
+
+[data-settings] .sv-window .sg-page {
+    padding-block: 40px;
+}
+
+.sg-settings {
+    position: relative;
+    color: var(--sg-text);
+    font: 400 14px/20px var(--sg-font);
+    letter-spacing: -0.056px;
+    animation: sg-rise-in 280ms var(--sg-enter) both;
+}
+
+.sg-settings-title {
+    font: 500 20px/26px var(--sg-font);
+    letter-spacing: -0.2px;
+}
+
+/* The app's card: a setting on the left, its control on the right. */
+.sg-learn,
+.sg-timeline {
+    border: 1px solid var(--sg-border);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.sg-learn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 16px;
+    padding: 12px 16px;
+}
+
+.sg-learn-name,
+.sg-memories-title,
+.sg-memory-story {
+    font-weight: 500;
+}
+
+.sg-learn-text {
+    margin-top: 2px;
+    color: var(--sg-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0;
+}
+
+.sg-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 32px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--sg-text-disabled);
+    cursor: pointer;
+    transition: background-color 160ms var(--sg-standard);
+}
+
+.sg-switch::after {
+    content: "";
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    width: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(8 8 8 / 0.2);
+    transition: translate 160ms var(--sg-standard);
+}
+
+.sg-switch[aria-checked="true"] {
+    background: var(--sg-inverse);
+}
+
+.sg-switch[aria-checked="true"]::after {
+    translate: 12px 0;
+}
+
+.sg-memories-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+}
+
+.sg-clear {
+    position: relative;
+}
+
+.sg-clear-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 8px 0 10px;
+    border: 1px solid var(--sg-border);
+    border-radius: 8px;
+    color: var(--sg-text);
+    font: 500 12px/16px var(--sg-font);
+    cursor: pointer;
+    transition: background-color 120ms var(--sg-standard);
+}
+
+.sg-clear-button:hover {
+    background: var(--sg-hover);
+}
+
+.sg-clear-button:disabled {
+    background: none;
+    color: var(--sg-text-disabled);
+    cursor: default;
+}
+
+.sg-clear-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 3;
+    width: max-content;
+    min-width: 208px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: var(--sg-floating);
+}
+
+.sg-clear-label {
+    padding: 6px 8px;
+    color: var(--sg-text-tertiary);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.sg-timeline {
+    margin-top: 12px;
+    padding: 12px 16px;
+}
+
+.sg-timeline-empty {
+    padding-block: 10px;
+    color: var(--sg-text-secondary);
+}
+
+.sg-day + .sg-day {
+    margin-top: 8px;
+}
+
+.sg-day-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    margin-left: -8px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font: 500 13px/18px var(--sg-font);
+    cursor: pointer;
+    transition: background-color 120ms var(--sg-standard);
+}
+
+.sg-day-name:hover {
+    background: var(--sg-hover);
+}
+
+.sg-day-name[aria-expanded="false"] .sg-icon {
+    rotate: -90deg;
+}
+
+/* The time, a dot on the line that runs through the day, what Sage remembers, and the button
+   that forgets it. */
+.sg-memory {
+    display: grid;
+    grid-template-columns: 52px 8px minmax(0, 1fr) 28px;
+    column-gap: 12px;
+    overflow: hidden;
+    transition:
+        height 220ms var(--sg-standard),
+        opacity 160ms ease-out;
+}
+
+.sg-memory[data-forgotten] {
+    opacity: 0;
+}
+
+.sg-memory-time {
+    padding-top: 12px;
+    color: var(--sg-text-tertiary);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.sg-memory-rail {
+    position: relative;
+}
+
+.sg-memory-rail::before,
+.sg-memory-rail::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.sg-memory-rail::before {
+    inset-block: 0;
+    width: 1px;
+    background: var(--sg-border-subtle);
+}
+
+.sg-memory:first-child .sg-memory-rail::before {
+    top: 20px;
+}
+
+.sg-memory:last-child .sg-memory-rail::before {
+    bottom: calc(100% - 20px);
+}
+
+.sg-memory-rail::after {
+    top: 17px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sg-text-tertiary);
+}
+
+.sg-memory-body {
+    padding-block: 10px 14px;
+}
+
+.sg-memory-text {
+    margin-top: 2px;
+    color: var(--sg-text-secondary);
+}
+
+.sg-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.sg-tag {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: var(--sg-tertiary);
+    color: var(--sg-text-secondary);
+    font: 500 11px/16px var(--sg-font);
+    letter-spacing: 0;
+}
+
+.sg-tag--thread {
+    background: #e7f1fd;
+    color: #0b5cbe;
+}
+
+/* As in the app, the button shows while the pointer or the focus is in its row, and always
+   where nothing hovers. */
+.sg-forget {
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+.sg-forget:hover {
+    background: var(--sg-hover);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .sg-memory:not(:hover, :focus-within) .sg-forget {
+        opacity: 0;
+    }
+}
+
+.sg-memories-notice {
+    min-height: 18px;
+    margin-top: 8px;
+    color: var(--sg-text-secondary);
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0;
+}
+
+.sg-dialog-ground {
+    position: absolute;
+    inset: -16px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.72);
+}
+
+.sg-dialog {
+    width: min(360px, 100% - 32px);
+    padding: 20px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: var(--sg-floating), 0 24px 60px -20px rgb(8 8 8 / 0.3);
+    animation: sg-enter 160ms var(--sg-enter) both;
+}
+
+.sg-dialog-title {
+    font: 500 16px/22px var(--sg-font);
+}
+
+.sg-dialog-text {
+    margin-top: 6px;
+    color: var(--sg-text-secondary);
+}
+
+.sg-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.sg-dialog-button {
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--sg-border);
+    border-radius: 8px;
+    font: 500 13px/18px var(--sg-font);
+    cursor: pointer;
+}
+
+.sg-dialog-button--clear {
+    border-color: transparent;
+    background: #c9342b;
+    color: #ffffff;
+}
+
+:is(.sg-settings, .sg-clear-menu, .sg-timeline, .sg-dialog-ground)[hidden] {
+    display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .sg-margin-mark[data-unseen]::after {
         animation: none;
@@ -628,6 +986,8 @@
     .sg-shimmer,
     .sg-margin-mark,
     .sg-notice-actions,
+    .sg-settings,
+    .sg-dialog,
     .sg-about.is-fixed,
     .sg-caret {
         animation: none;
@@ -657,6 +1017,53 @@
 
     .sg-card {
         top: calc(var(--sg-mark-top, 0px) + 36px);
+    }
+
+    /* Settings has no margin mark to keep room for. */
+    [data-settings] .sv-window .sg-page {
+        padding: 24px 16px;
+    }
+
+    .sg-learn {
+        gap: 16px;
+    }
+
+    .sg-timeline {
+        padding-inline: 12px;
+    }
+
+    .sg-memory {
+        grid-template-columns: 8px minmax(0, 1fr) 28px;
+    }
+
+    .sg-memory-time {
+        grid-column: 2;
+        padding-top: 10px;
+        text-align: left;
+    }
+
+    .sg-memory-rail {
+        grid-area: 1 / 1 / span 2;
+    }
+
+    .sg-memory-rail::after {
+        top: 15px;
+    }
+
+    .sg-memory-body {
+        grid-area: 2 / 2 / auto / span 2;
+        padding-top: 0;
+    }
+
+    .sg-forget {
+        grid-area: 1 / 3;
+        margin-block: 4px -8px;
+    }
+
+    /* The list is longer than the screen here, so the dialog opens just under the button that asked. */
+    .sg-dialog-ground {
+        place-items: start center;
+        padding-top: 264px;
     }
 
     /* The field narrows to the column rather than run past the page's edge. */

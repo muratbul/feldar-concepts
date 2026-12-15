@@ -1,6 +1,7 @@
 // Sage on a page of Children of the Tunnels, Feldar's example story. Each moment is prepared
 // in the markup; this script moves it along the way the app does
-// (docs/seo/app-ui/production-sage-spec.md). Nothing is sent.
+// (docs/seo/app-ui/production-sage-spec.md). Nothing is sent. Memories has a file of its own.
+import { initMemories } from "./memories.js";
 
 // 2.7: a saying is spoken a word at a time, the first after 160ms, then every 90ms.
 const SAY_FIRST_MS = 160;
@@ -51,7 +52,8 @@ const STATUS = {
         quiet: "Sage will not mention this again.",
     },
     memories: {
-        menu: "Sage's menu is open. Memories opens what Sage remembers, in Settings.",
+        menu: "Sage’s menu opens, and Memories shows what Sage remembers.",
+        open: "What Sage remembers about the story, by day. Forget one, or stop Sage learning.",
     },
 };
 
@@ -374,7 +376,7 @@ export function initSage(root) {
 
     const showState = () => {
         const view = views.get(mode);
-        statusLine.textContent = STATUS[mode][view.dataset.state ?? "menu"];
+        statusLine.textContent = STATUS[mode][view.dataset.state];
         resetButton.hidden = view.dataset.state === firstStates.get(mode);
     };
 
@@ -384,6 +386,7 @@ export function initSage(root) {
     };
 
     const ask = initAsk(views.get("ask"), stateSetter(views.get("ask")));
+    const memories = initMemories(views.get("memories"), stage, stateSetter(views.get("memories")));
     const follow = initFollow(views.get("follow"), column, stateSetter(views.get("follow")));
     const resets = {
         ask: () => {
@@ -391,7 +394,7 @@ export function initSage(root) {
             ask.typeQuestion();
         },
         follow: follow.reset,
-        memories: () => {},
+        memories: memories.reset,
     };
 
     const select = (tab) => {
@@ -404,7 +407,9 @@ export function initSage(root) {
         }
         for (const [name, view] of views) view.hidden = name !== mode;
         if (leaving === "follow" && mode !== "follow") follow.leave();
+        if (leaving === "memories" && mode !== "memories") memories.leave();
         if (mode === "follow") follow.enter();
+        if (mode === "memories" && leaving !== "memories") memories.enter();
         if (mode === "ask") ask.typeQuestion();
         showState();
     };
