@@ -21,9 +21,11 @@ const CAPTURE_ASPECT = 1.6;
 const VIEW_DEPTH = 20;
 // The page is sized to the screen's height on a wide screen. On a narrower one it shrinks
 // with the screen's shape, but only by the square root of it, so a phone sees a closer crop
-// with words it can read, not the whole Library at a size too small to make out. The pin
-// point rises by the same amount, so a tall screen has no empty band under the statement.
+// with words it can read, not the whole Library at a size too small to make out, and not at
+// all past a square. The pin point rises by the same amount, so a tall screen has no empty
+// band under the statement.
 const WIDE_ASPECT = 1.6;
+const SQUARE_ASPECT = 1;
 // The map of page and surfaces is read again once the Library has kept still this long.
 const MAP_SETTLE_MS = 150;
 
@@ -300,7 +302,7 @@ export async function initPlaneGl(scene, pauseButton) {
         const aspect = canvas.width / canvas.height;
         // The screen is two units high, from -1 at the bottom to 1 at the top.
         const projection = mat4.orthographic(-aspect, aspect, -1, 1, -VIEW_DEPTH, VIEW_DEPTH);
-        const narrow = Math.sqrt(Math.min(1, aspect / WIDE_ASPECT));
+        const narrow = Math.sqrt(Math.min(1, Math.max(aspect, SQUARE_ASPECT) / WIDE_ASPECT));
         const width = placement.pageWidth * 2 * narrow;
         const height = width / CAPTURE_ASPECT;
         const across = mix(enter.across, leave.across, progress);

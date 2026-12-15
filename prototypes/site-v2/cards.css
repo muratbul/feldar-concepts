@@ -140,37 +140,37 @@
 
 .sv-card-try .app-piece--instruct {
     --sv-fit: 608;
+    --sv-fit-most: 1.1;
     padding-bottom: 32px;
 }
 
-/* In the window the page is the window's own, so the piece drops its card edge. */
-.sv-window-page .sv-card-try .app-piece--instruct {
-    padding-top: 24px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+/* The page's title, as the editor sets it above the prose. */
+.sv-page-title {
+    margin-bottom: 24px;
+    color: #0e0e0e;
+    font: 500 32px/38px "Inter Variable", Inter, system-ui, sans-serif;
+    letter-spacing: -0.4px;
 }
 
 /* The record page runs on past its chart. It takes the whole height the card has, the card
-   being as tall as the screen or its words, and fades at its foot where it runs on past it
-   (record.js marks that). The stage's own size is left out of the card's sizing, so the long
+   being as tall as the screen or its words, and runs off the foot of its plate, as the app
+   windows run off their desks. The stage's own size is left out of the card's sizing, so the long
    page cannot make the card taller. On arrival the chart draws itself left to right and its
    end dot comes in last. */
 #record .sv-card-stage {
     contain: size;
     grid-template-rows: minmax(0, 1fr);
     align-content: stretch;
+    padding-bottom: 0;
 }
 
 .sv-card .app-piece--record {
     --sv-fit: 760;
     max-height: 100%;
-    align-self: start;
-}
-
-.sv-card .app-piece--record[data-overflow] {
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+    align-self: stretch;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
 
 [data-record] .app-record-model-bar i {
@@ -378,6 +378,16 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 2px;
+    }
+
+    .sv-card-try .app-piece--instruct {
+        --sv-fit-most: 1;
+    }
+
+    .sv-page-title {
+        margin-bottom: 16px;
+        font-size: 26px;
+        line-height: 32px;
     }
 
     /* The suggestions wrap onto a second line rather than run off under the fade, so each

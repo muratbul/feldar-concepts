@@ -1031,21 +1031,6 @@ body {
         linear-gradient(160deg, #c9d3e8 0%, #8e9dbd 100%);
 }
 
-/* Ten Rivers' ochre going down to a dark umber. */
-.sv-backdrop--ochre {
-    --sv-wallpaper:
-        radial-gradient(110% 90% at 10% 0%, #e0b25a 0%, transparent 58%),
-        radial-gradient(95% 85% at 96% 100%, #4a2a17 0%, transparent 62%),
-        linear-gradient(160deg, #a77a35 0%, #4d3417 58%, #1c140b 100%);
-}
-
-:root[data-look="light"] .sv-backdrop--ochre {
-    --sv-wallpaper:
-        radial-gradient(115% 85% at 8% 0%, #f6e7c6 0%, transparent 60%),
-        radial-gradient(95% 85% at 94% 100%, #d4a95e 0%, transparent 62%),
-        linear-gradient(160deg, #efdcb4 0%, #caa064 100%);
-}
-
 .sv-window {
     overflow: hidden;
     border-radius: 12px 12px 0 0;
@@ -1110,86 +1095,10 @@ body {
     white-space: nowrap;
 }
 
-/* The project's pages on the left, as the app's sidebar lists them, and the page on white. */
-.sv-window-body {
-    display: grid;
-    grid-template-columns: 208px minmax(0, 1fr);
-}
-
-.sv-window-side {
-    display: grid;
-    align-content: start;
-    gap: 2px;
-    padding: 16px 8px;
-    color: #0e0e0e;
-    font: 400 14px/20px "Inter Variable", Inter, system-ui, sans-serif;
-}
-
-.sv-window-side p {
-    overflow: hidden;
-    padding: 4px 10px;
-    border-radius: 6px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.sv-window-side .sv-window-book {
-    margin-bottom: 4px;
-    color: #6f6f6f;
-}
-
-.sv-window-side .is-current {
-    background: #eeeeee;
-}
-
-.sv-window-page {
-    min-width: 0;
-    min-height: 520px;
-    border-left: 1px solid #e8e8e8;
-    background: #ffffff;
-}
-
-.sv-window-title {
-    width: min(100%, 608px);
-    margin-inline: auto;
-    padding: 44px 40px 0;
-    font: 500 32px/38px "Inter Variable", Inter, system-ui, sans-serif;
-    letter-spacing: -0.4px;
-}
-
-/* A card's stage that is a desk gives the desk its whole plate. */
-.sv-card-stage--desk {
-    padding: 0;
-    background: none;
-}
-
-.sv-card-stage--desk > .sv-backdrop {
-    width: 100%;
-}
-
-/* On a phone the bar keeps the page's name and the window drops the sidebar, as the app's
-   narrow layout does. */
+/* On a phone the bar keeps only the page's name. */
 @media (max-width: 720px) {
     .sv-crumb > span:not(.sv-crumb-page),
     .sv-window-count {
         display: none;
-    }
-
-    .sv-window-body {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .sv-window-side {
-        display: none;
-    }
-
-    .sv-window-page {
-        border-left: 0;
-    }
-
-    .sv-window-title {
-        padding: 28px 20px 0;
-        font-size: 26px;
-        line-height: 32px;
     }
 }

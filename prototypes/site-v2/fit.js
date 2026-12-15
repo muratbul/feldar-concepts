@@ -1,9 +1,12 @@
 // A part of the app marked data-fit keeps its own layout and is zoomed down, as a screenshot
 // would be, where the box it stands in is narrower than the part's own width. That width is
-// the part's --sv-fit (a number of pixels) in cards.css, so a layout can change it.
+// the part's --sv-fit (a number of pixels) in cards.css, so a layout can change it. A part
+// with a --sv-fit-most above 1 is also enlarged, up to that, where its box is wider.
 function fit(part, available) {
-    const width = Number(getComputedStyle(part).getPropertyValue("--sv-fit"));
-    part.style.zoom = String(Math.min(1, available / width));
+    const style = getComputedStyle(part);
+    const width = Number(style.getPropertyValue("--sv-fit"));
+    const most = Number(style.getPropertyValue("--sv-fit-most")) || 1;
+    part.style.zoom = String(Math.min(most, available / width));
 }
 
 export function fitParts(root) {

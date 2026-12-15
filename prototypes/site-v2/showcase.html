@@ -67,20 +67,18 @@
             <!-- A story's Canvas laid back under a statement, on the angle of Linear's tiles
                  (plane-gl.js draws it; ?plane=library shows the Library instead). Where WebGL2 is
                  missing, or ?render=css asks, the pictures here stand in: frames plane-gl.js drew
-                 with every link in place, one for each look and for a wide, square and tall
-                 screen. -->
+                 with every link in place, one for each look on a wide screen and on a narrower
+                 one. -->
             <section class="sx-tile sx-plane" aria-labelledby="plane-title">
                 <h2 class="sx-plane-text" id="plane-title"><span class="sx-strong">Feldar is one place for everything you are writing.</span> On the Canvas, the characters, places and plot beats of each story sit on linked cards beside its pages.</h2>
                 <div class="sx-plane-scene" aria-hidden="true" data-nosnippet>
                     <picture class="sx-plane-picture sx-plane-picture--dark">
                         <source media="(min-aspect-ratio: 13/10)" srcset="../../assets/product/plane/plane-dark-wide.webp" width="1920" height="1200">
-                        <source media="(min-aspect-ratio: 3/4)" srcset="../../assets/product/plane/plane-dark-square.webp" width="1400" height="1400">
-                        <img class="sx-plane-surface" src="../../assets/product/plane/plane-dark-tall.webp" width="800" height="1600" alt="" loading="lazy" decoding="async">
+                        <img class="sx-plane-surface" src="../../assets/product/plane/plane-dark-square.webp" width="1400" height="1400" alt="" loading="lazy" decoding="async">
                     </picture>
                     <picture class="sx-plane-picture sx-plane-picture--light">
                         <source media="(min-aspect-ratio: 13/10)" srcset="../../assets/product/plane/plane-light-wide.webp" width="1920" height="1200">
-                        <source media="(min-aspect-ratio: 3/4)" srcset="../../assets/product/plane/plane-light-square.webp" width="1400" height="1400">
-                        <img class="sx-plane-surface" src="../../assets/product/plane/plane-light-tall.webp" width="800" height="1600" alt="" loading="lazy" decoding="async">
+                        <img class="sx-plane-surface" src="../../assets/product/plane/plane-light-square.webp" width="1400" height="1400" alt="" loading="lazy" decoding="async">
                     </picture>
                     <span class="sx-band"></span>
                 </div>
@@ -128,27 +126,11 @@
                         </dl>
                     </div>
 
-                    <!-- The essay's page in the editor's window, with its project's pages beside it,
-                         on a desk in Ten Rivers' ochre. -->
-                    <div class="sv-card-stage sv-card-stage--desk" data-nosnippet>
-                        <div class="sv-backdrop sv-backdrop--ochre">
-                        <div class="sv-window">
-                        <div class="sv-window-bar" aria-hidden="true">
-                            <span class="sv-lights"><i></i><i></i><i></i></span>
-                            <p class="sv-crumb"><span>Ten Rivers</span><span class="sv-crumb-slash">/</span><span class="sv-crumb-page">On keeping accounts</span></p>
-                            <p class="sv-window-count">108 words</p>
-                        </div>
-                        <div class="sv-window-body">
-                            <div class="sv-window-side" aria-hidden="true">
-                                <p class="sv-window-book">Ten Rivers</p>
-                                <p>The orchard in January</p>
-                                <p class="is-current">On keeping accounts</p>
-                                <p>Letters I did not send</p>
-                            </div>
-                            <div class="sv-window-page">
-                                <p class="sv-window-title" aria-hidden="true">On keeping accounts</p>
+                    <!-- The essay's page on its own, at the size the app shows it. -->
+                    <div class="sv-card-stage" data-nosnippet>
                         <div class="sv-card-try">
                             <div class="app-piece app-piece--page app-piece--instruct" data-fit data-instruct data-state="composing">
+                                <p class="sv-page-title" aria-hidden="true">On keeping accounts</p>
                                 <div class="app-prose">
                                     <p>When she died we found forty-one of them in a biscuit tin. Nobody could bring themselves to throw them away, and nobody could think what else to do with them, so they went up into my loft.</p>
                                     <div class="app-select">
@@ -193,10 +175,6 @@
                                 <template data-result="clearer" data-instruction="Make meaning clearer">For years I said I kept them because I <mark>had the room</mark>. <mark>The real reason was that I could not let them go,</mark> and I think everybody knew it.</template>
                                 <template data-result="trim" data-instruction="Remove unnecessary words">For years I told people I kept them because I <mark>had the space</mark>, which was true, but it was not the reason, and everybody knew it.</template>
                             </div>
-                        </div>
-                            </div>
-                        </div>
-                        </div>
                         </div>
                         <div class="sg-foot">
                             <p class="sr-only" role="status" data-instruct-status>A sentence of the sample essay is selected. Pick a suggested edit, then send it.</p>

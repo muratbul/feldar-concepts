@@ -347,9 +347,11 @@ main {
    Linear's tiles, with no perspective, cropped close and lit in the middle. As the screen
    scrolls by, the page slides a little along its columns. plane-gl.js draws it in WebGL;
    this is the plane where WebGL2 is missing. */
+/* A screen high, but never much taller than it is wide: on a tablet or a phone a whole screen
+   would leave the statement over an empty band and cut the board down to a few cards. */
 .sx-plane {
     position: relative;
-    min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
+    min-height: min(100svh - var(--sx-bar) - var(--sx-gap), max(88vw, 520px));
     padding: clamp(28px, 4vw, 56px);
     overflow: hidden;
 }
@@ -392,12 +394,6 @@ main {
 @media (max-aspect-ratio: 13/10) {
     .sx-plane-surface {
         object-position: 69% 60%;
-    }
-}
-
-@media (max-aspect-ratio: 3/4) {
-    .sx-plane-surface {
-        object-position: 69% 57%;
     }
 }
 

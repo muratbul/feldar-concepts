@@ -1,8 +1,8 @@
 // The Writing record card. The page is the editor's own record (app-pieces.js copies it in);
 // this makes it count. When the card first arrives the totals count up from nothing, the bar
 // fills, the model bars grow and the activity chart draws itself from Oct 1 to Oct 22. The
-// page fills the card's height (cards.css) and fades at its foot only when it runs on past
-// it. With reduced motion asked for, the record is shown complete.
+// page fills the card's height and runs off its foot (cards.css). With reduced motion asked
+// for, the record is shown complete.
 const COUNT_MS = 1400;
 const ARRIVE_AT = 0.35;
 
@@ -17,14 +17,8 @@ function clamp(value) {
 const format = new Intl.NumberFormat("en-GB");
 
 export function initRecord(section) {
-    const piece = section?.querySelector(".app-piece--record");
-    const column = piece?.querySelector(".app-record-column");
+    const column = section?.querySelector(".app-piece--record .app-record-column");
     if (!column) return;
-
-    // The foot fades only where the page runs on past the card.
-    new ResizeObserver(() => {
-        piece.toggleAttribute("data-overflow", piece.scrollHeight > piece.clientHeight + 1);
-    }).observe(piece);
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
