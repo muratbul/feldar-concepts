@@ -1,0 +1,914 @@
+/* The site's other pages, in the showcase's two looks and on its frame of screens: Features,
+   Pricing, Download, Changelog, About, Blog, an article, Compare and one comparison. They add
+   only what a page of words, rows or tables needs; the bar, the plans, the questions, the
+   close and the footer are the showcase's own. */
+@import "./showcase.css";
+
+/* A wide table scrolls in its own box and never widens the page's one column. */
+main {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Every page opens on one statement, with what it is for beside it. */
+.pg-pad {
+    padding: clamp(28px, 4vw, 56px);
+}
+
+.pg-inner {
+    width: 100%;
+    max-width: var(--sv-max);
+    margin-inline: auto;
+}
+
+.pg-open {
+    padding: clamp(72px, 13vh, 148px) clamp(28px, 4vw, 56px) clamp(36px, 5vw, 64px);
+}
+
+.pg-open-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 28px 72px;
+    align-items: end;
+}
+
+.pg-title {
+    font-family: var(--sv-serif);
+    font-size: clamp(2.375rem, 4.6vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+:root[data-look="light"] .pg-title {
+    font-size: clamp(2.125rem, 4vw, 3.625rem);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+}
+
+.pg-lead {
+    max-width: 32rem;
+    color: var(--sv-soft);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.pg-note {
+    color: var(--sv-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.pg-link {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color var(--sv-quick) ease-out;
+}
+
+.pg-link:hover {
+    text-decoration-color: currentColor;
+}
+
+::selection {
+    background: color-mix(in oklab, var(--app-focus) 45%, transparent);
+}
+
+/* Wallpapers in the colours of Feldar's book covers, for the screens that carry a picture. */
+.pg-paper {
+    --pg-a: #c9603f;
+    --pg-b: #5b2436;
+    --pg-c: #8f3f2a;
+    --pg-d: #1d1110;
+    background:
+        radial-gradient(110% 90% at 10% 0%, var(--pg-a) 0%, transparent 60%),
+        radial-gradient(95% 85% at 96% 100%, var(--pg-b) 0%, transparent 62%),
+        linear-gradient(160deg, var(--pg-c) 0%, var(--pg-d) 100%);
+}
+
+.pg-paper--slate {
+    --pg-a: #7288bd;
+    --pg-b: #3a2f5c;
+    --pg-c: #4d5f8a;
+    --pg-d: #141729;
+}
+
+.pg-paper--moss {
+    --pg-a: #7f9468;
+    --pg-b: #2b3a4a;
+    --pg-c: #4d6040;
+    --pg-d: #12180f;
+}
+
+.pg-paper--ochre {
+    --pg-a: #cf9c3d;
+    --pg-b: #6b2f24;
+    --pg-c: #8a6224;
+    --pg-d: #1d150a;
+}
+
+:root[data-look="light"] .pg-paper {
+    --pg-a: #f5cfae;
+    --pg-b: #d9b8c4;
+    --pg-c: #f0dccb;
+    --pg-d: #e6d5cd;
+}
+
+:root[data-look="light"] .pg-paper--slate {
+    --pg-a: #dfe6f5;
+    --pg-b: #a9b8d9;
+    --pg-c: #cdd7ea;
+    --pg-d: #a5b2cf;
+}
+
+:root[data-look="light"] .pg-paper--moss {
+    --pg-a: #e3ead6;
+    --pg-b: #b9cdc6;
+    --pg-c: #d3dfc4;
+    --pg-d: #b4c4a8;
+}
+
+:root[data-look="light"] .pg-paper--ochre {
+    --pg-a: #f7e3b4;
+    --pg-b: #e6c3a6;
+    --pg-c: #f0dcae;
+    --pg-d: #dfc592;
+}
+
+/* Features: each part of the work is a tall screen that keeps its name in view while the
+   screens beside it go by. */
+.pg-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: clamp(40px, 6vw, 80px);
+}
+
+.pg-index a {
+    padding: 9px 16px;
+    border-radius: 50px;
+    box-shadow: inset 0 0 0 1px var(--sv-rule);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color var(--sv-quick) ease-out;
+}
+
+.pg-index a:hover {
+    background: var(--sv-well);
+}
+
+.pg-group {
+    display: grid;
+    grid-template-columns: minmax(300px, 27%) minmax(0, 1fr);
+    gap: var(--sx-gap);
+    scroll-margin-top: calc(var(--sx-bar) + var(--sx-gap));
+}
+
+.pg-group-name {
+    position: sticky;
+    top: calc(var(--sx-bar) + clamp(28px, 4vw, 56px));
+}
+
+.pg-group-name p {
+    margin-top: 16px;
+    color: var(--sv-soft);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.pg-parts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sx-gap);
+    min-width: 0;
+}
+
+.pg-part {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.pg-part--wide {
+    grid-column: 1 / -1;
+}
+
+.pg-part-copy {
+    padding: clamp(24px, 2.4vw, 34px) clamp(24px, 2.4vw, 34px) 0;
+}
+
+.pg-part-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+}
+
+.pg-part-text {
+    max-width: 34rem;
+    margin-top: 6px;
+    color: var(--sv-soft);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.pg-paper .pg-part-text {
+    color: color-mix(in oklab, var(--sv-ink) 82%, transparent);
+}
+
+/* A part that is words alone. */
+.pg-part-copy--only {
+    padding-bottom: clamp(24px, 2.4vw, 34px);
+}
+
+.pg-part-more {
+    margin-top: 18px;
+}
+
+/* The app's part runs off the foot of its screen, as the windows run off their desks. */
+.pg-stage {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    height: 400px;
+    min-height: 0;
+    margin-top: 28px;
+    padding-inline: clamp(24px, 2.4vw, 34px);
+    overflow: hidden;
+}
+
+.pg-stage--tall {
+    height: 480px;
+}
+
+/* A part keeps its own width, --sv-fit, and fit.js zooms it where its screen is narrower. */
+.pg-piece {
+    width: calc(var(--sv-fit) * 1px);
+}
+
+.pg-piece > .app-piece {
+    width: 100%;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05), 0 30px 60px -36px rgb(0 0 0 / 0.5);
+}
+
+.pg-stage--board {
+    height: 600px;
+    padding: 0;
+}
+
+.pg-stage--board .app-piece {
+    height: 620px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Copy beside its part instead of over it, for a wide screen among the pairs. */
+.pg-part--side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: stretch;
+}
+
+.pg-part--side .pg-part-copy {
+    align-self: end;
+    padding-bottom: clamp(24px, 2.4vw, 34px);
+}
+
+.pg-part--side .pg-stage {
+    height: 440px;
+    margin-top: clamp(24px, 2.4vw, 34px);
+    padding-left: 0;
+}
+
+/* Rows: a name, what it is, and where it leads. For platforms and for the writing apps. */
+.pg-rows {
+    border-top: 1px solid var(--sv-rule);
+}
+
+.pg-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    gap: 6px 32px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--sv-rule);
+}
+
+.pg-row-name {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+}
+
+.pg-row--soon .pg-row-name,
+.pg-row-soon {
+    color: var(--sv-soft);
+}
+
+.pg-row-soon {
+    font-size: 0.9375rem;
+}
+
+.pg-split {
+    display: grid;
+    grid-template-columns: minmax(0, var(--sv-side)) minmax(0, 1fr);
+    gap: 32px var(--sv-side-gap);
+    align-items: start;
+}
+
+.pg-section {
+    padding: clamp(48px, 7vw, 104px) clamp(28px, 4vw, 56px);
+}
+
+/* Download: the Mac's desktop, the app's window running off its foot. */
+.pg-desktop {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 64px);
+    height: max(720px, 100svh - var(--sx-bar) - var(--sx-gap));
+    padding: clamp(40px, 6vw, 80px) clamp(28px, 4vw, 56px) 0;
+    overflow: hidden;
+}
+
+.pg-desktop-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 64px;
+    width: 100%;
+    max-width: var(--sv-max);
+    margin-inline: auto;
+}
+
+.pg-desktop .pg-lead {
+    margin-top: 14px;
+    color: color-mix(in oklab, var(--sv-ink) 84%, transparent);
+}
+
+.pg-desktop .sv-actions {
+    margin-top: 0;
+}
+
+.pg-desktop .sv-button--quiet {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--sv-ink) 34%, transparent);
+}
+
+.pg-desktop .sv-button--quiet:hover {
+    background: color-mix(in oklab, var(--sv-ink) 10%, transparent);
+}
+
+.pg-desktop-window {
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+}
+
+.pg-window {
+    --sv-fit: 1100;
+}
+
+.pg-window .app {
+    width: var(--sx-window);
+    height: var(--sx-window-height);
+    overflow: clip;
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 0.28),
+        0 30px 80px -20px rgb(0 0 0 / 0.5);
+}
+
+/* The button's apple is drawn in black, as the rest of the site's icons are. */
+:root[data-look="dark"] .sv-button--ink-icon img {
+    filter: none;
+}
+
+:root[data-look="light"] .sv-button--ink-icon img {
+    filter: invert(1);
+}
+
+/* Tables: prices and facts side by side. */
+.pg-table-wrap--under {
+    margin-top: 36px;
+}
+
+.pg-table-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sv-rule) transparent;
+}
+
+.pg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+}
+
+.pg-table th,
+.pg-table td {
+    padding: 16px 24px 16px 0;
+    border-bottom: 1px solid var(--sv-rule);
+    text-align: left;
+    vertical-align: baseline;
+}
+
+.pg-table thead th {
+    color: var(--sv-soft);
+    font-weight: 400;
+}
+
+.pg-table tbody th {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.pg-table td {
+    color: var(--sv-soft);
+}
+
+.pg-table .is-feldar,
+.pg-table .is-feldar td {
+    color: var(--sv-ink);
+}
+
+.pg-table--plans {
+    min-width: 720px;
+}
+
+.pg-table--plans th:not(:first-child),
+.pg-table--plans td {
+    width: 18%;
+}
+
+/* What the credits are for: the two lists at the size of the statement they belong to. */
+.pg-credits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sx-gap);
+}
+
+.pg-credits h2 {
+    color: var(--sv-soft);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.pg-credits ul {
+    margin-top: 18px;
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    line-height: 1.42;
+    letter-spacing: -0.025em;
+}
+
+/* Changelog: each release is a screen, its number and date staying while its notes pass. */
+.pg-release {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    gap: 24px 64px;
+    align-items: start;
+}
+
+.pg-release-when {
+    position: sticky;
+    top: calc(var(--sx-bar) + clamp(28px, 4vw, 56px));
+}
+
+.pg-release-number {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+}
+
+.pg-release-when time {
+    color: var(--sv-soft);
+    font-size: 0.9375rem;
+}
+
+.pg-release .pg-lead {
+    max-width: 40rem;
+    margin-top: 16px;
+}
+
+.pg-release-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 48px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--sv-rule);
+}
+
+.pg-release-notes dt {
+    font-weight: 500;
+}
+
+.pg-release-notes dd {
+    margin-top: 4px;
+    color: var(--sv-soft);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.pg-release-art {
+    margin: 40px 0 0;
+    border-radius: 12px;
+}
+
+.pg-release-art .pg-stage {
+    height: 360px;
+    margin-top: 0;
+    padding-top: 40px;
+}
+
+/* About: the instruments in the order people wrote with them, coming into the light. */
+.pg-instruments {
+    display: grid;
+    align-content: end;
+    min-height: calc(100svh - var(--sx-bar) - var(--sx-gap));
+}
+
+.pg-instruments ol {
+    font-family: var(--sv-serif);
+    font-size: clamp(2.25rem, 7.2vw, 6rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+}
+
+.pg-instruments li {
+    color: color-mix(in oklab, var(--sv-ink) var(--lit), var(--sx-screen));
+}
+
+.pg-letter {
+    max-width: 44rem;
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+}
+
+.pg-letter > * + * {
+    margin-top: 1.1em;
+}
+
+/* Blog: two posts, the newest on the larger screen. */
+.pg-posts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--sx-gap);
+}
+
+.pg-post {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: min(680px, 100svh - var(--sx-bar) - var(--sx-gap));
+    overflow: hidden;
+}
+
+.pg-post-art {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-height: 260px;
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.pg-post-copy {
+    padding: clamp(24px, 3vw, 40px);
+}
+
+.pg-post-title {
+    font-family: var(--sv-serif);
+    font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+
+/* The whole screen is the link, and the title carries its name and its focus ring. */
+.pg-post-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.pg-post:hover .pg-post-title a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+}
+
+.pg-post-copy .pg-part-text {
+    margin-top: 12px;
+}
+
+.pg-post-by {
+    margin-top: 18px;
+    font-size: 0.9375rem;
+}
+
+.pg-bar {
+    display: flex;
+    gap: 3px;
+    height: clamp(56px, 8vw, 104px);
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.pg-bar i:nth-child(1) {
+    background: #f1efe9;
+}
+
+:root[data-look="light"] .pg-bar i:nth-child(1) {
+    background: #151412;
+}
+
+.pg-bar i:nth-child(2) {
+    background: #2b6ef5;
+}
+
+.pg-bar i:nth-child(3) {
+    background: #9b978f;
+}
+
+/* The bar's parts, named and counted under it as the record does. */
+.pg-bar-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin-top: 18px;
+    color: var(--sv-soft);
+    font-size: 1.0625rem;
+}
+
+.pg-bar-key strong {
+    color: var(--sv-ink);
+    font-weight: 500;
+}
+
+.pg-quote {
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+/* Feldar's caret, waiting at the end of the sentence. */
+.pg-caret {
+    display: inline-block;
+    width: 3px;
+    height: 1.05em;
+    margin-left: 4px;
+    border-radius: 2px;
+    background: #22d3ee;
+    vertical-align: -0.16em;
+}
+
+/* An article is a page of the app: the manuscript's sheet, title and type. It stays paper in
+   both looks, as the app's page does. */
+.pg-article {
+    padding: clamp(28px, 5vw, 72px) clamp(12px, 4vw, 56px) 0;
+    overflow: hidden;
+}
+
+.pg-sheet {
+    max-width: 840px;
+    margin-inline: auto;
+    padding: clamp(36px, 6vw, 88px) clamp(22px, 6vw, 88px) clamp(48px, 7vw, 96px);
+    border-radius: 14px 14px 0 0;
+    background: #fff;
+    color: #0e0e0e;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.5);
+}
+
+.pg-sheet h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.pg-sheet-meta {
+    margin-top: 18px;
+    color: #66625c;
+    font-size: 0.9375rem;
+}
+
+.pg-sheet-body {
+    margin-top: clamp(32px, 4vw, 52px);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.pg-sheet-body > * + * {
+    margin-top: 1.15em;
+}
+
+.pg-sheet-body h2 {
+    margin-top: 2em;
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.pg-sheet-body h2 + p {
+    margin-top: 0.5em;
+}
+
+.pg-sheet-figure {
+    margin-block: 2.2em;
+}
+
+.pg-sheet-figure .pg-piece > .app-piece {
+    height: auto;
+    padding-bottom: 36px;
+    box-shadow: none;
+}
+
+/* Cut under its figures, without the room the app leaves at the end of the page. */
+.pg-sheet-figure .app-record-column {
+    padding-bottom: 0;
+}
+
+.pg-sheet-figure figcaption {
+    margin-top: 12px;
+    color: #66625c;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.pg-sheet-foot {
+    margin-top: 2.6em;
+    padding-top: 1.4em;
+    border-top: 1px solid #e4e1db;
+    color: #4c4944;
+    font-size: 1rem;
+}
+
+/* A comparison: which of the two fits you comes before any table. */
+.pg-versus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sx-gap);
+}
+
+.pg-versus h2 {
+    font-family: var(--sv-serif);
+    font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.pg-versus .sv-plan-points {
+    margin-bottom: 0;
+    font-size: 1.0625rem;
+}
+
+.pg-split-note {
+    margin-top: 14px;
+}
+
+.pg-sources {
+    grid-column: 2;
+}
+
+.pg-steps {
+    counter-reset: step;
+    border-top: 1px solid var(--sv-rule);
+}
+
+.pg-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--sv-rule);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.pg-steps li::before {
+    content: counter(step);
+    color: var(--sv-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+    .pg-open-grid,
+    .pg-group,
+    .pg-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pg-sources {
+        grid-column: 1;
+    }
+
+    .pg-group-name,
+    .pg-release-when {
+        position: static;
+    }
+}
+
+@media (max-width: 760px) {
+    .pg-open {
+        padding-top: 64px;
+    }
+
+    /* Zoomed to a phone whole, the app's parts would be too small to read, so each lays itself
+       out narrower and is zoomed less. The board shows the cards around Maren's, and the
+       window its left side. The important is for the width each part has in its own style. */
+    .pg-piece {
+        --sv-fit: 420 !important;
+    }
+
+    .pg-stage--board .pg-piece {
+        --sv-fit: 560 !important;
+    }
+
+    .pg-window {
+        --sv-fit: 620 !important;
+    }
+
+    .pg-parts,
+    .pg-part--side,
+    .pg-credits,
+    .pg-release,
+    .pg-release-notes,
+    .pg-posts,
+    .pg-versus {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pg-stage,
+    .pg-stage--tall,
+    .pg-part--side .pg-stage {
+        height: 340px;
+        margin-top: 24px;
+    }
+
+    .pg-part--side .pg-stage {
+        padding-left: clamp(24px, 2.4vw, 34px);
+    }
+
+    .pg-part--side .pg-part-copy {
+        align-self: start;
+        padding-bottom: 0;
+    }
+
+    .pg-stage--board {
+        height: 460px;
+        padding: 0;
+    }
+
+    .pg-release-art .pg-stage {
+        height: 300px;
+        padding-top: 24px;
+    }
+
+    /* The fade at the edge says that a table goes on. */
+    .pg-table-wrap {
+        padding-right: 32px;
+        mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    }
+
+    .pg-table tbody th {
+        min-width: 104px;
+        white-space: normal;
+    }
+
+    .pg-table--plans {
+        min-width: 600px;
+    }
+
+    .pg-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .pg-row > .pg-note {
+        grid-area: 2 / 1 / 3 / 3;
+    }
+
+    .pg-post {
+        min-height: 0;
+    }
+
+    .pg-desktop {
+        height: auto;
+        min-height: 620px;
+    }
+
+    .pg-desktop-window {
+        justify-items: start;
+        height: 380px;
+    }
+}

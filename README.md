@@ -14,7 +14,9 @@ that switches looks and renderings. There is nothing to build: the pages are
 plain HTML, CSS and JavaScript, and GitHub Pages serves the `main` branch as it is, so pushing
 publishes.
 
-- `prototypes/site-v2/`: the current design (`showcase.*`) and the version before it (`index.html`).
+- `prototypes/site-v2/`: the current design. The home page is `showcase.*`, and mock-ups of the
+  site's other pages (`features.html`, `pricing.html` and so on) share `pages.css` and `pages.js`.
+  The version before it is `index.html`.
 - `prototypes/editor-hero/`: the drawn Feldar app that both take their parts from.
 - `styles/` and `assets/`: the fonts, reset, tokens and images they share.
 

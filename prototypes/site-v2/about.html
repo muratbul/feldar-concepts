@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content="Why we are building Feldar." />
+        <title>About - Feldar</title>
+
+        <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png" />
+        <link rel="preload" href="../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="pages.css" />
+        <!-- The look is chosen before the first paint, so the page never flashes the other one. -->
+        <script>
+            document.documentElement.dataset.look = new URLSearchParams(location.search).get("look") === "light" ? "light" : "dark";
+        </script>
+    </head>
+    <body>
+        <a class="sv-skip" href="#main">Skip to content</a>
+
+        <header class="sv-nav">
+            <a href="showcase.html" class="sv-nav-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="Feldar" width="59" height="17" /></a>
+            <nav class="sv-nav-links" aria-label="Main">
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="download.html">Download</a>
+                <a href="compare.html">Compare</a>
+                <a href="blog.html">Blog</a>
+            </nav>
+            <div class="sv-nav-end">
+                <a href="https://feldar.com/login" class="sv-nav-login" rel="nofollow">Log in</a>
+                <a href="https://feldar.com/login" class="sv-button sv-button--small" rel="nofollow">Start writing free</a>
+                <!-- The bar's links on a phone (nav.js). -->
+                <details class="sx-menu" data-menu>
+                    <summary aria-label="Menu"></summary>
+                    <nav aria-label="Menu">
+                        <a href="features.html">Features</a>
+                        <a href="pricing.html">Pricing</a>
+                        <a href="download.html">Download</a>
+                        <a href="compare.html">Compare</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="https://feldar.com/login" rel="nofollow">Log in</a>
+                    </nav>
+                </details>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="pg-instruments pg-pad sx-tile" aria-labelledby="page-title">
+                <div class="pg-inner">
+                    <h1 class="sr-only" id="page-title">About Feldar</h1>
+                    <ol aria-label="What people have written with">
+                        <li style="--lit: 40%">Clay tablets</li>
+                        <li style="--lit: 45%">Papyrus</li>
+                        <li style="--lit: 51%">Fountain pens</li>
+                        <li style="--lit: 58%">Typewriters</li>
+                        <li style="--lit: 66%">Word processors</li>
+                        <li style="--lit: 76%">Shared documents</li>
+                        <li style="--lit: 100%">Feldar</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="pg-section sx-tile" aria-labelledby="why-title">
+                <div class="pg-inner pg-split">
+                    <h2 class="sv-h2" id="why-title">Why we built it.</h2>
+                    <div class="pg-letter">
+                        <p>Every new instrument changed how writing felt. None of them took away the part that belongs to a person, which is the judgment, the attention and the slow work of turning a thought into words.</p>
+                        <p>Most of that work happens before there is a draft. It starts in notes, in conversations, in things you have read and in questions you have not answered yet. Today those live in a dozen windows, and you can spend more effort finding your place again than writing.</p>
+                        <p>Feldar keeps the draft, the research, the notes and the feedback together. We want it to be the place where people do their most serious writing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pg-section sx-tile" aria-labelledby="more-title">
+                <div class="pg-inner pg-split">
+                    <h2 class="sv-h2" id="more-title">More about us.</h2>
+                    <div class="pg-rows">
+                        <div class="pg-row"><h3 class="pg-row-name">What we believe about writing</h3><p class="pg-note">The ideas Feldar is built on.</p><a class="pg-link" href="https://feldar.com/blog/what-feldar-believes-about-writing">Read</a></div>
+                        <div class="pg-row"><h3 class="pg-row-name">Careers</h3><p class="pg-note">We are not hiring at the moment. New roles will be listed there first.</p><a class="pg-link" href="https://feldar.com/careers">See the page</a></div>
+                        <div class="pg-row"><h3 class="pg-row-name">Support</h3><p class="pg-note">Write to us about anything in Feldar.</p><a class="pg-link" href="mailto:support@feldar.com">Email us</a></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv-close sx-tile" aria-labelledby="close-title">
+                <div class="sv-close-inner">
+                    <h2 class="sv-close-title" id="close-title" data-line-reveal>Start your next draft in Feldar.</h2>
+                    <p class="sv-close-lead" data-line-reveal>The Starter plan is free, comes with 500 credits and needs no credit card.</p>
+                    <div class="sv-actions">
+                        <a href="https://feldar.com/login" class="sv-button sv-button--paper" rel="nofollow">Start writing free</a>
+                        <a href="download.html" class="sv-button sv-button--on-ink"><img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />Download for Mac</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- The links of feldar.com's own footer, and the legal pages. -->
+        <footer class="sv-footer sx-tile">
+            <div class="sv-footer-inner">
+                <a href="showcase.html" class="sv-footer-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="" width="59" height="17" /></a>
+                <nav class="sv-footer-columns" aria-label="Footer">
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Product</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="download.html">Download</a></li>
+                                <li><a href="pricing.html">Pricing</a></li>
+                                <li><a href="features.html">Features</a></li>
+                                <li><a href="changelog.html">Changelog</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">For writers</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://feldar.com/novel-writing-software">Novel writing software</a></li>
+                                <li><a href="https://feldar.com/ai-for-novelists">AI for novelists</a></li>
+                                <li><a href="compare.html">Compare</a></li>
+                                <li><a href="https://feldar.com/guides/how-to-outline-a-novel">Outline a novel</a></li>
+                                <li><a href="https://feldar.com/tools">Free tools</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Company</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="https://feldar.com/careers">Careers</a></li>
+                                <li><a href="mailto:support@feldar.com">Support</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Connect</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://x.com/feldarai">X</a></li>
+                                <li><a href="https://www.linkedin.com/company/feldar">LinkedIn</a></li>
+                            </ul>
+                        </div>
+                </nav>
+                <div class="sv-footer-legal">
+                    <p>© 2026 Feldar LLC</p>
+                    <ul class="sv-footer-legal-links">
+                        <li><a href="https://feldar.com/terms">Terms of Use</a></li>
+                        <li><a href="https://feldar.com/privacy">Privacy Policy</a></li>
+                        <li><a href="https://feldar.com/refund-policy">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script type="module" src="pages.js"></script>
+    </body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content="Feldar is free to start. Plans differ in the credits you get for AI help." />
+        <title>Pricing - Feldar</title>
+
+        <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png" />
+        <link rel="preload" href="../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="pages.css" />
+        <!-- The look is chosen before the first paint, so the page never flashes the other one. -->
+        <script>
+            document.documentElement.dataset.look = new URLSearchParams(location.search).get("look") === "light" ? "light" : "dark";
+        </script>
+    </head>
+    <body>
+        <a class="sv-skip" href="#main">Skip to content</a>
+
+        <header class="sv-nav">
+            <a href="showcase.html" class="sv-nav-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="Feldar" width="59" height="17" /></a>
+            <nav class="sv-nav-links" aria-label="Main">
+                <a href="features.html">Features</a>
+                <a href="pricing.html" aria-current="page">Pricing</a>
+                <a href="download.html">Download</a>
+                <a href="compare.html">Compare</a>
+                <a href="blog.html">Blog</a>
+            </nav>
+            <div class="sv-nav-end">
+                <a href="https://feldar.com/login" class="sv-nav-login" rel="nofollow">Log in</a>
+                <a href="https://feldar.com/login" class="sv-button sv-button--small" rel="nofollow">Start writing free</a>
+                <!-- The bar's links on a phone (nav.js). -->
+                <details class="sx-menu" data-menu>
+                    <summary aria-label="Menu"></summary>
+                    <nav aria-label="Menu">
+                        <a href="features.html">Features</a>
+                        <a href="pricing.html" aria-current="page">Pricing</a>
+                        <a href="download.html">Download</a>
+                        <a href="compare.html">Compare</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="https://feldar.com/login" rel="nofollow">Log in</a>
+                    </nav>
+                </details>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="sv-plans sx-tile" id="plans" aria-labelledby="plans-title" data-plans data-billing="monthly">
+                <div class="sv-plans-inner">
+                    <div class="sv-plans-head">
+                        <h1 class="pg-title" id="plans-title">The same workspace on every plan.</h1>
+                        <div class="sv-plans-side">
+                            <p class="sv-plans-lead" data-line-reveal>Plans differ in the credits you get for AI help each month and in the AI models you can choose. Writing, editing and organizing your work use no credits.</p>
+                            <div class="sv-billing" role="group" aria-label="Billing period">
+                                <button type="button" class="sv-billing-option" aria-pressed="true" data-billing-option="monthly">Monthly</button>
+                                <button type="button" class="sv-billing-option" aria-pressed="false" data-billing-option="yearly">Yearly</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="sv-plan-list">
+                        <li class="sv-plan">
+                            <h3 class="sv-plan-name">Starter</h3>
+                            <p class="sv-plan-price"><span class="sv-plan-amount">Free</span></p>
+                            <ul class="sv-plan-points">
+                                <li>500 credits, given once</li>
+                                <li>Full editor access</li>
+                                <li>No credit card</li>
+                            </ul>
+                            <a href="https://feldar.com/login" class="sv-button" rel="nofollow">Start writing free</a>
+                        </li>
+                        <li class="sv-plan">
+                            <h3 class="sv-plan-name">Core</h3>
+                            <p class="sv-plan-price" data-monthly="$20" data-yearly="$180"><span class="sv-plan-amount">$20</span><span class="sv-plan-period">a month</span></p>
+                            <ul class="sv-plan-points">
+                                <li>20,000 credits a month</li>
+                                <li>Full workspace access</li>
+                                <li>Regular drafting and revision</li>
+                                <li>Email support</li>
+                            </ul>
+                            <a href="https://feldar.com/login" class="sv-button sv-button--quiet" rel="nofollow">Choose Core</a>
+                        </li>
+                        <li class="sv-plan sv-plan--popular">
+                            <h3 class="sv-plan-name">Pro <span class="sv-plan-badge">Most popular</span></h3>
+                            <p class="sv-plan-price" data-monthly="$40" data-yearly="$400"><span class="sv-plan-amount">$40</span><span class="sv-plan-period">a month</span></p>
+                            <ul class="sv-plan-points">
+                                <li>45,000 credits a month</li>
+                                <li>Full workspace access</li>
+                                <li>Longer drafting sessions</li>
+                                <li>Priority support</li>
+                            </ul>
+                            <a href="https://feldar.com/login" class="sv-button sv-button--paper" rel="nofollow">Choose Pro</a>
+                        </li>
+                        <li class="sv-plan">
+                            <h3 class="sv-plan-name">Ultra</h3>
+                            <p class="sv-plan-price" data-monthly="$200" data-yearly="$2,220"><span class="sv-plan-amount">$200</span><span class="sv-plan-period">a month</span></p>
+                            <ul class="sv-plan-points">
+                                <li>250,000 credits a month</li>
+                                <li>High-volume drafting</li>
+                                <li>Large manuscripts and context</li>
+                                <li>Priority support and billing</li>
+                            </ul>
+                            <a href="https://feldar.com/login" class="sv-button sv-button--quiet" rel="nofollow">Choose Ultra</a>
+                        </li>
+                    </ul>
+                    <p class="sv-plans-note">You can cancel at any time. A first subscription can be refunded in full within 14 days.</p>
+                </div>
+            </section>
+
+            <section class="pg-credits" aria-label="What credits are for">
+                <div class="sx-tile pg-pad">
+                    <h2>Uses credits</h2>
+                    <ul>
+                        <li>Rewriting a passage</li>
+                        <li>Continuing from your caret</li>
+                        <li>Asking Chat or a Lens persona</li>
+                        <li>Running Checks</li>
+                        <li>Generating scenes or drafting a page</li>
+                    </ul>
+                </div>
+                <div class="sx-tile pg-pad">
+                    <h2>Never uses credits</h2>
+                    <ul>
+                        <li>Writing and editing</li>
+                        <li>Organizing your projects</li>
+                        <li>Planning scenes yourself</li>
+                        <li>Making Canvas cards yourself</li>
+                        <li>Arranging your notes</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="pg-section sx-tile" aria-labelledby="table-title">
+                <div class="pg-inner">
+                    <h2 class="sv-h2" id="table-title">The plans side by side.</h2>
+                    <div class="pg-table-wrap pg-table-wrap--under" tabindex="0" role="region" aria-labelledby="table-title">
+                        <table class="pg-table pg-table--plans">
+                            <thead><tr><td></td><th scope="col">Starter</th><th scope="col">Core</th><th scope="col">Pro</th><th scope="col">Ultra</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Credits</th><td>500, given once</td><td>20,000 a month</td><td>45,000 a month</td><td>250,000 a month</td></tr>
+                                <tr><th scope="row">Paid monthly</th><td>Free</td><td>$20 a month</td><td>$40 a month</td><td>$200 a month</td></tr>
+                                <tr><th scope="row">Paid yearly</th><td>Free</td><td>$180 a year</td><td>$400 a year</td><td>$2,220 a year</td></tr>
+                                <tr><th scope="row">Saved by paying yearly</th><td>Nothing to pay</td><td>$60 a year</td><td>$80 a year</td><td>$180 a year</td></tr>
+                                <tr><th scope="row">Buying more credits</th><td>Needs a paid plan</td><td>From $5</td><td>From $5</td><td>From $5</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv-questions sx-tile" aria-labelledby="questions-title">
+                <div class="sv-questions-inner">
+                    <h2 class="sv-h2" id="questions-title">Common questions</h2>
+                    <div class="sv-question-list">
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Which plan should I choose?</summary>
+                            <p class="sv-question-answer">Every plan has the same workspace, so choose by how much AI help you expect to ask for. If you mostly write by yourself, Starter or Core is enough. If you rewrite and draft with Feldar most days, start with Pro.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">How far does a credit go?</summary>
+                            <p class="sv-question-answer">It depends on what you ask for. A short rewrite uses few credits. A long draft or a larger AI model uses more.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Do credits roll over?</summary>
+                            <p class="sv-question-answer">No. A plan’s credits start again each billing period. Credits you buy separately last 12 months.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Can I buy more credits?</summary>
+                            <p class="sv-question-answer">Yes, on a paid plan. You can buy 5,000 credits for $5, 10,000 for $10 or 15,000 for $15.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">What happens if I run out?</summary>
+                            <p class="sv-question-answer">AI help pauses until your plan renews or you buy more. Your projects, notes and drafts stay where they are, and you can keep writing.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Who owns what I write?</summary>
+                            <p class="sv-question-answer">You do. Feldar does not train AI on your writing, and everything you create in Feldar is yours.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Can I cancel?</summary>
+                            <p class="sv-question-answer">Yes. Your plan stays active until the end of the period you paid for. A first subscription can be refunded in full within 14 days.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv-close sx-tile" aria-labelledby="close-title">
+                <div class="sv-close-inner">
+                    <h2 class="sv-close-title" id="close-title" data-line-reveal>Start your next draft in Feldar.</h2>
+                    <p class="sv-close-lead" data-line-reveal>The Starter plan is free, comes with 500 credits and needs no credit card.</p>
+                    <div class="sv-actions">
+                        <a href="https://feldar.com/login" class="sv-button sv-button--paper" rel="nofollow">Start writing free</a>
+                        <a href="download.html" class="sv-button sv-button--on-ink"><img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />Download for Mac</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- The links of feldar.com's own footer, and the legal pages. -->
+        <footer class="sv-footer sx-tile">
+            <div class="sv-footer-inner">
+                <a href="showcase.html" class="sv-footer-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="" width="59" height="17" /></a>
+                <nav class="sv-footer-columns" aria-label="Footer">
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Product</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="download.html">Download</a></li>
+                                <li><a href="pricing.html">Pricing</a></li>
+                                <li><a href="features.html">Features</a></li>
+                                <li><a href="changelog.html">Changelog</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">For writers</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://feldar.com/novel-writing-software">Novel writing software</a></li>
+                                <li><a href="https://feldar.com/ai-for-novelists">AI for novelists</a></li>
+                                <li><a href="compare.html">Compare</a></li>
+                                <li><a href="https://feldar.com/guides/how-to-outline-a-novel">Outline a novel</a></li>
+                                <li><a href="https://feldar.com/tools">Free tools</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Company</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="https://feldar.com/careers">Careers</a></li>
+                                <li><a href="mailto:support@feldar.com">Support</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Connect</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://x.com/feldarai">X</a></li>
+                                <li><a href="https://www.linkedin.com/company/feldar">LinkedIn</a></li>
+                            </ul>
+                        </div>
+                </nav>
+                <div class="sv-footer-legal">
+                    <p>© 2026 Feldar LLC</p>
+                    <ul class="sv-footer-legal-links">
+                        <li><a href="https://feldar.com/terms">Terms of Use</a></li>
+                        <li><a href="https://feldar.com/privacy">Privacy Policy</a></li>
+                        <li><a href="https://feldar.com/refund-policy">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script type="module" src="pages.js"></script>
+    </body>
+</html>

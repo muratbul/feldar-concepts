@@ -74,6 +74,7 @@ main {
     border: 0;
     border-radius: var(--sx-radius);
     background-color: var(--sx-screen);
+    scroll-margin-top: calc(var(--sx-bar) + var(--sx-gap));
 }
 
 .sv-card {
@@ -980,5 +981,84 @@ main {
     /* The Scenes panel stands under its page here, so the two scroll as one. */
     .sx-screen .app-view[data-panel] {
         overflow-y: auto;
+    }
+}
+
+/* The bar's links fold into a menu on a phone. */
+.sv-nav-links a[aria-current="page"] {
+    color: var(--sv-ink);
+}
+
+.sx-menu {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .sv-nav {
+        gap: 16px;
+    }
+
+    .sv-nav-end {
+        gap: 12px;
+    }
+
+    .sv-nav-login {
+        display: none;
+    }
+
+    .sx-menu {
+        display: block;
+    }
+
+    .sx-menu summary {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-right: -12px;
+        border-radius: 50%;
+        color: var(--sv-ink);
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .sx-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .sx-menu summary::before {
+        content: "";
+        width: 18px;
+        height: 8px;
+        border-block: 1.5px solid currentColor;
+        transition: height var(--sv-quick) ease-out;
+    }
+
+    .sx-menu[open] summary::before {
+        height: 1.5px;
+        border-bottom: 0;
+    }
+
+    .sx-menu nav {
+        position: absolute;
+        top: var(--sx-bar);
+        right: var(--sx-gap);
+        left: var(--sx-gap);
+        display: grid;
+        padding: 10px 24px 18px;
+        border-radius: var(--sx-radius);
+        background: var(--sv-surface);
+        box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5), inset 0 0 0 1px var(--sv-rule);
+    }
+
+    .sx-menu nav a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--sv-rule);
+        color: var(--sv-ink);
+        font-size: 1.125rem;
+    }
+
+    .sx-menu nav a:last-child {
+        border-bottom: 0;
     }
 }

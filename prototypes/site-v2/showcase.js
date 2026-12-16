@@ -9,6 +9,7 @@ import { fitParts } from "./fit.js";
 import { initInstruct } from "./instruct.js";
 import { initKeys } from "./keys.js";
 import { initKeysGl } from "./keys-gl.js";
+import { initMenu, keepLook, landOnTarget } from "./nav.js";
 import { initPlaneGl } from "./plane-gl.js";
 import { initRecord } from "./record.js";
 import { initPlans } from "./plans.js";
@@ -81,6 +82,8 @@ function fitWindow(screen, appWindow) {
 }
 
 if (settings.has("compare")) linkReviewSwitch();
+keepLook();
+initMenu();
 initSage(document.querySelector("[data-sage-stage]").closest("section"));
 initLineReveal(document);
 initPlans(document.querySelector("[data-plans]"));
@@ -108,6 +111,8 @@ autoplay({
     desktop: hero.querySelector(".sx-desktop"),
     button: hero.querySelector("[data-hero-pause]"),
 });
+
+landOnTarget();
 
 // The WebGL scenes come last, so nothing else waits on them; the CSS scenes under them stay
 // where WebGL2 is missing or the review switch asks for CSS.

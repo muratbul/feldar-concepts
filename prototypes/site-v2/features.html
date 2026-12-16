@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content="What Feldar does for a writer, from the first plan to the last revision." />
+        <title>Features - Feldar</title>
+
+        <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png" />
+        <link rel="preload" href="../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="pages.css" />
+        <!-- The look is chosen before the first paint, so the page never flashes the other one. -->
+        <script>
+            document.documentElement.dataset.look = new URLSearchParams(location.search).get("look") === "light" ? "light" : "dark";
+        </script>
+    </head>
+    <body>
+        <a class="sv-skip" href="#main">Skip to content</a>
+
+        <header class="sv-nav">
+            <a href="showcase.html" class="sv-nav-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="Feldar" width="59" height="17" /></a>
+            <nav class="sv-nav-links" aria-label="Main">
+                <a href="features.html" aria-current="page">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="download.html">Download</a>
+                <a href="compare.html">Compare</a>
+                <a href="blog.html">Blog</a>
+            </nav>
+            <div class="sv-nav-end">
+                <a href="https://feldar.com/login" class="sv-nav-login" rel="nofollow">Log in</a>
+                <a href="https://feldar.com/login" class="sv-button sv-button--small" rel="nofollow">Start writing free</a>
+                <!-- The bar's links on a phone (nav.js). -->
+                <details class="sx-menu" data-menu>
+                    <summary aria-label="Menu"></summary>
+                    <nav aria-label="Menu">
+                        <a href="features.html" aria-current="page">Features</a>
+                        <a href="pricing.html">Pricing</a>
+                        <a href="download.html">Download</a>
+                        <a href="compare.html">Compare</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="https://feldar.com/login" rel="nofollow">Log in</a>
+                    </nav>
+                </details>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="pg-open sx-tile" aria-labelledby="page-title">
+                <div class="pg-inner">
+                    <div class="pg-open-grid">
+                        <h1 class="pg-title" id="page-title">Everything in Feldar, in the order a book needs it.</h1>
+                        <p class="pg-lead">You plan the book, write it, revise it and keep it in one place. You can also write a whole book without using the AI at all.</p>
+                    </div>
+                    <nav class="pg-index" aria-label="On this page">
+                        <a href="#plan">Plan</a>
+                        <a href="#write">Write</a>
+                        <a href="#revise">Revise</a>
+                        <a href="#keep">Keep</a>
+                    </nav>
+                </div>
+            </section>
+
+            <section class="pg-group" id="plan" aria-labelledby="plan-title">
+                <div class="sx-tile pg-pad">
+                    <div class="pg-group-name">
+                        <h2 class="sv-h2" id="plan-title">Plan the book and keep its world.</h2>
+                        <p>Your outline and your story world stay beside the page you are writing. Feldar reads them when it helps you.</p>
+                    </div>
+                </div>
+                <div class="pg-parts">
+                    <article class="pg-part pg-part--wide sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">The Canvas</h3>
+                            <p class="pg-part-text">Characters, places, items and plot beats sit on cards that you link to each other. It is made for fiction, and each project has its own.</p>
+                        </div>
+                        <div class="pg-stage pg-stage--board" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 1180" data-fit data-app-piece=".app-piece--board"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile pg-paper pg-paper--slate pg-part--wide pg-part--side">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Scenes and Draft Page</h3>
+                            <p class="pg-part-text">Every page has an outline of scenes. Write them yourself or press Generate scenes. Then write the page, or have Draft Page write a first pass for you to rework.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 420" data-fit data-app-piece=".app-piece--scenes"></div></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="pg-group" id="write" aria-labelledby="write-title">
+                <div class="sx-tile pg-pad">
+                    <div class="pg-group-name">
+                        <h2 class="sv-h2" id="write-title">Write with help you ask for.</h2>
+                        <p>Nothing is written until you ask. What Feldar suggests is marked in blue, and it stays only if you accept it.</p>
+                    </div>
+                </div>
+                <div class="pg-parts">
+                    <article class="pg-part sx-tile pg-paper">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Continue from here</h3>
+                            <p class="pg-part-text">Open the menu at your caret and Feldar writes the next lines. Accept them, revise them or dismiss them.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 560" data-fit data-app-piece="#write-continue-shot .app-piece"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Rewrite</h3>
+                            <p class="pg-part-text">Select a passage and choose Polish, Deepen or Enhance. Every changed word is marked before you apply it.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 560" data-fit data-app-piece="#write-rewrites-shot .app-piece"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Instruct</h3>
+                            <p class="pg-part-text">Say what you want changed in your own words, and Feldar rewrites only the part you selected.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 560" data-fit data-app-piece="#write-instruct-shot .app-piece"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Voice &amp; Style</h3>
+                            <p class="pg-part-text">Describe your voice or paste a sample of your writing. Feldar follows the sample until your manuscript is long enough to follow instead.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 560" data-fit data-app-piece="#write-voice-shot .app-piece"></div></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="pg-group" id="revise" aria-labelledby="revise-title">
+                <div class="sx-tile pg-pad">
+                    <div class="pg-group-name">
+                        <h2 class="sv-h2" id="revise-title">Revise before anyone else reads it.</h2>
+                        <p>Find the problems on the page first, then ask how the page reads.</p>
+                    </div>
+                </div>
+                <div class="pg-parts">
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Checks</h3>
+                            <p class="pg-part-text">Five editing checks mark each problem in your text and offer a fix. You accept it or discard it.</p>
+                        </div>
+                        <div class="pg-stage pg-stage--tall" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 608" data-fit data-app-piece=".app-piece--checks"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Lens</h3>
+                            <p class="pg-part-text">Six personas, such as the Critic and the Poet, tell you how a page lands. Type @ in Chat to ask one.</p>
+                        </div>
+                        <div class="pg-stage pg-stage--tall" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 480" data-fit data-app-piece=".app-piece--chat"></div></div>
+                    </article>
+                    <article class="pg-part pg-part--wide sx-tile">
+                        <div class="pg-part-copy pg-part-copy--only">
+                            <h3 class="pg-part-title">Sage</h3>
+                            <p class="pg-part-text">Sage is a companion you can ask about your story. Turn on Follow me and it reads along, then tells you when a detail clashes with an earlier page.</p>
+                            <p class="pg-part-more"><a class="pg-link" href="showcase.html#sage">Try Sage on the home page</a></p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="pg-group" id="keep" aria-labelledby="keep-title">
+                <div class="sx-tile pg-pad">
+                    <div class="pg-group-name">
+                        <h2 class="sv-h2" id="keep-title">Keep the book and its history.</h2>
+                        <p>Your work stays in your Library, with a record of how it was written.</p>
+                    </div>
+                </div>
+                <div class="pg-parts">
+                    <article class="pg-part sx-tile pg-paper pg-paper--moss pg-part--wide pg-part--side">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Writing record</h3>
+                            <p class="pg-part-text">Each project keeps a private count of the words you typed, the words you pasted and the words that came from Feldar.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 660" data-fit data-app-piece="#keep-record-shot .app-piece"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Library</h3>
+                            <p class="pg-part-text">Every project gets a cover, and the one you worked on last is always first.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 760" data-fit data-app-piece="#keep-library-shot .app-piece"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Import and export</h3>
+                            <p class="pg-part-text">On a paid plan, bring a draft in or take it out as Word, PDF, Markdown or plain text.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 480" data-fit data-app-piece="#keep-files-shot > *"></div></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="pg-section sx-tile" aria-labelledby="where-title">
+                <div class="pg-inner pg-split">
+                    <h2 class="sv-h2" id="where-title">Where it runs, and what it costs.</h2>
+                    <div class="pg-rows">
+                        <div class="pg-row"><h3 class="pg-row-name">In your browser</h3><p class="pg-note">On Windows, Linux, a Chromebook or a Mac.</p><a class="pg-link" href="https://feldar.com/login" rel="nofollow">Open Feldar</a></div>
+                        <div class="pg-row"><h3 class="pg-row-name">On your Mac</h3><p class="pg-note">A native app for Apple silicon.</p><a class="pg-link" href="download.html">Download</a></div>
+                        <div class="pg-row"><h3 class="pg-row-name">Free to start</h3><p class="pg-note">Starter comes with 500 credits. Paid plans start at $20 a month.</p><a class="pg-link" href="pricing.html">See the plans</a></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv-close sx-tile" aria-labelledby="close-title">
+                <div class="sv-close-inner">
+                    <h2 class="sv-close-title" id="close-title" data-line-reveal>Start your next draft in Feldar.</h2>
+                    <p class="sv-close-lead" data-line-reveal>The Starter plan is free, comes with 500 credits and needs no credit card.</p>
+                    <div class="sv-actions">
+                        <a href="https://feldar.com/login" class="sv-button sv-button--paper" rel="nofollow">Start writing free</a>
+                        <a href="download.html" class="sv-button sv-button--on-ink"><img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />Download for Mac</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- The links of feldar.com's own footer, and the legal pages. -->
+        <footer class="sv-footer sx-tile">
+            <div class="sv-footer-inner">
+                <a href="showcase.html" class="sv-footer-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="" width="59" height="17" /></a>
+                <nav class="sv-footer-columns" aria-label="Footer">
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Product</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="download.html">Download</a></li>
+                                <li><a href="pricing.html">Pricing</a></li>
+                                <li><a href="features.html">Features</a></li>
+                                <li><a href="changelog.html">Changelog</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">For writers</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://feldar.com/novel-writing-software">Novel writing software</a></li>
+                                <li><a href="https://feldar.com/ai-for-novelists">AI for novelists</a></li>
+                                <li><a href="compare.html">Compare</a></li>
+                                <li><a href="https://feldar.com/guides/how-to-outline-a-novel">Outline a novel</a></li>
+                                <li><a href="https://feldar.com/tools">Free tools</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Company</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="https://feldar.com/careers">Careers</a></li>
+                                <li><a href="mailto:support@feldar.com">Support</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Connect</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://x.com/feldarai">X</a></li>
+                                <li><a href="https://www.linkedin.com/company/feldar">LinkedIn</a></li>
+                            </ul>
+                        </div>
+                </nav>
+                <div class="sv-footer-legal">
+                    <p>© 2026 Feldar LLC</p>
+                    <ul class="sv-footer-legal-links">
+                        <li><a href="https://feldar.com/terms">Terms of Use</a></li>
+                        <li><a href="https://feldar.com/privacy">Privacy Policy</a></li>
+                        <li><a href="https://feldar.com/refund-policy">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script type="module" src="pages.js"></script>
+    </body>
+</html>
