@@ -2,7 +2,7 @@
 
 Design concepts for a Feldar website. They are experiments for feedback, not the live site.
 
-The current design is `prototypes/site-v2/showcase.html`. Earlier concepts are listed at
+The current design is `prototypes/site-v2/showcase.html`, which the site's root address opens. Earlier concepts are listed at
 `prototypes/index.html`.
 
 ## Work on it

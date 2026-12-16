@@ -693,6 +693,7 @@ body {
 
 .sv-plan-points {
     display: grid;
+    align-content: start;
     gap: 10px;
     margin-top: 24px;
     margin-bottom: 32px;
