@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-look="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex,nofollow" />
+        <meta name="description" content="Feldar is a writing app that keeps your chapters, scenes and story world together." />
+        <title>Novel writing software - Feldar</title>
+
+        <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png" />
+        <link rel="preload" href="../../assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="pages.css" />
+        <!-- The look is chosen before the first paint, so the page never flashes the other one. -->
+        <script>
+            document.documentElement.dataset.look = new URLSearchParams(location.search).get("look") === "light" ? "light" : "dark";
+        </script>
+    </head>
+    <body>
+        <a class="sv-skip" href="#main">Skip to content</a>
+
+        <header class="sv-nav">
+            <a href="showcase.html" class="sv-nav-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="Feldar" width="59" height="17" /></a>
+            <nav class="sv-nav-links" aria-label="Main">
+                <a href="features.html">Features</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="download.html">Download</a>
+                <a href="writers.html" aria-current="page">For writers</a>
+                <a href="blog.html">Blog</a>
+            </nav>
+            <div class="sv-nav-end">
+                <a href="https://feldar.com/login" class="sv-nav-login" rel="nofollow">Log in</a>
+                <a href="https://feldar.com/login" class="sv-button sv-button--small" rel="nofollow">Start writing free</a>
+                <!-- The bar's links on a phone (nav.js). -->
+                <details class="sx-menu" data-menu>
+                    <summary aria-label="Menu"></summary>
+                    <nav aria-label="Menu">
+                        <a href="features.html">Features</a>
+                        <a href="pricing.html">Pricing</a>
+                        <a href="download.html">Download</a>
+                        <a href="writers.html" aria-current="page">For writers</a>
+                        <a href="blog.html">Blog</a>
+                        <a href="https://feldar.com/login" rel="nofollow">Log in</a>
+                    </nav>
+                </details>
+            </div>
+        </header>
+
+        <main id="main">
+            <section class="pg-open sx-tile" aria-labelledby="page-title">
+                <div class="pg-inner">
+                    <div class="pg-open-grid">
+                        <h1 class="pg-title" id="page-title">Novel writing software that keeps the whole book in view.</h1>
+                        <p class="pg-lead">Your chapters, your scene plans and your story world stay in one place, beside the page you are writing.</p>
+                    </div>
+                    <div class="sv-actions pg-open-actions">
+                        <a href="https://feldar.com/login" class="sv-button" rel="nofollow">Start writing free</a>
+                        <a href="download.html" class="sv-button sv-button--quiet"><img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />Download for Mac</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="pg-glance">
+                <section class="sx-tile pg-pad" aria-labelledby="glance-title">
+                    <h2 class="sv-h2" id="glance-title">Feldar at a glance</h2>
+                    <dl>
+                        <div><dt>Made for</dt><dd>Novels and short stories. It works for essays and articles too.</dd></div>
+                        <div><dt>Runs on</dt><dd>Any modern browser, and as a Mac app.</dd></div>
+                        <div><dt>AI</dt><dd>GPT-6 and Claude 5.5, built in. It works only when you ask.</dd></div>
+                        <div><dt>Price</dt><dd>Free to start with 500 credits, then from $20 a month.</dd></div>
+                        <div><dt>Your files</dt><dd>Word, PDF, Markdown and plain text, in and out on a paid plan.</dd></div>
+                        <div><dt>Your writing</dt><dd>It stays yours, and Feldar does not train AI on it.</dd></div>
+                    </dl>
+                </section>
+                <section class="sx-tile pg-pad" aria-labelledby="else-title">
+                    <h2 class="sv-h2" id="else-title">Choose another app if you</h2>
+                    <ul class="sv-plan-points"><li>write on a phone</li><li>need to work without the internet</li><li>share drafts with beta readers inside the app</li><li>want software that writes the book for you</li></ul>
+                    <p><a class="pg-link" href="compare.html">See which one fits</a></p>
+                </section>
+            </div>
+
+            <section class="pg-three" aria-label="One page, from plan to finished">
+                    <article class="pg-part sx-tile pg-paper pg-paper--slate">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Plan the page</h3>
+                            <p class="pg-part-text">Write its scenes yourself, or have Feldar suggest them from your story so far.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 420" data-fit data-app-piece=".app-piece--scenes"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile pg-paper">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Write it</h3>
+                            <p class="pg-part-text">When the next line will not come, ask for one. You accept it, revise it or dismiss it.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 480" data-fit data-app-piece="#write-continue-shot .app-piece"></div></div>
+                    </article>
+                    <article class="pg-part sx-tile pg-paper pg-paper--moss">
+                        <div class="pg-part-copy">
+                            <h3 class="pg-part-title">Know what is yours</h3>
+                            <p class="pg-part-text">Feldar counts the words you typed and the words it gave you, for your eyes only.</p>
+                        </div>
+                        <div class="pg-stage" aria-hidden="true" data-nosnippet><div class="pg-piece" style="--sv-fit: 660" data-fit data-app-piece="#keep-record-shot .app-piece"></div></div>
+                    </article>
+            </section>
+
+            <section class="sv-questions sx-tile" aria-labelledby="questions-title">
+                <div class="sv-questions-inner">
+                    <h2 class="sv-h2" id="questions-title">Common questions</h2>
+                    <div class="sv-question-list">
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Does Feldar write the book for me?</summary>
+                            <p class="sv-question-answer">No. It can suggest the next lines, rewrite a passage or draft a first pass of a page from your scenes. Each time, you decide what stays.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Can I use it without the AI?</summary>
+                            <p class="sv-question-answer">Yes. You can write, plan and organize a whole book without using the AI, and none of that uses credits.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Can I bring in a book I have started?</summary>
+                            <p class="sv-question-answer">Yes, on a paid plan. Feldar takes Word, PDF, Markdown and plain text files of up to 20 MB each.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">Does it work on Windows?</summary>
+                            <p class="sv-question-answer">Yes, in your browser. A Windows app is on its way.</p>
+                        </details>
+                        <details class="sv-question" name="questions">
+                            <summary class="sv-question-ask">What does it cost?</summary>
+                            <p class="sv-question-answer">Starter is free and comes with 500 credits. Paid plans start at $20 a month and differ only in the credits and the AI models you get.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sv-close sx-tile" aria-labelledby="close-title">
+                <div class="sv-close-inner">
+                    <h2 class="sv-close-title" id="close-title" data-line-reveal>Start your next draft in Feldar.</h2>
+                    <p class="sv-close-lead" data-line-reveal>The Starter plan is free, comes with 500 credits and needs no credit card.</p>
+                    <div class="sv-actions">
+                        <a href="https://feldar.com/login" class="sv-button sv-button--paper" rel="nofollow">Start writing free</a>
+                        <a href="download.html" class="sv-button sv-button--on-ink"><img src="../../assets/icons/apple.svg" alt="" width="13" height="16" />Download for Mac</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- The links of feldar.com's own footer, and the legal pages. -->
+        <footer class="sv-footer sx-tile">
+            <div class="sv-footer-inner">
+                <a href="showcase.html" class="sv-footer-logo" aria-label="Feldar home"><img src="../../assets/logo-nav.svg" alt="" width="59" height="17" /></a>
+                <nav class="sv-footer-columns" aria-label="Footer">
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Product</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="download.html">Download</a></li>
+                                <li><a href="pricing.html">Pricing</a></li>
+                                <li><a href="features.html">Features</a></li>
+                                <li><a href="changelog.html">Changelog</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">For writers</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="writers.html">Guides and tools</a></li>
+                                <li><a href="compare.html">Compare apps</a></li>
+                                <li><a href="novel-writing-software.html">Novel writing software</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Company</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="about.html">About</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                <li><a href="https://feldar.com/careers">Careers</a></li>
+                                <li><a href="mailto:support@feldar.com">Support</a></li>
+                            </ul>
+                        </div>
+                        <div class="sv-footer-column">
+                            <p class="sv-footer-title">Connect</p>
+                            <ul class="sv-footer-links">
+                                <li><a href="https://x.com/feldarai">X</a></li>
+                                <li><a href="https://www.linkedin.com/company/feldar">LinkedIn</a></li>
+                            </ul>
+                        </div>
+                </nav>
+                <div class="sv-footer-legal">
+                    <p>© 2026 Feldar LLC</p>
+                    <ul class="sv-footer-legal-links">
+                        <li><a href="https://feldar.com/terms">Terms of Use</a></li>
+                        <li><a href="https://feldar.com/privacy">Privacy Policy</a></li>
+                        <li><a href="https://feldar.com/refund-policy">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script type="module" src="pages.js"></script>
+    </body>
+</html>
