@@ -1,8 +1,8 @@
 /* The plain concept (December 2026), asked for by the team's designer after Notion, ElevenLabs,
    Grok and Devin. One column, one left edge, one grid of twelve, one kind of cell and two sizes
    of heading. The page is black, white and grey; colour comes from the app's own pictures, the
-   book covers at the close most of all, and from Sage's one blue cell. The pictures keep still
-   for now, on purpose. */
+   book covers at the close most of all, and from Sage's one blue cell. Only the hero's window
+   moves, as the app does when someone works in it; the pictures below it keep still. */
 @import "../../styles/tokens.css";
 @import "../../styles/base.css";
 @import "../editor-hero/app-window.css";
@@ -197,7 +197,10 @@ body {
 /* Every section opens the same way as the hero, on the left edge: a title, one sentence under
    it and, where there is something to press, the buttons. */
 .pl-hero {
-    padding-top: clamp(48px, 6vw, 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: clamp(40px, 5vw, 56px) var(--pl-gap);
+    padding-top: clamp(48px, 6vw, 72px);
 }
 
 /* A link in the bar lands on the section's title, not on the space above it. */
@@ -251,7 +254,105 @@ body {
 /* The app's whole window, across the column in the hero and in Sage's cell. Its own narrow
    layouts answer to this box (container queries in app-window.css). */
 .pl-app {
-    margin-top: clamp(40px, 5vw, 64px);
+    position: relative;
+    grid-column: 1 / -1;
+    /* As tall as the first screen has room for, within reason, so the work is in sight. */
+    height: clamp(540px, 100svh - 410px, 760px);
+}
+
+/* The scenes of the hero's demo, as lines of text on the grid's last four columns. The one on
+   screen is in ink. */
+.pl-scenes {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+    align-self: end;
+}
+
+.pl-scenes .eh-parts {
+    width: 100%;
+}
+
+.pl-scenes .eh-part {
+    display: block;
+    width: 100%;
+    padding-block: 8px;
+    border-top: 1px solid var(--pl-rule);
+    color: var(--pl-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.pl-scenes .eh-part:hover,
+.pl-scenes .eh-part[aria-selected="true"] {
+    color: var(--pl-ink);
+}
+
+.pl-scenes .eh-part[aria-selected="true"] {
+    border-top-color: var(--pl-ink);
+    font-weight: 500;
+}
+
+/* Pause and play, over the list, where they are in sight on every screen. */
+.pl-pause {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--pl-cell);
+}
+
+.pl-pause:hover {
+    background: #e8e8e6;
+}
+
+.pl-pause::before {
+    content: "";
+    width: 10px;
+    height: 12px;
+    background: linear-gradient(to right, currentColor 0 35%, transparent 35% 65%, currentColor 65%);
+}
+
+.pl-pause[data-state="paused"]::before {
+    background: currentColor;
+    clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+
+/* The drawn mouse (site-v2/pointer.js): one shape at a time, its hot spot on the point. */
+.sx-pointer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+}
+
+.sx-pointer[data-shown] {
+    opacity: 1;
+}
+
+.sx-pointer svg {
+    position: absolute;
+    display: none;
+    max-width: none;
+    filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+    transition: scale 90ms ease-out;
+}
+
+.sx-pointer[data-over="arrow"] [data-shape="arrow"],
+.sx-pointer[data-over="hand"] [data-shape="hand"],
+.sx-pointer[data-over="text"] [data-shape="text"] {
+    display: block;
+}
+
+.sx-pointer[data-held] :is([data-shape="arrow"], [data-shape="hand"]) {
+    scale: 0.88;
 }
 
 .pl-window {
@@ -267,8 +368,23 @@ body {
 }
 
 .pl-window--hero {
-    --sv-fit: 1200;
-    height: 800px;
+    --sv-fit: 1360;
+    height: 100%;
+    /* The app's menus stack among themselves, under the drawn mouse. */
+    isolation: isolate;
+}
+
+/* Room under each page, so that the line being worked on can be scrolled up into sight where
+   the window's foot is below the screen's. The bar that would show for it stays hidden, as a Mac's
+   does at rest. */
+.pl-window--hero .app-view .app-scroll {
+    padding-bottom: 320px;
+    scrollbar-width: none;
+}
+
+/* The panel's 40% is of the app's own window. */
+.pl-window--hero .app-scenes {
+    flex-basis: calc(0.4px * var(--sv-fit));
 }
 
 .pl-window--sage {
@@ -332,8 +448,7 @@ body {
 }
 
 /* The pictures keep still: the parts come with small entrances of their own. */
-.pl-shot *,
-.pl-app * {
+.pl-shot * {
     animation: none !important;
     transition: none !important;
 }
@@ -745,6 +860,15 @@ body {
         height: 440px;
     }
 
+    /* On a tall tablet the window keeps a window's proportions, and the app is drawn larger. */
+    .pl-app {
+        height: 64vw;
+    }
+
+    .pl-window--hero {
+        --sv-fit: 1040;
+    }
+
     .pl-window--sage {
         /* Under 760px the app's title bar makes room for the lights. */
         --sv-fit: 750;
@@ -823,15 +947,40 @@ body {
     .pl-piece--scenes { --sv-fit: 400; }
     .pl-piece--library { --sv-fit: 460; }
 
-    /* The windows take the app's narrow layout, the hero's opened on the passage with its
-       rewrite. */
-    .pl-window--hero {
-        --sv-fit: 460;
-        height: 712px;
+    /* The list of scenes goes under the window, a row each. */
+    .pl-hero {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .pl-window--hero [data-view="rewrite"] .app-prose > p:first-child {
-        display: none;
+    .pl-scenes {
+        order: 1;
+        margin-top: -24px;
+    }
+
+    .pl-scenes .eh-part {
+        padding-block: 11px;
+    }
+
+    /* The window takes the app's narrow layout at its own size. Every page has one height and
+       scrolls inside it, so nothing under the hero moves as it plays. */
+    .pl-app {
+        height: min(600px, 100svh - 140px);
+    }
+
+    .pl-window--hero {
+        --sv-fit: 280;
+        width: 100%;
+    }
+
+    .pl-window--hero .app-view:not([data-panel]) > :is(.app-scroll, .app-record) {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden auto;
+    }
+
+    /* The Scenes panel stands under its page here, so the two scroll as one. */
+    .pl-window--hero .app-view[data-panel] {
+        overflow-y: auto;
     }
 
     .pl-window--sage {

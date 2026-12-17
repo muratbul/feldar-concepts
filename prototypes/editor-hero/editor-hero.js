@@ -72,6 +72,16 @@ export async function streamNodes(target, nodes, signal) {
     return true;
 }
 
+// Where the part of a scrolling page that the visitor can see ends. The window may stand partly
+// below the foot of the screen; with only a strip of it showing, its own foot is used.
+const SCREEN_MARGIN = 16;
+const LEAST_SEEN = 200;
+
+export function seenBottom(view) {
+    const foot = window.innerHeight - SCREEN_MARGIN;
+    return foot - view.top < LEAST_SEEN ? view.bottom : Math.min(view.bottom, foot);
+}
+
 // Brings an element into view inside the window's own scrolling page, as the app would,
 // without moving the web page the window sits in: scrollIntoView would scroll every
 // scrolling ancestor, the page included, which a window playing by itself must never do.
@@ -83,7 +93,8 @@ function revealInWindow(element) {
     // The window may be zoomed: its scroll offset is in its own pixels, the boxes in the
     // screen's.
     const ownPerScreen = scroller.clientHeight / view.height;
-    if (box.bottom > view.bottom) scroller.scrollTop += (box.bottom - view.bottom) * ownPerScreen;
+    const bottom = seenBottom(view);
+    if (box.bottom > bottom) scroller.scrollTop += (box.bottom - bottom) * ownPerScreen;
     else if (box.top < view.top) scroller.scrollTop -= (view.top - box.top) * ownPerScreen;
 }
 
@@ -221,7 +232,12 @@ function initContinue(view, hero) {
 
         hero.setState(view, "continuing");
         const prepared = view.querySelector(`template[data-suggestion-text="${name}"]`);
-        if (!(await streamWords(suggestion, prepared.content.textContent, signal))) return;
+        // The window follows the new lines as they come in, as it does a rewrite's card.
+        const growth = new ResizeObserver(() => revealInWindow(suggestion));
+        growth.observe(suggestion);
+        const isWhole = await streamWords(suggestion, prepared.content.textContent, signal);
+        growth.disconnect();
+        if (!isWhole) return;
 
         hero.setState(view, "pending");
         openPreviewMenu();

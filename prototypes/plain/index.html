@@ -43,7 +43,10 @@
         </header>
 
         <main id="main">
-            <section class="pl-wrap pl-hero" aria-labelledby="hero-title">
+            <!-- The app at work, as in site-v2's showcase: a drawn mouse plays five scenes in the real
+                 window until the visitor presses in it. The list names the scene on screen and opens
+                 any of them. plain.js mounts the sample editor and puts its parts in the slots. -->
+            <section class="pl-wrap pl-hero" aria-labelledby="hero-title" data-editor-mount>
                 <div class="pl-head">
                     <h1 class="pl-h1" id="hero-title">The writing app that keeps you the author.</h1>
                     <p class="pl-lead">Write a novel or an essay in one editor. When you ask for help, Feldar suggests a change and you decide whether it stays.</p>
@@ -53,9 +56,12 @@
                     </div>
                 </div>
 
-                <!-- The whole app as a still picture, with a suggested rewrite waiting (plain.js). -->
-                <div class="pl-app" role="img" aria-label="A chapter open in Feldar. A passage is selected, and a suggested rewrite with its new words marked waits under it to be applied or discarded." data-nosnippet>
-                    <div class="pl-window pl-window--hero" data-fit data-app-window></div>
+                <div class="pl-scenes" data-slot="parts">
+                    <button type="button" class="pl-pause" data-hero-pause hidden></button>
+                </div>
+
+                <div class="pl-app" data-nosnippet>
+                    <div class="pl-window pl-window--hero" data-fit data-slot="window"></div>
                 </div>
             </section>
 

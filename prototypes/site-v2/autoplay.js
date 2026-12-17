@@ -4,6 +4,7 @@
 // the tab is hidden and can be paused. Picking a scene from the list plays from that scene. The
 // first press inside the window hands it to the visitor, who can press play to have it back.
 // Visitors who ask for reduced motion see it still until they press play.
+import { seenBottom } from "../editor-hero/editor-hero.js";
 import { createPointer } from "./pointer.js";
 
 const REACH_LIMIT = 15000;
@@ -248,7 +249,7 @@ export function autoplay({ hero, stage, desktop, button }) {
             const box = element.getBoundingClientRect();
             const room = scroller.getBoundingClientRect();
             const above = box.top - room.top - SCROLL_MARGIN;
-            const below = box.bottom - room.bottom + SCROLL_MARGIN;
+            const below = box.bottom - seenBottom(room) + SCROLL_MARGIN;
             const distance = above < 0 ? above : Math.min(Math.max(below, 0), above);
             // The window is zoomed, and it scrolls in its own pixels.
             if (distance) await scrollBy(scroller, distance * (scroller.clientHeight / room.height), SCROLL_INTO_VIEW);
