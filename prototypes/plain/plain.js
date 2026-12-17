@@ -50,6 +50,12 @@ initMenu();
 initPlans(document.querySelector("[data-plans]"));
 
 const hero = document.querySelector("[data-editor-mount]");
+
+// The bar wears the hero's tint while it stands on the hero, and is white on the page below.
+const bar = document.querySelector(".pl-bar");
+new IntersectionObserver(([entry]) => bar.toggleAttribute("data-past", !entry.isIntersecting), {
+    rootMargin: `-${bar.offsetHeight}px 0px 0px 0px`,
+}).observe(hero);
 const [stage] = await Promise.all([
     mountHero(hero),
     mountPieces(document),

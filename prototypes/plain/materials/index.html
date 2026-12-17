@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="robots" content="noindex,nofollow" />
+        <title>Materials for the hero</title>
+        <style>body { margin: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font: 14px system-ui; } canvas { display: block; width: 100%; border-radius: 10px; }</style>
+    </head>
+    <body>
+        <script type="module">
+            import { draw } from "./make.js";
+            import { RECIPES } from "./recipes.js";
+            const only = new URLSearchParams(location.search).get("only");
+            for (const [name, material] of Object.entries(RECIPES)) {
+                if (only && !name.startsWith(only)) continue;
+                const figure = document.createElement("div");
+                figure.append(name, draw(material, 960, 520));
+                document.body.append(figure);
+            }
+            document.body.dataset.done = "";
+        </script>
+    </body>
+</html>

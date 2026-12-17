@@ -1,8 +1,10 @@
 /* The plain concept (December 2026), asked for by the team's designer after Notion, ElevenLabs,
    Grok and Devin. One column, one left edge, one grid of twelve, one kind of cell and two sizes
-   of heading. The page is black, white and grey; colour comes from the app's own pictures, the
-   book covers at the close most of all, and from Sage's one blue cell. Only the hero's window
-   moves, as the app does when someone works in it; the pictures below it keep still. */
+   of heading. The page is black and white on a warm stone. Colour at full strength is kept to a
+   few places: the picture behind the app in the hero, Sage's one cell in a colour from the same
+   picture, and the book covers at the close. The hues are warm, against one dark navy ink; there is
+   no bright blue or green of the page's own. Only the hero's window moves, as the app does when
+   someone works in it; the pictures below it keep still. */
 @import "../../styles/tokens.css";
 @import "../../styles/base.css";
 @import "../editor-hero/app-window.css";
@@ -11,12 +13,14 @@
 
 :root {
     --pl-ground: #ffffff;
-    --pl-cell: #f5f5f4;
+    /* Stone, as slight as ElevenLabs' #f5f3f1: the hero's ground and every cell. */
+    --pl-cell: #f6f3f1;
     --pl-ink: #0e0e0e;
-    --pl-soft: #62625f;
-    --pl-rule: #e6e6e4;
-    --pl-sage: #b9d7fb;
-    --pl-sage-soft: #33475f;
+    --pl-soft: #625e59;
+    --pl-rule: #e7e3de;
+    --pl-sage: #f3c795;
+    --pl-sage-soft: #5c4120;
+    --pl-picture: url("materials/tunnels-ink.webp");
     --pl-font: "Inter Variable", Inter, system-ui, sans-serif;
     --pl-max: 1200px;
     --pl-gutter: clamp(20px, 4vw, 48px);
@@ -33,6 +37,13 @@
 
 html {
     scroll-padding-top: 68px;
+}
+
+/* The hero's ground is as wide as the screen, which is wider than the page where there is a
+   scrollbar. */
+html,
+body {
+    overflow-x: clip;
 }
 
 body {
@@ -73,6 +84,10 @@ body {
     position: sticky;
     top: 0;
     z-index: 10;
+    background: var(--pl-cell);
+}
+
+.pl-bar[data-past] {
     background: var(--pl-ground);
 }
 
@@ -196,11 +211,29 @@ body {
 
 /* Every section opens the same way as the hero, on the left edge: a title, one sentence under
    it and, where there is something to press, the buttons. */
+/* The hero is a section of its own: stone from edge to edge, from the top of the screen to a little
+   under the picture, where the white page begins. */
 .pl-hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(40px, 5vw, 56px) var(--pl-gap);
-    padding-top: clamp(48px, 6vw, 72px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 56px);
+    padding-block: clamp(48px, 6vw, 72px) clamp(40px, 6vw, 88px);
+}
+
+.pl-hero::before {
+    content: "";
+    position: absolute;
+    inset: -68px 0 0;
+    z-index: -1;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: var(--pl-cell);
+}
+
+.pl-hero .pl-button--quiet {
+    box-shadow: inset 0 0 0 1px rgb(60 35 20 / 0.14);
 }
 
 /* A link in the bar lands on the section's title, not on the space above it. */
@@ -251,28 +284,49 @@ body {
     margin-top: 28px;
 }
 
-/* The app's whole window, across the column in the hero and in Sage's cell. Its own narrow
-   layouts answer to this box (container queries in app-window.css). */
+/* The hero's picture, in the page's own column, with the app's whole window standing on it. */
 .pl-app {
+    --side: clamp(28px, 6vw, 88px);
     position: relative;
-    grid-column: 1 / -1;
     /* As tall as the first screen has room for, within reason, so the work is in sight. */
-    height: clamp(540px, 100svh - 410px, 760px);
+    height: clamp(640px, 100svh - 320px, 880px);
+    padding: clamp(28px, 4.8vw, 72px) var(--side);
+    border-radius: 20px;
+    background: var(--pl-picture) center / cover;
 }
 
-/* Pause and play, over the window's right corner, where they are in sight on every screen. */
+/* Pause and play, in the picture's bottom right corner, beside the window and never over it. Where
+   that corner is below the foot of the screen, the button waits at the foot and goes down to its
+   corner as the picture comes into view. */
+.pl-corner {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: var(--side);
+    padding: 16px;
+    pointer-events: none;
+}
+
 .pl-pause {
-    align-self: end;
+    position: sticky;
+    bottom: 16px;
     display: grid;
+    flex-shrink: 0;
     place-items: center;
+    align-self: end;
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--pl-cell);
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: 0 1px 4px rgb(24 16 34 / 0.2);
+    pointer-events: auto;
 }
 
 .pl-pause:hover {
-    background: #e8e8e6;
+    background: #ffffff;
 }
 
 .pl-pause::before {
@@ -322,6 +376,8 @@ body {
     scale: 0.88;
 }
 
+/* The app's whole window, in the hero and in Sage's cell. Its own narrow layouts answer to this
+   box (container queries in app-window.css). */
 .pl-window {
     container-type: inline-size;
     width: calc(var(--sv-fit) * 1px);
@@ -339,6 +395,13 @@ body {
     height: 100%;
     /* The app's menus stack among themselves, under the drawn mouse. */
     isolation: isolate;
+}
+
+.pl-window--hero .app {
+    box-shadow:
+        0 0 0 1px rgb(24 16 34 / 0.12),
+        0 2px 8px rgb(24 16 34 / 0.1),
+        0 28px 64px -18px rgb(24 16 34 / 0.5);
 }
 
 /* Room under each page, so that the line being worked on can be scrolled up into sight where
@@ -360,7 +423,7 @@ body {
 }
 
 .pl-window--sage .app {
-    box-shadow: 0 0 0 1px rgb(20 50 90 / 0.14);
+    box-shadow: 0 0 0 1px rgb(90 50 15 / 0.16);
 }
 
 .pl-sage-page {
@@ -827,9 +890,11 @@ body {
         height: 440px;
     }
 
-    /* On a tall tablet the window keeps a window's proportions, and the app is drawn larger. */
+    /* On a tall tablet the picture keeps a window's proportions, and the app is drawn larger. */
     .pl-app {
-        height: 64vw;
+        --side: 60px;
+        height: 72vw;
+        padding-block: 40px;
     }
 
     .pl-window--hero {
@@ -914,21 +979,22 @@ body {
     .pl-piece--scenes { --sv-fit: 400; }
     .pl-piece--library { --sv-fit: 460; }
 
-    /* The button goes under the window, clear of the two above it. */
-    .pl-hero {
-        grid-template-columns: minmax(0, 1fr);
+    /* The picture's margins are too narrow for the button, so it has a foot for it. */
+    .pl-corner {
+        width: auto;
+        padding: 14px;
     }
 
     .pl-pause {
-        order: 1;
-        justify-self: end;
-        margin-top: -24px;
+        position: static;
     }
 
     /* The window takes the app's narrow layout at its own size. Every page has one height and
        scrolls inside it, so nothing under the hero moves as it plays. */
     .pl-app {
-        height: min(600px, 100svh - 140px);
+        --side: 16px;
+        height: min(660px, 100svh - 84px);
+        padding-block: 20px 64px;
     }
 
     .pl-window--hero {
