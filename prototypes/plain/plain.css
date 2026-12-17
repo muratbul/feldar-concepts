@@ -453,6 +453,7 @@ body {
 
 .pl-cell--tall { grid-row: span 2; }
 .pl-cell--12 { grid-column: span 12; }
+.pl-cell--8 { grid-column: span 8; }
 .pl-cell--6 { grid-column: span 6; }
 .pl-cell--4 { grid-column: span 4; }
 .pl-cell--3 { grid-column: span 3; }
@@ -466,6 +467,10 @@ body {
     margin-top: 4px;
     color: var(--pl-soft);
     text-wrap: pretty;
+}
+
+.pl-cell--8 .pl-cell-text p {
+    max-width: 36rem;
 }
 
 .pl-shot {
@@ -500,6 +505,7 @@ body {
     padding-bottom: var(--pl-pad);
 }
 
+.pl-cell--8,
 .pl-cell--4 {
     --pl-shot: 316px;
 }
@@ -583,14 +589,12 @@ body {
     clip-path: inset(64px -8px 0);
 }
 
-/* The picture ends on the passage it is about, and on one whole reply. */
-.pl-piece--instruct .app-prose > p:last-child,
-.pl-piece--lens .app-chat-reply:last-child {
+/* The picture ends on the passage it is about. */
+.pl-piece--instruct .app-prose > p:last-child {
     display: none;
 }
 
 .pl-piece--checks { --sv-fit: 356; padding-bottom: var(--pl-pad); }
-.pl-piece--lens { --sv-fit: 400; }
 .pl-piece--scenes { --sv-fit: 620; }
 
 .pl-piece--checks > .app-checks-panel {
@@ -603,7 +607,8 @@ body {
     color: var(--app-text);
 }
 
-.pl-piece--board { --sv-fit: 500; }
+/* The whole board, from its first card to its last. */
+.pl-piece--board { --sv-fit: 1180; }
 
 /* Cells of words alone. */
 .pl-cell--words {
@@ -947,6 +952,7 @@ body {
         --pl-shot: 300px;
     }
 
+    .pl-cell--8,
     .pl-cell--4 {
         --pl-shot: 280px;
     }
@@ -959,9 +965,19 @@ body {
     }
 }
 
+/* The whole board would be too small here, so the Canvas shows its first two columns. */
+@media (min-width: 961px) and (max-width: 1080px) {
+    .pl-piece--board { --sv-fit: 720; }
+
+    .pl-piece--board .app-board {
+        left: -64px;
+    }
+}
+
 /* Under this the pictures would be too small side by side, so each cell takes the whole row with
    its words on the left and its picture on the right. */
 @media (max-width: 960px) {
+    .pl-cell--8,
     .pl-cell--6,
     .pl-cell--4 {
         --pl-shot: 332px;
@@ -970,6 +986,9 @@ body {
         grid-column: span 12;
     }
 
+    .pl-piece--board { --sv-fit: 500; }
+
+    .pl-cell--8 .pl-shot,
     .pl-cell--6 .pl-shot,
     .pl-cell--4 .pl-shot {
         height: var(--pl-shot);
@@ -980,8 +999,6 @@ body {
     .pl-page--follow .pl-page-body {
         padding: 24px 20px 0;
     }
-
-    .pl-piece--lens { --sv-fit: 480; }
 
     .pl-cell--tall {
         --pl-shot: 592px;
@@ -1034,14 +1051,11 @@ body {
         display: block;
     }
 
-    .pl-cell--6,
-    .pl-cell--4 {
-        display: flex;
-    }
-
+    .pl-cell--8,
     .pl-cell--6,
     .pl-cell--4 {
         --pl-shot: 356px;
+        display: flex;
     }
 
     .pl-cell:has(.pl-piece--instruct, .pl-page--follow) {
@@ -1056,6 +1070,7 @@ body {
         --pl-shot: 704px;
     }
 
+    .pl-cell--8 .pl-shot,
     .pl-cell--6 .pl-shot,
     .pl-cell--4 .pl-shot {
         height: auto;
@@ -1073,7 +1088,6 @@ body {
 
     .pl-piece--record,
     .pl-piece--instruct { --sv-fit: 400; }
-    .pl-piece--lens { --sv-fit: 360; }
     .pl-piece--scenes { --sv-fit: 400; }
 
     /* The picture's margins are too narrow for the button, so it has a foot for it. */
