@@ -1,7 +1,7 @@
 // Puts the app on the page. Every part is the real one from prototypes/editor-hero, taken by
 // site-v2's own helpers, so it stays sharp at any size. The hero's window plays itself, with
-// site-v2's player; the parts in the sections below are still pictures. The menu and the billing
-// switch are site-v2's too.
+// site-v2's player; the parts in the sections below are pictures, a few of which move once as they
+// come into sight (motion.js). The menu and the billing switch are site-v2's too.
 import { mountPieces } from "../site-v2/app-pieces.js";
 import { loadAppSource, takePart } from "../site-v2/app-source.js";
 import { autoplay } from "../site-v2/autoplay.js";
@@ -9,6 +9,7 @@ import { mountEditor } from "../site-v2/editor-window.js";
 import { fitParts } from "../site-v2/fit.js";
 import { initMenu } from "../site-v2/nav.js";
 import { initPlans } from "../site-v2/plans.js";
+import { initMotion } from "./motion.js";
 
 // The editor's parts arrive together in the hero, which the editor listens on. The window goes to
 // its slot. The editor and the player work through the list of scenes, so it stays, out of sight,
@@ -65,6 +66,7 @@ const [stage] = await Promise.all([
 // The sections' pictures take neither the pointer nor the keyboard.
 for (const picture of document.querySelectorAll(".pl-shot > *")) picture.inert = true;
 fitParts(document);
+initMotion(document);
 autoplay({
     hero,
     stage,

@@ -87,6 +87,7 @@
                             <use href="#sg-arrow" fill="url(#sg-body)" stroke="url(#sg-light)" stroke-width="2.8" stroke-linejoin="round" stroke-opacity="0.65" />
                         </symbol>
                         <symbol id="sg-voice" viewBox="0 0 16 16"><path d="M5.42 3V13M3 6.64V9.36M8 5.42V10.58M10.58 4.21V11.79M13 6.64V9.36" /></symbol>
+                        <symbol id="sg-arrow-up" viewBox="0 0 14 14"><path d="M7 11.5V2.5M3 6.5L7 2.5L11 6.5" /></symbol>
                         <symbol id="sg-chat" viewBox="0 0 14 14"><path d="M10.38 10.08C10.38 10.08 10.43 10.05 10.5 10C11.58 9.17 12.25 7.98 12.25 6.65C12.25 4.17 9.9 2.15 7 2.15C4.1 2.15 1.75 4.17 1.75 6.65C1.75 9.13 4.1 11.07 7 11.07C7.25 11.07 7.65 11.05 8.22 11.02C8.95 11.5 9.78 11.85 10.72 11.85C11.01 11.85 11.15 11.61 10.96 11.37C10.68 11.02 10.54 10.51 10.38 10.08Z" /></symbol>
                         <symbol id="sg-copy" viewBox="0 0 14 14"><path d="M9.21 4.51V3.41C9.21 2.49 8.47 1.75 7.55 1.75H3.41C2.49 1.75 1.75 2.49 1.75 3.41V7.55C1.75 8.47 2.49 9.21 3.41 9.21H4.51" /><path d="M6.17 4.51H10.59C11.51 4.51 12.25 5.25 12.25 6.17V10.59C12.25 11.51 11.51 12.25 10.59 12.25H6.17C5.25 12.25 4.51 11.51 4.51 10.59V6.17C4.51 5.25 5.25 4.51 6.17 4.51Z" /></symbol>
                         <symbol id="sg-check" viewBox="0 0 14 14"><path d="M2.75 7.25L5.5 10L11.25 4" /></symbol>
@@ -99,7 +100,7 @@
                 <div class="pl-grid">
                     <!-- The only strong colour on the page. The story is Children of the Tunnels, the
                          example every new workspace opens with, and the prose is its third page. -->
-                    <article class="pl-cell pl-cell--12 pl-cell--sage">
+                    <article class="pl-cell pl-cell--12 pl-cell--sage" data-move="sage">
                         <div class="pl-cell-text">
                             <h3 class="pl-h3">Ask Sage</h3>
                             <p>Ask about anything in your story. Sage answers beside the page and names the pages it read.</p>
@@ -213,7 +214,7 @@
                 </div>
 
                 <div class="pl-grid">
-                    <article class="pl-cell pl-cell--6 pl-cell--tall">
+                    <article class="pl-cell pl-cell--6 pl-cell--tall" data-move="record">
                         <div class="pl-cell-text">
                             <h3 class="pl-h3">Writing record</h3>
                             <p>Feldar keeps a private count of the words you typed, the words you pasted and the words that came from Feldar.</p>
@@ -245,7 +246,7 @@
                         </div>
                     </article>
 
-                    <article class="pl-cell pl-cell--4">
+                    <article class="pl-cell pl-cell--4" data-move="canvas">
                         <div class="pl-cell-text">
                             <h3 class="pl-h3">Canvas</h3>
                             <p>Characters, places and plot beats sit on linked cards beside your story.</p>
@@ -255,7 +256,7 @@
                         </div>
                     </article>
 
-                    <article class="pl-cell pl-cell--4">
+                    <article class="pl-cell pl-cell--4" data-move="checks">
                         <div class="pl-cell-text">
                             <h3 class="pl-h3">Checks</h3>
                             <p>Five editing checks mark issues in the text and offer a fix you accept or discard.</p>
@@ -399,18 +400,41 @@
             </section>
 
             <section class="pl-wrap pl-section pl-close" aria-labelledby="close-title">
-                <div class="pl-cell pl-close-cell">
-                    <div class="pl-close-text">
-                        <h2 class="pl-h2" id="close-title">Start your next draft in Feldar.</h2>
-                        <p class="pl-lead">The Starter plan is free, comes with 500 credits and needs no credit card.</p>
-                        <div class="pl-actions">
-                            <a href="https://feldar.com/login" class="pl-button" rel="nofollow">Start writing free</a>
-                            <a href="https://feldar.com/download" class="pl-button pl-button--quiet">Download for Mac</a>
+                <div class="pl-close-panel" data-move="close">
+                    <div class="pl-says">
+                        <span class="pl-sage-light" aria-hidden="true"></span>
+                        <!-- Sage, drawn large, in the colours it has on a dark page. -->
+                        <svg class="pl-sage" viewBox="-2 -2 26 26" aria-hidden="true" focusable="false">
+                            <defs>
+                                <linearGradient id="pl-sage-light" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="0" y2="24">
+                                    <stop offset="0" stop-color="#7cc4ff" /><stop offset="0.5" stop-color="#eef0ff" /><stop offset="1" stop-color="#ffb547" />
+                                </linearGradient>
+                                <linearGradient id="pl-sage-edge" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="0" y2="24">
+                                    <stop offset="0" stop-color="#aad8fc" /><stop offset="0.5" stop-color="#f4f5fc" /><stop offset="1" stop-color="#ffce85" />
+                                </linearGradient>
+                                <linearGradient id="pl-sage-body" gradientUnits="userSpaceOnUse" x1="0" y1="-2" x2="0" y2="24">
+                                    <stop offset="0" stop-color="#e5f2f9" /><stop offset="0.5" stop-color="#fcfaf9" /><stop offset="1" stop-color="#ffefd4" />
+                                </linearGradient>
+                                <filter id="pl-sage-near" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.5" /></filter>
+                                <filter id="pl-sage-far" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" /></filter>
+                                <filter id="pl-sage-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.55" /></filter>
+                                <path id="pl-sage-arrow" d="M1 1L8.6 21.4L12.8 13.4L20.4 8.4Z" />
+                            </defs>
+                            <use href="#pl-sage-arrow" fill="url(#pl-sage-light)" stroke="url(#pl-sage-light)" stroke-width="2.8" stroke-linejoin="round" filter="url(#pl-sage-far)" opacity="0.5" />
+                            <use href="#pl-sage-arrow" fill="url(#pl-sage-light)" stroke="url(#pl-sage-light)" stroke-width="2.8" stroke-linejoin="round" filter="url(#pl-sage-near)" opacity="0.7" />
+                            <use href="#pl-sage-arrow" fill="url(#pl-sage-edge)" stroke="url(#pl-sage-edge)" stroke-width="2.8" stroke-linejoin="round" />
+                            <use href="#pl-sage-arrow" fill="url(#pl-sage-body)" stroke="url(#pl-sage-body)" stroke-width="1" stroke-linejoin="round" filter="url(#pl-sage-soft)" />
+                        </svg>
+                        <div class="pl-says-bubble">
+                            <h2 class="pl-h2" id="close-title"><span class="sr-only">Sage says </span><span class="pl-line" data-said>I’ll be right here when you start your next draft.</span><span class="pl-line">Ask about your story and I’ll name the pages I read.</span><span class="pl-line">I won’t read along until you turn Follow me on.</span></h2>
+                            <p class="pl-lead">The Starter plan is free, comes with 500 credits and needs no credit card.</p>
+                            <div class="pl-actions">
+                                <a href="https://feldar.com/login" class="pl-button" rel="nofollow">Start writing free</a>
+                                <a href="https://feldar.com/download" class="pl-button pl-button--quiet">Download for Mac</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="pl-shot" aria-hidden="true" data-nosnippet>
-                        <div class="pl-piece pl-piece--library" data-fit data-app-piece=".app-piece--library"></div>
-                    </div>
+                    <button type="button" class="pl-pause" hidden></button>
                 </div>
             </section>
         </main>

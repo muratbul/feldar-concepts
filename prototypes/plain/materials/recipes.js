@@ -68,6 +68,14 @@ const TUNNELS = {
     ],
 };
 
+// Eight lights on an oval round a point, stronger toward the lower right.
+function ring(x, y) {
+    return Array.from({ length: 8 }, (_, k) => {
+        const way = (k / 8) * Math.PI * 2 + 0.3;
+        return { x: x + Math.cos(way) * 1.25, y: y + Math.sin(way) * 0.8, reach: 0.36, power: 1 + 0.6 * Math.cos(way - 0.5) };
+    });
+}
+
 Object.assign(RECIPES, {
     gradient: lantern({ seed: 5, lights: LIGHTS, ramp: RAMPS.ember }),
     pages: pages({ seed: 5, leaves: 118, lights: LIGHTS, ramp: RAMPS.ember, other: RAMPS.plum }),
@@ -76,4 +84,7 @@ Object.assign(RECIPES, {
         strata({ seed: 5, sheets: 17, rough: 1.25, fall: 0.034, lights: TUNNEL_LIGHTS, ramp, other }),
     ])),
     glass: glass({ seed: 5, lights: LIGHTS, ramp: RAMPS.ember, other: RAMPS.plum }),
+    // The close: the same paper in Ink, lit all the way round, with a dark mouth in the middle for
+    // Sage to stand in.
+    "tunnels-sage": strata({ seed: 14, sheets: 18, rough: 1, fall: 0.036, lights: ring(0.86, 0.42), ramp: TUNNELS.ink[0], other: TUNNELS.ink[1] }),
 });

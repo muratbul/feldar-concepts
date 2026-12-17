@@ -2,9 +2,10 @@
    Grok and Devin. One column, one left edge, one grid of twelve, one kind of cell and two sizes
    of heading. The page is black and white on a warm stone. Colour at full strength is kept to a
    few places: the picture behind the app in the hero, Sage's one cell in a colour from the same
-   picture, and the book covers at the close. The hues are warm, against one dark navy ink; there is
-   no bright blue or green of the page's own. Only the hero's window moves, as the app does when
-   someone works in it; the pictures below it keep still. */
+   picture, and the close, where Sage itself stands in the same paper tunnel. The hues are warm, against one dark navy ink; there is
+   no bright blue or green of the page's own. The hero's window moves as the app does when someone
+   works in it. Below it four pictures move once, in turn, Sage flies in at the close and
+   says one line after another, and the rest keeps still. */
 @import "../../styles/tokens.css";
 @import "../../styles/base.css";
 @import "../editor-hero/app-window.css";
@@ -21,6 +22,7 @@
     --pl-sage: #f3c795;
     --pl-sage-soft: #5c4120;
     --pl-picture: url("materials/tunnels-ink.webp");
+    --pl-picture-close: url("materials/tunnels-sage.webp");
     --pl-font: "Inter Variable", Inter, system-ui, sans-serif;
     --pl-max: 1200px;
     --pl-gutter: clamp(20px, 4vw, 48px);
@@ -477,8 +479,9 @@ body {
     overflow: hidden;
 }
 
-/* The pictures keep still: the parts come with small entrances of their own. */
-.pl-shot * {
+/* The pictures keep still, as the parts come with small entrances of their own. The one that is
+   taking its turn to move is let go (motion.js). */
+.pl-shot:not([data-moves]) * {
     animation: none !important;
     transition: none !important;
 }
@@ -589,11 +592,6 @@ body {
 .pl-piece--checks { --sv-fit: 356; padding-bottom: var(--pl-pad); }
 .pl-piece--lens { --sv-fit: 400; }
 .pl-piece--scenes { --sv-fit: 620; }
-.pl-piece--library { --sv-fit: 760; }
-
-.pl-piece--library > .app-piece {
-    padding-top: 32px;
-}
 
 .pl-piece--checks > .app-checks-panel {
     position: static;
@@ -773,22 +771,126 @@ body {
     padding-bottom: var(--pl-section);
 }
 
-.pl-close-cell {
+/* Sage closes the page: the hero's paper tunnel again, seen from inside, with Sage as the light in
+   it. Sage stands over the corner of what it says, as it does in the app. */
+.pl-close-panel {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    height: 552px;
+    place-items: center;
+    min-height: 580px;
+    padding: 48px var(--pl-pad);
+    overflow: hidden;
+    border-radius: var(--pl-radius);
+    background: #1b1b2b var(--pl-picture-close) center / cover;
 }
 
-.pl-close-text {
-    align-self: end;
-    padding: clamp(var(--pl-pad), 3.4vw, 44px);
+/* No z-index here: the light has to reach the picture behind it. */
+.pl-says {
+    position: relative;
+    width: min(100%, 532px);
 }
 
-.pl-close-cell .pl-shot {
-    justify-items: start;
-    height: 100%;
-    margin-top: 0;
-    padding: clamp(var(--pl-pad), 3.4vw, 44px) clamp(var(--pl-pad), 3.4vw, 44px) 0 0;
+.pl-sage {
+    --size: 60px;
+    display: block;
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    overflow: visible;
+}
+
+/* What Sage lights of the walls. It brightens the paper's own colours and hardly adds one. */
+.pl-sage-light {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 960px;
+    height: 960px;
+    margin: -480px 0 0 -480px;
+    background: radial-gradient(closest-side, rgb(178 142 132 / 0.75), rgb(140 112 106 / 0.42) 40%, transparent);
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+}
+
+/* The drops of light Sage leaves behind as it flies in (close.js). */
+.pl-sage-drop {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f7f3f2;
+    box-shadow: 0 0 12px 3px rgb(255 214 160 / 0.5);
+    pointer-events: none;
+}
+
+[data-live] :is(.pl-sage, .pl-sage-light, .pl-sage-drop) {
+    will-change: transform;
+}
+
+.pl-says-bubble {
+    position: relative;
+    margin: 8px 0 0 36px;
+    padding: 28px 32px 32px;
+    border-radius: 24px;
+    border-top-left-radius: 6px;
+    background: var(--pl-ground);
+    transform-origin: 0 0;
+}
+
+.pl-says-bubble .pl-actions {
+    margin-top: 24px;
+}
+
+/* Until Sage has landed for the first time there is no bubble. */
+[data-landed] .pl-says-bubble {
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease-out;
+}
+
+[data-live]:not([data-landed]) .pl-says-bubble {
+    opacity: 0;
+    transform: scale(0.3);
+}
+
+/* Sage's lines lie on one another, so the bubble is as tall as the longest and never changes. Only
+   the line being said is seen, a word at a time. */
+.pl-says-bubble .pl-h2 {
+    display: grid;
+}
+
+.pl-line {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.pl-line[data-said] {
+    visibility: visible;
+}
+
+[data-live] .pl-line {
+    transition: visibility 0s 160ms;
+}
+
+[data-live] .pl-line[data-said] {
+    transition-delay: 0s;
+}
+
+[data-live] .pl-line span {
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+}
+
+[data-live] .pl-line[data-said] span {
+    opacity: 1;
+    transition-delay: calc(140ms + var(--wait));
+}
+
+.pl-close-panel > .pl-pause {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
 }
 
 /* Footer */
@@ -886,10 +988,6 @@ body {
         grid-row: auto;
     }
 
-    .pl-close-cell {
-        height: 440px;
-    }
-
     /* On a tall tablet the picture keeps a window's proportions, and the app is drawn larger. */
     .pl-app {
         --side: 60px;
@@ -977,7 +1075,6 @@ body {
     .pl-piece--instruct { --sv-fit: 400; }
     .pl-piece--lens { --sv-fit: 360; }
     .pl-piece--scenes { --sv-fit: 400; }
-    .pl-piece--library { --sv-fit: 460; }
 
     /* The picture's margins are too narrow for the button, so it has a foot for it. */
     .pl-corner {
@@ -1022,14 +1119,19 @@ body {
         padding: 28px 28px 0;
     }
 
-    .pl-close-cell {
-        grid-template-columns: minmax(0, 1fr);
-        height: auto;
+    .pl-close-panel {
+        min-height: 560px;
+        padding: 40px 16px 64px;
     }
 
-    .pl-close-cell .pl-shot {
-        height: 356px;
-        padding: 8px var(--pl-pad) 0;
+    .pl-says-bubble {
+        margin-left: 12px;
+        padding: 24px;
+    }
+
+    .pl-close-panel > .pl-pause {
+        right: 14px;
+        bottom: 14px;
     }
 
     .pl-page-body {
