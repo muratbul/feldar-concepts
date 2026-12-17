@@ -198,7 +198,7 @@ body {
    it and, where there is something to press, the buttons. */
 .pl-hero {
     display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: clamp(40px, 5vw, 56px) var(--pl-gap);
     padding-top: clamp(48px, 6vw, 72px);
 }
@@ -260,42 +260,9 @@ body {
     height: clamp(540px, 100svh - 410px, 760px);
 }
 
-/* The scenes of the hero's demo, as lines of text on the grid's last four columns. The one on
-   screen is in ink. */
-.pl-scenes {
-    display: grid;
-    justify-items: end;
-    gap: 12px;
-    align-self: end;
-}
-
-.pl-scenes .eh-parts {
-    width: 100%;
-}
-
-.pl-scenes .eh-part {
-    display: block;
-    width: 100%;
-    padding-block: 8px;
-    border-top: 1px solid var(--pl-rule);
-    color: var(--pl-soft);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    text-align: left;
-}
-
-.pl-scenes .eh-part:hover,
-.pl-scenes .eh-part[aria-selected="true"] {
-    color: var(--pl-ink);
-}
-
-.pl-scenes .eh-part[aria-selected="true"] {
-    border-top-color: var(--pl-ink);
-    font-weight: 500;
-}
-
-/* Pause and play, over the list, where they are in sight on every screen. */
+/* Pause and play, over the window's right corner, where they are in sight on every screen. */
 .pl-pause {
+    align-self: end;
     display: grid;
     place-items: center;
     width: 36px;
@@ -947,18 +914,15 @@ body {
     .pl-piece--scenes { --sv-fit: 400; }
     .pl-piece--library { --sv-fit: 460; }
 
-    /* The list of scenes goes under the window, a row each. */
+    /* The button goes under the window, clear of the two above it. */
     .pl-hero {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .pl-scenes {
+    .pl-pause {
         order: 1;
+        justify-self: end;
         margin-top: -24px;
-    }
-
-    .pl-scenes .eh-part {
-        padding-block: 11px;
     }
 
     /* The window takes the app's narrow layout at its own size. Every page has one height and

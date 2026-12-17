@@ -44,8 +44,8 @@
 
         <main id="main">
             <!-- The app at work, as in site-v2's showcase: a drawn mouse plays five scenes in the real
-                 window until the visitor presses in it. The list names the scene on screen and opens
-                 any of them. plain.js mounts the sample editor and puts its parts in the slots. -->
+                 window until the visitor presses in it. plain.js mounts the sample editor and puts its
+                 window in the slot. -->
             <section class="pl-wrap pl-hero" aria-labelledby="hero-title" data-editor-mount>
                 <div class="pl-head">
                     <h1 class="pl-h1" id="hero-title">The writing app that keeps you the author.</h1>
@@ -56,9 +56,7 @@
                     </div>
                 </div>
 
-                <div class="pl-scenes" data-slot="parts">
-                    <button type="button" class="pl-pause" data-hero-pause hidden></button>
-                </div>
+                <button type="button" class="pl-pause" data-hero-pause hidden></button>
 
                 <div class="pl-app" data-nosnippet>
                     <div class="pl-window pl-window--hero" data-fit data-slot="window"></div>

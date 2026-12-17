@@ -10,15 +10,14 @@ import { fitParts } from "../site-v2/fit.js";
 import { initMenu } from "../site-v2/nav.js";
 import { initPlans } from "../site-v2/plans.js";
 
-// The editor's parts arrive together in the hero, which the editor listens on, and each goes to
-// its slot there. Of the foot only the status stays, for screen readers.
+// The editor's parts arrive together in the hero, which the editor listens on. The window goes to
+// its slot. The editor and the player work through the list of scenes, so it stays, out of sight,
+// and of the foot only the status stays, for screen readers.
 async function mountHero(hero) {
     const stage = await mountEditor(hero);
     const part = (selector) => hero.querySelector(`:scope > ${selector}`);
 
-    const scenes = part(".eh-parts");
-    scenes.setAttribute("aria-orientation", "vertical");
-    hero.querySelector('[data-slot="parts"]').append(scenes);
+    part(".eh-parts").hidden = true;
 
     const appWindow = part(".app");
     appWindow.dataset.shell = "mac";
