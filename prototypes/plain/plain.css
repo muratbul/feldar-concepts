@@ -1,7 +1,8 @@
 /* The plain concept (December 2026), asked for by the team's designer after Notion, ElevenLabs,
    Grok and Devin. One column, one left edge, one grid of twelve, one kind of cell and two sizes
-   of heading. The page is black, white and grey; colour comes from the app's own pictures and
-   from Sage's one blue cell. There is no motion yet, on purpose. */
+   of heading. The page is black, white and grey; colour comes from the app's own pictures, the
+   book covers at the close most of all, and from Sage's one blue cell. The pictures keep still
+   for now, on purpose. */
 @import "../../styles/tokens.css";
 @import "../../styles/base.css";
 @import "../editor-hero/app-window.css";
@@ -116,6 +117,48 @@ body {
     color: var(--pl-soft);
 }
 
+/* The menu button shows on phones only (at the foot of this file). */
+.pl-menu {
+    display: none;
+    position: relative;
+}
+
+.pl-menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.pl-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.pl-menu summary::before {
+    content: "";
+    width: 20px;
+    height: 9px;
+    border-block: 1.5px solid currentColor;
+}
+
+.pl-menu nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 208px;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--pl-ground);
+    box-shadow: 0 0 0 1px var(--pl-rule), 0 16px 40px rgb(0 0 0 / 0.12);
+}
+
+.pl-menu nav a {
+    padding-inline: 12px;
+}
+
 .pl-button {
     display: inline-flex;
     align-items: center;
@@ -205,24 +248,41 @@ body {
     margin-top: 28px;
 }
 
-/* The app, across the whole column. Its own narrow layouts answer to this box (container
-   queries in app-window.css). */
+/* The app's whole window, across the column in the hero and in Sage's cell. Its own narrow
+   layouts answer to this box (container queries in app-window.css). */
 .pl-app {
     margin-top: clamp(40px, 5vw, 64px);
 }
 
-.pl-app-window {
-    --sv-fit: 1200;
+.pl-window {
     container-type: inline-size;
     width: calc(var(--sv-fit) * 1px);
-    height: 800px;
 }
 
-.pl-app-window .app {
+.pl-window .app {
     height: 100%;
     overflow: clip;
     border-radius: 14px;
     box-shadow: 0 0 0 1px #dededb;
+}
+
+.pl-window--hero {
+    --sv-fit: 1200;
+    height: 800px;
+}
+
+.pl-window--sage {
+    --sv-fit: 1144;
+    height: 680px;
+}
+
+.pl-window--sage .app {
+    box-shadow: 0 0 0 1px rgb(20 50 90 / 0.14);
+}
+
+.pl-sage-page {
+    flex: 1;
+    padding: 36px 48px 0;
 }
 
 /* The grid, and its one kind of cell: the words on top and the picture under them, running off
@@ -243,6 +303,7 @@ body {
     background: var(--pl-cell);
 }
 
+.pl-cell--tall { grid-row: span 2; }
 .pl-cell--12 { grid-column: span 12; }
 .pl-cell--6 { grid-column: span 6; }
 .pl-cell--4 { grid-column: span 4; }
@@ -285,15 +346,24 @@ body {
     color: var(--pl-sage-soft);
 }
 
+/* Sage's window is shown whole, with the same room on all sides. */
 .pl-cell--sage .pl-shot {
     flex-basis: auto;
+    padding-bottom: var(--pl-pad);
 }
 
 .pl-cell--4 {
     --pl-shot: 316px;
 }
 
-/* A page of the app, for Sage. */
+/* Beside the tall cell, two shorter pictures. */
+@media (min-width: 961px) {
+    .pl-cell--tall ~ .pl-cell--6 {
+        --pl-shot: 300px;
+    }
+}
+
+/* A part of a page, for Sage's smaller cells. */
 .pl-page {
     width: 100%;
     overflow: hidden;
@@ -307,15 +377,6 @@ body {
     padding: 32px 36px 44px;
 }
 
-.pl-page--ask {
-    max-width: 920px;
-    border-color: transparent;
-}
-
-.pl-page--ask .pl-page-body {
-    padding-top: 44px;
-}
-
 .pl-page--follow,
 .pl-page--memories {
     min-height: 420px;
@@ -323,53 +384,6 @@ body {
 
 .pl-page--memories .pl-page-body {
     padding: 20px 28px 0;
-}
-
-.pl-page-bar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    height: 44px;
-    padding-inline: 16px;
-    border-bottom: 1px solid #e8e8e8;
-    color: #6f6f6f;
-    font-size: 13px;
-    line-height: 18px;
-}
-
-.pl-lights {
-    display: flex;
-    flex-shrink: 0;
-    gap: 8px;
-}
-
-.pl-lights i {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ff5f57;
-}
-
-.pl-lights i:nth-child(2) { background: #febc2e; }
-.pl-lights i:nth-child(3) { background: #28c840; }
-
-.pl-crumb {
-    display: flex;
-    gap: 6px;
-    min-width: 0;
-    white-space: nowrap;
-}
-
-.pl-crumb b {
-    overflow: hidden;
-    color: var(--pl-ink);
-    font-weight: 400;
-    text-overflow: ellipsis;
-}
-
-.pl-count {
-    margin-left: auto;
-    white-space: nowrap;
 }
 
 .pl-placeholder {
@@ -397,14 +411,28 @@ body {
 
 /* Longer than any cell, so a picture always runs off the foot and never stops short of it. */
 .pl-piece > .app-piece {
-    height: 800px;
+    height: 1400px;
 }
 
 .pl-piece--record { --sv-fit: 600; }
+
+/* At this width the app would cut the models' names short. */
+.pl-piece--record .app-record-model {
+    grid-template-columns: 290px minmax(0, 1fr);
+}
 .pl-piece--instruct { --sv-fit: 600; }
 
 .pl-piece--instruct > .app-piece {
-    padding-block: 28px 40px;
+    padding-top: 24px;
+}
+
+/* Scrolled down by two of its lines. */
+.pl-piece--instruct .app-prose {
+    margin-top: -64px;
+}
+
+.pl-piece--instruct .app-prose > p:first-child {
+    clip-path: inset(64px -8px 0);
 }
 
 /* The picture ends on the passage it is about, and on one whole reply. */
@@ -415,6 +443,12 @@ body {
 
 .pl-piece--checks { --sv-fit: 356; padding-bottom: var(--pl-pad); }
 .pl-piece--lens { --sv-fit: 400; }
+.pl-piece--scenes { --sv-fit: 620; }
+.pl-piece--library { --sv-fit: 760; }
+
+.pl-piece--library > .app-piece {
+    padding-top: 32px;
+}
 
 .pl-piece--checks > .app-checks-panel {
     position: static;
@@ -446,6 +480,34 @@ body {
 }
 
 /* Plans */
+.pl-billing {
+    display: inline-flex;
+    gap: 2px;
+    margin-top: 24px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--pl-cell);
+}
+
+.pl-billing button {
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    color: var(--pl-soft);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.pl-billing button:hover {
+    color: var(--pl-ink);
+}
+
+.pl-billing button[aria-pressed="true"] {
+    background: var(--pl-ground);
+    box-shadow: 0 0 0 1px var(--pl-rule);
+    color: var(--pl-ink);
+}
+
 .pl-plan {
     padding: var(--pl-pad);
 }
@@ -456,6 +518,10 @@ body {
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.03em;
+}
+
+.pl-price b {
+    font-weight: inherit;
 }
 
 .pl-price span {
@@ -562,6 +628,24 @@ body {
     padding-bottom: var(--pl-section);
 }
 
+.pl-close-cell {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    height: 552px;
+}
+
+.pl-close-text {
+    align-self: end;
+    padding: clamp(var(--pl-pad), 3.4vw, 44px);
+}
+
+.pl-close-cell .pl-shot {
+    justify-items: start;
+    height: 100%;
+    margin-top: 0;
+    padding: clamp(var(--pl-pad), 3.4vw, 44px) clamp(var(--pl-pad), 3.4vw, 44px) 0 0;
+}
+
 /* Footer */
 .pl-footer {
     padding-block: 48px 40px;
@@ -652,6 +736,21 @@ body {
 
     .pl-piece--lens { --sv-fit: 480; }
 
+    .pl-cell--tall {
+        --pl-shot: 592px;
+        grid-row: auto;
+    }
+
+    .pl-close-cell {
+        height: 440px;
+    }
+
+    .pl-window--sage {
+        /* Under 760px the app's title bar makes room for the lights. */
+        --sv-fit: 750;
+        height: 700px;
+    }
+
     .pl-questions {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -664,8 +763,21 @@ body {
         --pl-pad: 20px;
     }
 
-    .pl-bar-links {
-        display: none;
+    .pl-bar-links,
+    .pl-bar-login {
+        display: none !important;
+    }
+
+    .pl-bar-row {
+        gap: 12px;
+    }
+
+    .pl-bar-end {
+        gap: 8px;
+    }
+
+    .pl-menu {
+        display: block;
     }
 
     .pl-cell--6,
@@ -686,6 +798,10 @@ body {
         --pl-shot: auto;
     }
 
+    .pl-cell--tall {
+        --pl-shot: 704px;
+    }
+
     .pl-cell--6 .pl-shot,
     .pl-cell--4 .pl-shot {
         height: auto;
@@ -704,15 +820,37 @@ body {
     .pl-piece--record,
     .pl-piece--instruct { --sv-fit: 400; }
     .pl-piece--lens { --sv-fit: 360; }
+    .pl-piece--scenes { --sv-fit: 400; }
+    .pl-piece--library { --sv-fit: 460; }
 
-    /* The window takes the app's narrow layout, opened on the passage with its rewrite. */
-    .pl-app-window {
+    /* The windows take the app's narrow layout, the hero's opened on the passage with its
+       rewrite. */
+    .pl-window--hero {
         --sv-fit: 460;
         height: 712px;
     }
 
-    .pl-app-window [data-view="rewrite"] .app-prose > p:first-child {
+    .pl-window--hero [data-view="rewrite"] .app-prose > p:first-child {
         display: none;
+    }
+
+    .pl-window--sage {
+        --sv-fit: 400;
+        height: 880px;
+    }
+
+    .pl-sage-page {
+        padding: 28px 28px 0;
+    }
+
+    .pl-close-cell {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+    }
+
+    .pl-close-cell .pl-shot {
+        height: 356px;
+        padding: 8px var(--pl-pad) 0;
     }
 
     .pl-page-body {
@@ -721,11 +859,6 @@ body {
 
     .pl-page--memories .pl-page-body {
         padding: 16px 16px 0;
-    }
-
-    .pl-crumb span,
-    .pl-count {
-        display: none;
     }
 
     .pl-footer-row {

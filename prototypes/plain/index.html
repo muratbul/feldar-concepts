@@ -27,6 +27,17 @@
                 <div class="pl-bar-end">
                     <a href="https://feldar.com/login" class="pl-bar-login" rel="nofollow">Log in</a>
                     <a href="https://feldar.com/login" class="pl-button pl-button--small" rel="nofollow">Start writing free</a>
+                    <!-- The bar's links on a phone (site-v2/nav.js shuts it). -->
+                    <details class="pl-menu" data-menu>
+                        <summary aria-label="Menu"></summary>
+                        <nav aria-label="Menu">
+                            <a href="#sage">Sage</a>
+                            <a href="#features">Features</a>
+                            <a href="#pricing">Pricing</a>
+                            <a href="#questions">Questions</a>
+                            <a href="https://feldar.com/login" rel="nofollow">Log in</a>
+                        </nav>
+                    </details>
                 </div>
             </div>
         </header>
@@ -44,7 +55,7 @@
 
                 <!-- The whole app as a still picture, with a suggested rewrite waiting (plain.js). -->
                 <div class="pl-app" role="img" aria-label="A chapter open in Feldar. A passage is selected, and a suggested rewrite with its new words marked waits under it to be applied or discarded." data-nosnippet>
-                    <div class="pl-app-window" data-fit data-app-window></div>
+                    <div class="pl-window pl-window--hero" data-fit data-app-window></div>
                 </div>
             </section>
 
@@ -90,14 +101,10 @@
                             <p>Ask about anything in your story. Sage answers beside the page and names the pages it read.</p>
                         </div>
                         <div class="pl-shot" aria-hidden="true" data-nosnippet>
-                            <div class="pl-page pl-page--ask">
-                                <div class="pl-page-bar">
-                                    <span class="pl-lights"><i></i><i></i><i></i></span>
-                                    <p class="pl-crumb"><span>Children of the Tunnels</span><span>/</span><b>The Carrier Goes Second</b></p>
-                                    <p class="pl-count">811 words</p>
-                                </div>
-                                <div class="pl-page-body">
+                            <div class="pl-window pl-window--sage" data-fit>
+                                <div class="pl-sage-page" data-sage-page="The Carrier Goes Second" data-words="811">
                                     <div class="sg-column">
+                                        <p class="sg-title">The Carrier Goes Second</p>
                                         <div class="sg-prose">
                                             <p>Edrin lay against the wall with his eyes closed. Sora stood beside the gate, listening.</p>
                                             <p>“Back to the living chambers,” Maren said. “Same order.”</p>
@@ -202,13 +209,15 @@
                 </div>
 
                 <div class="pl-grid">
-                    <article class="pl-cell pl-cell--6">
+                    <article class="pl-cell pl-cell--6 pl-cell--tall">
                         <div class="pl-cell-text">
                             <h3 class="pl-h3">Writing record</h3>
                             <p>Feldar keeps a private count of the words you typed, the words you pasted and the words that came from Feldar.</p>
                         </div>
                         <div class="pl-shot" aria-hidden="true" data-nosnippet>
-                            <div class="pl-piece pl-piece--record" data-fit data-app-piece="#keep-record-shot .app-piece"></div>
+                            <div class="pl-piece pl-piece--record" data-fit>
+                                <div class="app-piece app-piece--record" data-app-piece="[data-view='record'] .app-record-column"></div>
+                            </div>
                         </div>
                     </article>
 
@@ -219,6 +228,16 @@
                         </div>
                         <div class="pl-shot" aria-hidden="true" data-nosnippet>
                             <div class="pl-piece pl-piece--instruct" data-fit data-app-piece="#write-instruct-shot .app-piece"></div>
+                        </div>
+                    </article>
+
+                    <article class="pl-cell pl-cell--6">
+                        <div class="pl-cell-text">
+                            <h3 class="pl-h3">Scenes</h3>
+                            <p>Plan a chapter as scenes, or let Generate scenes suggest a first set to edit.</p>
+                        </div>
+                        <div class="pl-shot" aria-hidden="true" data-nosnippet>
+                            <div class="pl-piece pl-piece--scenes" data-fit data-app-piece=".app-piece--scenes"></div>
                         </div>
                     </article>
 
@@ -253,10 +272,10 @@
                     </article>
 
                     <article class="pl-cell pl-cell--3 pl-cell--words">
-                        <svg class="pl-icon" aria-hidden="true"><use href="../editor-hero/app-icons.svg#scenes" /></svg>
+                        <svg class="pl-icon" aria-hidden="true"><use href="../editor-hero/app-icons.svg#scribble" /></svg>
                         <div class="pl-cell-text">
-                            <h3 class="pl-h3">Scenes</h3>
-                            <p>Plan a chapter as scenes, or ask for a first set to edit.</p>
+                            <h3 class="pl-h3">Continue from here</h3>
+                            <p>Feldar writes the next lines at your caret, and you accept, revise or dismiss them.</p>
                         </div>
                     </article>
 
@@ -287,10 +306,14 @@
             </section>
 
             <!-- Plans, as on feldar.com/pricing, with price and credits only and no model names. -->
-            <section class="pl-wrap pl-section" id="pricing" aria-labelledby="pricing-title">
+            <section class="pl-wrap pl-section" id="pricing" aria-labelledby="pricing-title" data-plans data-billing="monthly">
                 <div class="pl-head">
                     <h2 class="pl-h2" id="pricing-title">The same workspace on every plan.</h2>
                     <p class="pl-lead">Plans differ in the credits you get for AI help and in the AI models you can choose. Writing, editing and organizing your work use no credits.</p>
+                    <div class="pl-billing" role="group" aria-label="Billing period">
+                        <button type="button" aria-pressed="true" data-billing-option="monthly">Monthly</button>
+                        <button type="button" aria-pressed="false" data-billing-option="yearly">Yearly</button>
+                    </div>
                 </div>
 
                 <ul class="pl-grid">
@@ -306,36 +329,39 @@
                     </li>
                     <li class="pl-cell pl-cell--3 pl-plan">
                         <h3 class="pl-h3">Core</h3>
-                        <p class="pl-price">$20 <span>a month</span></p>
+                        <p class="pl-price" data-monthly="$20" data-yearly="$180"><b class="sv-plan-amount">$20</b> <span class="sv-plan-period">a month</span></p>
                         <ul class="pl-points">
                             <li>20,000 credits a month</li>
                             <li>Full workspace access</li>
+                            <li>Regular drafting and revision</li>
                             <li>Email support</li>
                         </ul>
                         <a href="https://feldar.com/login" class="pl-button pl-button--quiet" rel="nofollow">Choose Core</a>
                     </li>
                     <li class="pl-cell pl-cell--3 pl-plan">
                         <h3 class="pl-h3">Pro <span class="pl-tag">Most popular</span></h3>
-                        <p class="pl-price">$40 <span>a month</span></p>
+                        <p class="pl-price" data-monthly="$40" data-yearly="$400"><b class="sv-plan-amount">$40</b> <span class="sv-plan-period">a month</span></p>
                         <ul class="pl-points">
                             <li>45,000 credits a month</li>
                             <li>Full workspace access</li>
+                            <li>Longer drafting sessions</li>
                             <li>Priority support</li>
                         </ul>
                         <a href="https://feldar.com/login" class="pl-button pl-button--quiet" rel="nofollow">Choose Pro</a>
                     </li>
                     <li class="pl-cell pl-cell--3 pl-plan">
                         <h3 class="pl-h3">Ultra</h3>
-                        <p class="pl-price">$200 <span>a month</span></p>
+                        <p class="pl-price" data-monthly="$200" data-yearly="$2,220"><b class="sv-plan-amount">$200</b> <span class="sv-plan-period">a month</span></p>
                         <ul class="pl-points">
                             <li>250,000 credits a month</li>
+                            <li>High-volume drafting</li>
                             <li>Large manuscripts and context</li>
                             <li>Priority support and billing</li>
                         </ul>
                         <a href="https://feldar.com/login" class="pl-button pl-button--quiet" rel="nofollow">Choose Ultra</a>
                     </li>
                 </ul>
-                <p class="pl-note">You can cancel at any time. A first subscription can be refunded in full within 14 days. <a href="https://feldar.com/pricing">See yearly prices</a></p>
+                <p class="pl-note">You can cancel at any time. A first subscription can be refunded in full within 14 days.</p>
             </section>
 
             <section class="pl-wrap pl-section pl-questions" id="questions" aria-labelledby="questions-title">
@@ -369,12 +395,17 @@
             </section>
 
             <section class="pl-wrap pl-section pl-close" aria-labelledby="close-title">
-                <div class="pl-head">
-                    <h2 class="pl-h2" id="close-title">Start your next draft in Feldar.</h2>
-                    <p class="pl-lead">The Starter plan is free, comes with 500 credits and needs no credit card.</p>
-                    <div class="pl-actions">
-                        <a href="https://feldar.com/login" class="pl-button" rel="nofollow">Start writing free</a>
-                        <a href="https://feldar.com/download" class="pl-button pl-button--quiet">Download for Mac</a>
+                <div class="pl-cell pl-close-cell">
+                    <div class="pl-close-text">
+                        <h2 class="pl-h2" id="close-title">Start your next draft in Feldar.</h2>
+                        <p class="pl-lead">The Starter plan is free, comes with 500 credits and needs no credit card.</p>
+                        <div class="pl-actions">
+                            <a href="https://feldar.com/login" class="pl-button" rel="nofollow">Start writing free</a>
+                            <a href="https://feldar.com/download" class="pl-button pl-button--quiet">Download for Mac</a>
+                        </div>
+                    </div>
+                    <div class="pl-shot" aria-hidden="true" data-nosnippet>
+                        <div class="pl-piece pl-piece--library" data-fit data-app-piece=".app-piece--library"></div>
                     </div>
                 </div>
             </section>
