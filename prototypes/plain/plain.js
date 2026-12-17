@@ -52,11 +52,19 @@ initPlans(document.querySelector("[data-plans]"));
 
 const hero = document.querySelector("[data-editor-mount]");
 
-// The bar wears the hero's tint while it stands on the hero, and is white on the page below.
+// The bar wears the ground of the section it stands on. Of the sections between the bar's foot and
+// the middle of the screen, that is the first. A link in the bar brings a section's edge right to
+// the bar's foot, so the look starts two pixels under it, past the section before.
 const bar = document.querySelector(".pl-bar");
-new IntersectionObserver(([entry]) => bar.toggleAttribute("data-past", !entry.isIntersecting), {
-    rootMargin: `-${bar.offsetHeight}px 0px 0px 0px`,
-}).observe(hero);
+const sections = [...document.querySelectorAll("main > section, .pl-footer")];
+const inSight = new Set();
+const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) inSight[isIntersecting ? "add" : "delete"](target);
+    const under = sections.find((section) => inSight.has(section));
+    if (under) bar.dataset.on = under.matches(".pl-stone") ? "stone" : "white";
+}, { rootMargin: `-${bar.offsetHeight + 2}px 0px -50% 0px` });
+for (const section of sections) watcher.observe(section);
+
 const [stage] = await Promise.all([
     mountHero(hero),
     mountPieces(document),

@@ -1,10 +1,11 @@
 /* The plain concept (December 2026), asked for by the team's designer after Notion, ElevenLabs,
    Grok and Devin. One column, one left edge, one grid of twelve, one kind of cell and two sizes
-   of heading. The page is black and white on a warm stone. Colour at full strength is kept to a
-   few places: the picture behind the app in the hero, Sage's one cell in a colour from the same
-   picture, and the close, where Sage itself stands in the same paper tunnel. The hues are warm, against one dark navy ink; there is
-   no bright blue or green of the page's own. The hero's window moves as the app does when someone
-   works in it. Below it four pictures move once, in turn, Sage flies in at the close and
+   of heading. The page is black and white on a warm stone, and its sections stand on stone and on
+   white by turns, from edge to edge. Colour at full strength is kept to a few places: the picture
+   behind the app in the hero, Sage's one cell in a colour from the same picture, and the close,
+   where Sage itself stands in the same paper tunnel. The hues are warm, against one dark navy ink;
+   there is no bright blue or green of the page's own. The hero's window moves as the app does when
+   someone works in it. Below it four pictures move once, in turn, Sage flies in at the close and
    says one line after another, and the rest keeps still. */
 @import "../../styles/tokens.css";
 @import "../../styles/base.css";
@@ -14,11 +15,14 @@
 
 :root {
     --pl-ground: #ffffff;
-    /* Stone, as slight as ElevenLabs' #f5f3f1: the hero's ground and every cell. */
+    /* Stone, as slight as ElevenLabs' #f5f3f1: the ground of every other section, and the cells of
+       Sage's. */
     --pl-cell: #f6f3f1;
     --pl-ink: #0e0e0e;
     --pl-soft: #625e59;
     --pl-rule: #e7e3de;
+    /* A line that has to show on stone, or stand for a whole box. */
+    --pl-line: #dcd7d1;
     --pl-sage: #f3c795;
     --pl-sage-soft: #5c4120;
     --pl-picture: url("materials/tunnels-ink.webp");
@@ -29,7 +33,7 @@
     --pl-gap: 12px;
     --pl-pad: 28px;
     --pl-radius: 14px;
-    --pl-section: clamp(88px, 11vw, 152px);
+    --pl-room: clamp(72px, 8.4vw, 120px);
 }
 
 /* The app's markup hides parts with the attribute, and its classes set a display. */
@@ -41,7 +45,7 @@ html {
     scroll-padding-top: 68px;
 }
 
-/* The hero's ground is as wide as the screen, which is wider than the page where there is a
+/* The sections' grounds are as wide as the screen, which is wider than the page where there is a
    scrollbar. */
 html,
 body {
@@ -81,7 +85,7 @@ body {
     top: 12px;
 }
 
-/* The bar */
+/* The bar wears the ground of the section it stands on (plain.js). */
 .pl-bar {
     position: sticky;
     top: 0;
@@ -89,7 +93,7 @@ body {
     background: var(--pl-cell);
 }
 
-.pl-bar[data-past] {
+.pl-bar[data-on="white"] {
     background: var(--pl-ground);
 }
 
@@ -212,36 +216,49 @@ body {
 }
 
 /* Every section opens the same way as the hero, on the left edge: a title, one sentence under
-   it and, where there is something to press, the buttons. */
-/* The hero is a section of its own: stone from edge to edge, from the top of the screen to a little
-   under the picture, where the white page begins. */
-.pl-hero {
+   it and, where there is something to press, the buttons. And every one stands on its own ground,
+   from edge to edge, white and stone by turns, so it is plain where one ends and the next begins.
+   A link in the bar lands on that edge. */
+.pl-hero,
+.pl-section {
+    --ground: var(--pl-ground);
     position: relative;
     isolation: isolate;
+}
+
+.pl-section {
+    padding-block: var(--pl-room);
+}
+
+.pl-stone {
+    --ground: var(--pl-cell);
+}
+
+.pl-hero::before,
+.pl-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: var(--ground);
+}
+
+.pl-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(40px, 5vw, 56px);
     padding-block: clamp(48px, 6vw, 72px) clamp(40px, 6vw, 88px);
 }
 
+/* Up behind the bar too. */
 .pl-hero::before {
-    content: "";
-    position: absolute;
-    inset: -68px 0 0;
-    z-index: -1;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    background: var(--pl-cell);
+    top: -68px;
 }
 
 .pl-hero .pl-button--quiet {
     box-shadow: inset 0 0 0 1px rgb(60 35 20 / 0.14);
-}
-
-/* A link in the bar lands on the section's title, not on the space above it. */
-.pl-section {
-    padding-top: var(--pl-section);
-    scroll-margin-top: calc(48px - var(--pl-section));
 }
 
 .pl-h1,
@@ -434,7 +451,7 @@ body {
 }
 
 /* The grid, and its one kind of cell: the words on top and the picture under them, running off
-   the cell's foot. */
+   the cell's foot. A cell is stone on a white ground and white on a stone one. */
 .pl-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -449,6 +466,10 @@ body {
     overflow: hidden;
     border-radius: var(--pl-radius);
     background: var(--pl-cell);
+}
+
+.pl-stone .pl-cell {
+    background: var(--pl-ground);
 }
 
 .pl-cell--tall { grid-row: span 2; }
@@ -656,8 +677,11 @@ body {
     color: var(--pl-ink);
 }
 
+/* Drawn in outline, as the section before this one ends in a row of four filled cells. */
 .pl-plan {
     padding: var(--pl-pad);
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--pl-line);
 }
 
 .pl-price {
@@ -724,11 +748,11 @@ body {
 }
 
 .pl-question-list {
-    border-top: 1px solid var(--pl-rule);
+    border-top: 1px solid var(--pl-line);
 }
 
 .pl-question-list details {
-    border-bottom: 1px solid var(--pl-rule);
+    border-bottom: 1px solid var(--pl-line);
 }
 
 .pl-question-list summary {
@@ -772,21 +796,16 @@ body {
     color: var(--pl-soft);
 }
 
-.pl-close {
-    padding-bottom: var(--pl-section);
-}
-
-/* Sage closes the page: the hero's paper tunnel again, seen from inside, with Sage as the light in
-   it. Sage stands over the corner of what it says, as it does in the app. */
+/* Sage closes the page: the hero's paper tunnel again, seen from inside and from edge to edge, with
+   Sage as the light in it. Sage stands over the corner of what it says, as it does in the app. */
 .pl-close-panel {
     position: relative;
     isolation: isolate;
     display: grid;
     place-items: center;
-    min-height: 580px;
-    padding: 48px var(--pl-pad);
+    min-height: 680px;
+    padding: 48px var(--pl-gutter);
     overflow: hidden;
-    border-radius: var(--pl-radius);
     background: #1b1b2b var(--pl-picture-close) center / cover;
 }
 
@@ -900,8 +919,7 @@ body {
 
 /* Footer */
 .pl-footer {
-    padding-block: 48px 40px;
-    border-top: 1px solid var(--pl-rule);
+    padding-block: 56px 40px;
     font-size: 0.9375rem;
 }
 
@@ -1134,7 +1152,7 @@ body {
     }
 
     .pl-close-panel {
-        min-height: 560px;
+        min-height: 640px;
         padding: 40px 16px 64px;
     }
 
